@@ -1,0 +1,9 @@
+name = "badmosh-vs-don"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-18"
+
+# Cloudflare Pages → Settings → Functions → KV namespace bindings me add karo:
+# Variable name: BESTIE_KV
+# [[kv_namespaces]]
+# binding = "BESTIE_KV"
+# id = "YOUR_KV_NAMESPACE_ID"
