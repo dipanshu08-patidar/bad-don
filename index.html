@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="badmosh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>bad-don — Badmosh 👻 vs Chota Don 😎</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root,
+    html[data-theme="badmosh"],
+    body[data-theme="badmosh"] {
+      --bg-cream: #ece8ff;
+      --ink: #24193c;
+      --muted: #5f4f82;
+      --bubble-me: linear-gradient(135deg, #8b5cf6, #38bdf8);
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --accent-border: #c4b5fd;
+      --accent-grad: linear-gradient(135deg, #9b72ff, #4da8ff);
+      --accent-shadow: #5b21b6;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-border: rgba(196, 181, 253, 0.72);
+      --card-shadow: 0 12px 30px -12px rgba(91, 33, 182, 0.22), 0 2px 8px rgba(56, 189, 248, 0.12);
+      --orb1: linear-gradient(135deg, #c4b5fd, #7dd3fc);
+      --orb2: linear-gradient(135deg, #a5b4fc, #bae6fd);
+      --orb3: linear-gradient(135deg, #ddd6fe, #93c5fd);
+      --orb4: linear-gradient(135deg, #bae6fd, #d8b4fe);
+      --bg-grad: radial-gradient(circle at 10% 10%, #c7b8ff 0%, transparent 45%),
+                 radial-gradient(circle at 90% 12%, #a8ddff 0%, transparent 44%),
+                 radial-gradient(circle at 84% 88%, #bae6fd 0%, transparent 46%),
+                 radial-gradient(circle at 14% 88%, #ddd6fe 0%, transparent 44%),
+                 var(--bg-cream);
+      --nav-active-bg: rgba(139, 92, 246, 0.18);
+      --nav-active-text: #6d28d9;
+    }
+
+    html[data-theme="don"],
+    body[data-theme="don"] {
+      --bg-cream: #ffeaf2;
+      --ink: #3c192d;
+      --muted: #824f68;
+      --bubble-me: linear-gradient(135deg, #ff5d9e, #ff9966);
+      --accent: #db2777;
+      --accent-soft: #ffe4ef;
+      --accent-border: #f9a8d4;
+      --accent-grad: linear-gradient(135deg, #ff6fa5, #ff9a62);
+      --accent-shadow: #be185d;
+      --card-bg: rgba(255, 252, 253, 0.90);
+      --card-border: rgba(249, 168, 212, 0.78);
+      --card-shadow: 0 12px 30px -12px rgba(219, 39, 119, 0.22), 0 2px 8px rgba(255, 154, 98, 0.14);
+      --orb1: linear-gradient(135deg, #f9a8d4, #fdba74);
+      --orb2: linear-gradient(135deg, #fda4af, #fed7aa);
+      --orb3: linear-gradient(135deg, #fbcfe8, #fecaca);
+      --orb4: linear-gradient(135deg, #fed7aa, #f9a8d4);
+      --bg-grad: radial-gradient(circle at 12% 10%, #ffc2dc 0%, transparent 45%),
+                 radial-gradient(circle at 88% 14%, #ffd4ad 0%, transparent 44%),
+                 radial-gradient(circle at 82% 88%, #ffc8de 0%, transparent 46%),
+                 radial-gradient(circle at 16% 88%, #ffdfbe 0%, transparent 44%),
+                 var(--bg-cream);
+      --nav-active-bg: rgba(236, 72, 153, 0.16);
+      --nav-active-text: #db2777;
+    }
+
+    html {
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      transition: background 0.45s ease;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.3s ease;
+    }
+
+    .bg-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.52;
+      animation: floatOrb 9s ease-in-out infinite;
+      box-shadow: inset -6px -8px 18px rgba(0,0,0,0.06), inset 6px 6px 14px rgba(255,255,255,0.9);
+    }
+    .bg-orb.b1 { width: 96px; height: 96px; top: 8%; left: 4%; background: var(--orb1); transition: background 0.45s ease; }
+    .bg-orb.b2 { width: 68px; height: 68px; top: 20%; right: 6%; background: var(--orb2); animation-delay: 2s; transition: background 0.45s ease; }
+    .bg-orb.b3 { width: 82px; height: 82px; bottom: 16%; left: 8%; background: var(--orb3); animation-delay: 4s; transition: background 0.45s ease; }
+    .bg-orb.b4 { width: 56px; height: 56px; bottom: 26%; right: 9%; background: var(--orb4); animation-delay: 1s; transition: background 0.45s ease; }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+      50% { transform: translateY(-16px) translateX(8px) rotate(8deg); }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--card-border);
+      box-shadow: var(--card-shadow);
+      border-radius: 24px;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .theme-pill { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .theme-btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 0 var(--accent-shadow); }
+    .theme-nav-active { background: var(--nav-active-bg); color: var(--nav-active-text); }
+
+    .tilt-card { transform-style: preserve-3d; transition: transform 0.18s ease, box-shadow 0.2s ease; }
+    .tilt-card:hover { box-shadow: 0 18px 34px -12px rgba(79, 44, 130, 0.22), 0 4px 10px rgba(79, 44, 130, 0.08); }
+
+    .btn-3d { transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease; box-shadow: 0 4px 0 rgba(43, 30, 63, 0.16); }
+    .btn-3d:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 rgba(43, 30, 63, 0.16); }
+    .btn-3d:disabled { opacity: 0.48; cursor: not-allowed; }
+
+    .btn-lav { background: linear-gradient(135deg, #a77bff, #864dff); color: #fff; box-shadow: 0 4px 0 #662ee0; }
+    .btn-pink { background: linear-gradient(135deg, #ff85b5, #f95395); color: #fff; box-shadow: 0 4px 0 #d43272; }
+    .btn-mint { background: linear-gradient(135deg, #43d392, #22b070); color: #fff; box-shadow: 0 4px 0 #188a56; }
+    .btn-sky { background: linear-gradient(135deg, #63b5ff, #3693f5); color: #fff; box-shadow: 0 4px 0 #1e6fc4; }
+    .btn-peach { background: linear-gradient(135deg, #ffa86c, #ff7e33); color: #fff; box-shadow: 0 4px 0 #d65e18; }
+    .btn-soft { background: #f5effc; color: #3d2c59; box-shadow: 0 4px 0 #dfd2f0; }
+
+    .theme-bubble-me { background: var(--bubble-me); color: #fff; border-bottom-right-radius: 6px; }
+    .theme-bubble-other { background: rgba(255,255,255,0.95); color: var(--ink); border: 1.5px solid #efe7fa; border-bottom-left-radius: 6px; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1.5deg); }
+      40% { transform: translateX(8px) rotate(1.5deg); }
+      60% { transform: translateX(-6px) rotate(-1deg); }
+      80% { transform: translateX(6px) rotate(1deg); }
+    }
+    .animate-shake { animation: shake 0.42s ease; }
+
+    @keyframes popIn { 0% { transform: scale(0.86); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .pop-in { animation: popIn 0.28s cubic-bezier(.22,1.25,.36,1) both; }
+
+    @keyframes floatChar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    .float-char { animation: floatChar 2.4s ease-in-out infinite; }
+
+    .mem-card { perspective: 700px; }
+    .mem-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.42s cubic-bezier(.34,1.35,.64,1); }
+    .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner { transform: rotateY(180deg); }
+    .mem-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; display: flex; align-items: center; justify-content: center; }
+    .mem-front { background: linear-gradient(135deg, #d7bfff, #ffc8e1); border: 2px solid #fff; font-size: 1.5rem; }
+    .mem-back { background: #fff; border: 2px solid #eadcf9; transform: rotateY(180deg); font-size: 1.9rem; }
+    .mem-card.matched .mem-back { background: linear-gradient(135deg, #e5fbf0, #f4efff); border-color: #69d9a4; }
+
+    @keyframes diceSpin { 0% { transform: rotate(0deg) scale(1); } 35% { transform: rotate(190deg) scale(1.18); } 70% { transform: rotate(350deg) scale(0.95); } 100% { transform: rotate(360deg) scale(1); } }
+    .dice-rolling { animation: diceSpin 0.48s ease-out; }
+
+    #todWheel { transition: transform 3.8s cubic-bezier(0.14, 0.85, 0.22, 1); }
+    .bottom-nav { padding-bottom: max(0.6rem, env(safe-area-inset-bottom)); }
+
+    .ludo-board-wrap { width: 100%; max-width: 440px; margin: 0 auto; border-radius: 18px; border: 3px solid #18181b; background: #fff; box-shadow: 0 12px 28px -8px rgba(0,0,0,0.32), 0 0 0 2px rgba(255,255,255,0.5); overflow: hidden; }
+    .ludo-grid { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); grid-template-rows: repeat(15, minmax(0, 1fr)); width: 100%; aspect-ratio: 1 / 1; background: #fff; position: relative; }
+    .ludo-sq { position: relative; border: 0.5px solid #44403c; display: flex; align-items: center; justify-content: center; background: #fff; min-width: 0; min-height: 0; }
+    .ludo-yard { position: relative; display: flex; align-items: center; justify-content: center; border: 1px solid #27272a; padding: 13%; }
+    .ludo-yard-inner { width: 100%; height: 100%; background: #fff; border-radius: 22%; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4%; padding: 8%; place-items: center; box-shadow: inset 0 2px 6px rgba(0,0,0,0.12); }
+    .ludo-yard-slot { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .ludo-pawn-btn { position: relative; border: none; background: transparent; padding: 0; margin: 0; cursor: default; display: flex; align-items: center; justify-content: center; transition: transform 0.14s ease; line-height: 0; z-index: 5; }
+    .ludo-pawn-btn.movable { cursor: pointer; z-index: 20; animation: pawnBounce 0.72s ease-in-out infinite; filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px #111827); }
+    @keyframes pawnBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-22%) scale(1.16); } }
+    @keyframes slapSwingL { 0% { transform: translateX(0) rotate(0); } 38% { transform: translateX(30px) rotate(16deg) scale(1.12); } 100% { transform: translateX(0) rotate(0); } }
+    @keyframes slapSwingR { 0% { transform: translateX(0) rotate(0); } 38% { transform: translateX(-30px) rotate(-16deg) scale(1.12); } 100% { transform: translateX(0) rotate(0); } }
+    @keyframes slapRecoilL { 0% { transform: translateX(0) rotate(0); } 25% { transform: translateX(-22px) rotate(-22deg); } 100% { transform: translateX(0) rotate(0); } }
+    @keyframes slapRecoilR { 0% { transform: translateX(0) rotate(0); } 25% { transform: translateX(22px) rotate(22deg); } 100% { transform: translateX(0) rotate(0); } }
+    .slap-swing-l { animation: slapSwingL 0.42s ease-out; }
+    .slap-swing-r { animation: slapSwingR 0.42s ease-out; }
+    .slap-recoil-l { animation: slapRecoilL 0.48s ease-out; }
+    .slap-recoil-r { animation: slapRecoilR 0.48s ease-out; }
+    .ludo-stack { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; position: relative; }
+    .ludo-stack > .ludo-pawn-btn { position: absolute; width: 78%; height: 78%; }
+    .ludo-center { position: relative; border: 1px solid #27272a; overflow: hidden; }
+    .ludo-home-badge { position: absolute; font-size: 9px; font-weight: 900; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.75); pointer-events: none; line-height: 1; }
+    .ludo-cell { aspect-ratio: 1; border-radius: 10px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 1.5px solid rgba(255,255,255,0.92); }
+    .ludo-token { width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; border: 2px solid #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.18); }
+    .ludo-token.movable { animation: pawnBounce 0.72s ease-in-out infinite; cursor: pointer; }
+  </style>
+</head>
+<body data-theme="badmosh" class="pb-24">
+  <div class="bg-orb b1"></div>
+  <div class="bg-orb b2"></div>
+  <div class="bg-orb b3"></div>
+  <div class="bg-orb b4"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[120] pointer-events-none opacity-0 transition-all duration-300">
+    <div id="toastInner" class="px-5 py-3 rounded-2xl bg-[#2b1e3f] text-white text-sm font-semibold shadow-xl max-w-[90vw] text-center"></div>
+  </div>
+
+  <!-- FULL-SCREEN SEPARATE PROFILE LOCK SCREEN -->
+  <div id="lockScreen" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-gradient-to-br from-[#ede6ff] via-[#ffe8f3] to-[#e0f2fe]">
+    <div id="lockCard" class="glass-card w-full max-w-sm p-6 sm:p-7 text-center relative overflow-hidden pop-in">
+      <div class="relative z-10">
+        <div id="lockPickStep">
+          <div class="text-5xl mb-2 float-char">👻 🔐 😎</div>
+          <h1 class="text-2xl font-extrabold tracking-tight">Kaun Aaya Hai?</h1>
+          <p class="text-sm text-[#6f5e88] mt-1">Apni profile choose karo — har player ka apna alag space!</p>
+          <div class="grid grid-cols-2 gap-3 mt-5">
+            <button onclick="selectLoginRole('badmosh')" class="tilt-card btn-3d btn-lav py-5 px-3 rounded-3xl text-center">
+              <div class="text-4xl mb-1">👻</div>
+              <div class="text-sm font-black">Badmosh</div>
+              <div class="text-[10px] opacity-90 mt-0.5">Lavender • Sky Vibe</div>
+            </button>
+            <button onclick="selectLoginRole('don')" class="tilt-card btn-3d btn-pink py-5 px-3 rounded-3xl text-center">
+              <div class="text-4xl mb-1">😎</div>
+              <div class="text-sm font-black">Don</div>
+              <div class="text-[10px] opacity-90 mt-0.5">Pink • Peach Vibe</div>
+            </button>
+          </div>
+          <p class="text-[11px] text-[#6f5e88] mt-4">Direct links: <code>?user=badmosh</code> ya <code>?user=don</code></p>
+        </div>
+
+        <div id="lockAuthStep" class="hidden">
+          <button onclick="backToRolePick()" class="absolute left-0 top-0 text-xs font-extrabold text-[#6f5e88] flex items-center gap-1 hover:text-[#2b1e3f]">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+          </button>
+          <div id="lockRoleEmoji" class="text-5xl mb-1.5 float-char mt-2">👻</div>
+          <h2 id="lockRoleTitle" class="text-2xl font-extrabold tracking-tight">Badmosh Login</h2>
+          <p id="lockRoleSub" class="text-xs text-[#6f5e88] mt-0.5">Apna private PIN & jawaab daal!</p>
+
+          <div class="mt-5 text-left space-y-3">
+            <div>
+              <label class="text-xs font-bold uppercase tracking-wider text-[#6f5e88] ml-1">4-Digit Secret PIN</label>
+              <input id="lockPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+                class="mt-1 w-full px-4 py-3 rounded-2xl bg-white/95 border-2 border-purple-200 focus:border-purple-400 focus:outline-none text-center text-2xl tracking-[0.6em] font-extrabold text-[#2b1e3f]" />
+            </div>
+            <div>
+              <label id="lockQuestionLabel" class="text-xs font-bold text-[#6f5e88] ml-1 block">Sawaal</label>
+              <input id="lockAnsInput" type="text" placeholder="Jawaab yahan likh..."
+                class="mt-1 w-full px-4 py-3 rounded-2xl bg-white/95 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-sm font-semibold text-[#2b1e3f]" />
+            </div>
+          </div>
+
+          <p id="lockError" class="text-xs font-bold text-rose-500 mt-3 min-h-[18px]"></p>
+          <button id="unlockBtn" class="btn-3d btn-lav w-full py-3.5 rounded-2xl font-extrabold text-base mt-1">
+            Enter My Space 🚀
+          </button>
+          <button id="lockHintBtn" class="mt-3 text-xs font-semibold text-[#7f5ec2] hover:underline">Hint chahiye kya? 👀</button>
+          <p id="lockHintText" class="text-[11px] text-[#6f5e88] mt-1 hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appShell" class="relative z-10 max-w-2xl mx-auto px-3.5 sm:px-5 pt-3 hidden">
+    <header class="glass-card px-4 py-3 flex items-center justify-between gap-2 mb-4 sticky top-2 z-30">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div id="headerAvatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-400 to-sky-400 flex items-center justify-center text-xl shadow-md shrink-0">👻</div>
+        <div class="min-w-0">
+          <h1 id="headerGreeting" class="text-base font-extrabold leading-tight truncate">Hey Badmosh!</h1>
+          <div class="flex items-center gap-1.5 mt-0.5">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span id="syncLabel" class="text-[11px] font-semibold text-[#6f5e88] truncate">Solo Bot Mode</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="playModeToggle" class="px-2.5 py-2 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-extrabold shadow-sm whitespace-nowrap transition" title="Live 2-Phone vs Solo Bot">
+          🤖 Bot
+        </button>
+        <button id="globalSpeakerBtn" class="w-10 h-10 rounded-xl bg-white border-2 flex items-center justify-center text-lg shadow-sm hover:scale-105 active:scale-95 transition" style="border-color: var(--accent-border)" title="Music & Sound On/Off">🔊</button>
+        <button id="openSettingsBtn" class="w-10 h-10 rounded-xl flex items-center justify-center transition theme-pill" title="Settings & Logout">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: HOME HUB -->
+    <section id="view-home" class="space-y-4">
+      <div class="glass-card p-4 sm:p-5 tilt-card">
+        <div class="flex items-center justify-between mb-3">
+          <span id="hubBadge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full theme-pill">🏆 bad-don</span>
+          <div class="inline-flex bg-purple-50 p-0.5 rounded-xl border border-purple-100">
+            <button data-board-mode="monthly" class="board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-purple-700 shadow-sm">Monthly</button>
+            <button data-board-mode="lifetime" class="board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#6f5e88]">Lifetime</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 items-center gap-2 text-center">
+          <div id="cardScoreBadmosh" class="p-3 rounded-2xl bg-gradient-to-br from-purple-100/90 to-sky-50 border-2 border-purple-300">
+            <div class="text-3xl float-char">👻</div>
+            <div class="text-xs font-extrabold mt-1">Badmosh</div>
+            <div id="homeScoreBadmosh" class="text-2xl font-black text-purple-700 mt-0.5">0</div>
+            <div id="badgeBadmosh" class="text-[10px] font-bold text-purple-600 mt-0.5 min-h-[14px]"></div>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="text-xs font-black text-pink-500 uppercase tracking-widest">VS</div>
+            <div id="leaderCrownText" class="text-[11px] font-bold text-[#6f5e88] mt-1 leading-tight">Equal hai bro!</div>
+            <button onclick="openRandomDareModal()" class="mt-2.5 btn-3d btn-peach px-3 py-1.5 rounded-xl text-[11px] font-extrabold">🎲 Dare Jar</button>
+          </div>
+          <div id="cardScoreDon" class="p-3 rounded-2xl bg-gradient-to-br from-pink-100/90 to-orange-50 border-2 border-pink-200">
+            <div class="text-3xl float-char" style="animation-delay:0.8s">😎</div>
+            <div class="text-xs font-extrabold mt-1">Chota Don</div>
+            <div id="homeScoreDon" class="text-2xl font-black text-pink-600 mt-0.5">0</div>
+            <div id="badgeDon" class="text-[10px] font-bold text-pink-600 mt-0.5 min-h-[14px]"></div>
+          </div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-purple-100/80 flex items-center justify-around text-center text-xs">
+          <div><div class="text-[10px] font-bold text-[#6f5e88]">Meri Wins</div><div id="myWinsCount" class="font-black text-sm">0</div></div>
+          <div><div class="text-[10px] font-bold text-[#6f5e88]">Win Rate</div><div id="myWinRate" class="font-black text-sm">0%</div></div>
+          <div><div class="text-[10px] font-bold text-[#6f5e88]">Meri Streak</div><div id="myStreakVal" class="font-black text-sm">0</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between px-1 mb-2">
+          <h2 class="text-sm font-extrabold">🎉 Special Days & Countdowns</h2>
+          <span id="countdownSub" class="text-[11px] font-semibold text-[#6f5e88]">Sirf tum dono ke liye</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="glass-card p-3 text-center tilt-card bg-gradient-to-b from-pink-50/90 to-white">
+            <div class="text-xl">🎂</div>
+            <div class="text-[11px] font-extrabold mt-1 leading-tight">Chota Don B'day</div>
+            <div id="cdDon" class="text-lg font-black text-pink-600 mt-0.5">--</div>
+            <div class="text-[10px] text-[#6f5e88]">14 Jan • Turns <span id="ageDon">16</span></div>
+          </div>
+          <div class="glass-card p-3 text-center tilt-card bg-gradient-to-b from-purple-50/90 to-white">
+            <div class="text-xl">🎈</div>
+            <div class="text-[11px] font-extrabold mt-1 leading-tight">Badmosh B'day</div>
+            <div id="cdBadmosh" class="text-lg font-black text-purple-700 mt-0.5">--</div>
+            <div class="text-[10px] text-[#6f5e88]">08 Apr • Turns <span id="ageBadmosh">17</span></div>
+          </div>
+          <div class="glass-card p-3 text-center tilt-card bg-gradient-to-b from-emerald-50/90 to-white">
+            <div class="text-xl">🤝</div>
+            <div class="text-[11px] font-extrabold mt-1 leading-tight">Besties Since</div>
+            <div id="daysTogether" class="text-lg font-black text-emerald-600 mt-0.5">--</div>
+            <div class="text-[10px] text-[#6f5e88]">15 Dec 2026</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between px-1 mb-2">
+          <h2 class="text-sm font-extrabold">🎮 9 Games & Battles</h2>
+          <span class="text-[11px] font-semibold text-purple-600">Har game ka alag music 🎵</span>
+        </div>
+        <div id="gameGrid" class="grid grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACTIVE GAME -->
+    <section id="view-game" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <button onclick="exitGame()" class="btn-3d btn-soft px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> Games
+        </button>
+        <h2 id="activeGameTitle" class="text-base font-extrabold truncate px-2">Game</h2>
+        <span id="activeGameEmoji" class="text-2xl">🎮</span>
+      </div>
+
+      <div class="glass-card px-4 py-2.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div id="musicModeLabel" class="text-[10px] font-bold uppercase tracking-wider text-pink-500">Now Playing 🎵</div>
+          <div id="musicTrackName" class="text-sm font-extrabold text-[#2b1e3f] truncate">Track</div>
+        </div>
+        <button id="gameSpeakerBtn" class="btn-3d btn-soft w-11 h-11 rounded-2xl flex items-center justify-center text-xl shrink-0" title="Song On / Off">🔊</button>
+      </div>
+
+      <div id="gameArea" class="glass-card p-4 sm:p-5 min-h-[340px]"></div>
+    </section>
+
+    <!-- VIEW 3: LEADERBOARD -->
+    <section id="view-board" class="hidden space-y-4">
+      <div class="glass-card p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold">🏆 bad-don Leaderboard</h2>
+          <div class="inline-flex bg-purple-50 p-0.5 rounded-xl">
+            <button data-board-mode="monthly" class="board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-purple-700 shadow-sm">Monthly</button>
+            <button data-board-mode="lifetime" class="board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#6f5e88]">Lifetime</button>
+          </div>
+        </div>
+        <div id="leaderboardDetail" class="space-y-3"></div>
+        <p id="monthLabel" class="text-[11px] text-[#6f5e88] mt-2 text-right font-semibold"></p>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h3 class="text-base font-extrabold">😈 Online Dare Jar</h3>
+            <p class="text-[11px] text-[#6f5e88]">Zero offline meetup dares — sab chat/call/insta wali!</p>
+          </div>
+          <button onclick="openRandomDareModal()" class="btn-3d btn-peach px-3 py-2 rounded-xl text-xs font-extrabold">Pick Dare 🎲</button>
+        </div>
+        <div class="flex gap-2 mt-3">
+          <input id="newDareInput" type="text" placeholder="Nayi online dare add karo..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-xs font-semibold focus:outline-none focus:border-purple-400" />
+          <button id="addDareBtn" class="btn-3d theme-btn-primary px-4 rounded-xl text-xs font-extrabold">+ Add</button>
+        </div>
+        <div id="dareListPreview" class="mt-3 max-h-60 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
+
+      <div class="glass-card p-4 sm:p-5">
+        <h3 class="text-sm font-extrabold mb-2">📜 Recent Matches</h3>
+        <div id="matchHistoryList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: SECRET CHAT -->
+    <section id="view-notes" class="hidden space-y-3">
+      <div class="glass-card p-3.5 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold">💌 Secret Chat & Notes</h2>
+          <p id="notesSubLabel" class="text-[11px] text-[#6f5e88]">Tere messages right • Bestie ke left</p>
+        </div>
+        <span id="notesCountBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full theme-pill">0</span>
+      </div>
+      <div id="notesFeed" class="space-y-2.5 min-h-[260px] max-h-[54dvh] overflow-y-auto px-1 py-1"></div>
+      <div class="glass-card p-2.5 flex gap-2 items-end sticky bottom-20">
+        <textarea id="newNoteInput" rows="1" placeholder="Secret note ya sawaal likho..."
+          class="flex-1 px-3.5 py-2.5 rounded-2xl bg-white border border-purple-200 text-sm font-medium focus:outline-none focus:border-purple-400 resize-none"></textarea>
+        <button id="saveNoteBtn" class="btn-3d theme-btn-primary px-4 py-2.5 rounded-2xl text-sm font-extrabold shrink-0">Send ✈️</button>
+      </div>
+    </section>
+
+    <!-- VIEW 5: PHOTO GALLERY -->
+    <section id="view-gallery" class="hidden space-y-4">
+      <div class="glass-card p-4 sm:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold">📸 Photo Memory Gallery</h2>
+            <p class="text-xs text-[#6f5e88]">Abhi placeholder rakha hai — baad me saari fav memories yahan add hongi!</p>
+          </div>
+          <label class="btn-3d btn-sky px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0">
+            + Preview
+            <input id="galleryFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div id="galleryGrid" class="grid grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav id="bottomNav" class="bottom-nav fixed bottom-0 left-0 right-0 z-40 hidden">
+    <div class="max-w-md mx-auto px-3">
+      <div class="glass-card px-2 py-1.5 flex items-center justify-around shadow-xl">
+        <button data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-purple-700 bg-purple-100/80 transition">
+          <i data-lucide="gamepad-2" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Hub</span>
+        </button>
+        <button data-nav="board" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
+          <i data-lucide="trophy" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Rank</span>
+        </button>
+        <button data-nav="notes" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
+          <i data-lucide="message-circle-heart" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Chat</span>
+        </button>
+        <button data-nav="gallery" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
+          <i data-lucide="image" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Memories</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MODAL: SETTINGS (Own Lock + Cloudflare Sync Status + Share Link) -->
+  <div id="settingsModal" class="fixed inset-0 z-[90] bg-black/35 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold">⚙️ Settings & Cloudflare Sync</h3>
+        <button onclick="closeModal('settingsModal')" class="w-8 h-8 rounded-xl bg-purple-50 flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-100 space-y-2.5">
+          <div id="settingsLockHeading" class="text-xs font-extrabold uppercase tracking-wider text-purple-700">🔐 Meri Private Lock Update</div>
+          <div>
+            <label class="text-[11px] font-bold text-[#6f5e88]">Naya 4-Digit PIN</label>
+            <input id="setPin" type="text" maxlength="4" inputmode="numeric" class="mt-1 w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-[#6f5e88]">Security Question</label>
+            <input id="setQuestion" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-[#6f5e88]">Security Answer</label>
+            <input id="setAnswer" type="text" class="mt-1 w-full px-3 py-2 rounded-xl bg-white border border-purple-200 text-sm font-semibold" />
+          </div>
+          <button id="saveLockSettingsBtn" class="btn-3d theme-btn-primary w-full py-2.5 rounded-xl text-xs font-extrabold">Save My Lock</button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-sky-50/80 border border-sky-100 space-y-2.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700">☁️ Cloudflare Live 2-Phone Sync</div>
+          <p id="cfStatusInfo" class="text-[11px] text-[#556377] leading-relaxed">
+            Cloudflare Pages pe host karte hi <code>/api/sync</code> automatically detect ho jayega — dono phones live sync honge! (No Firebase needed!)
+          </p>
+          <div class="flex gap-2">
+            <button id="copyMyLinkBtn" class="btn-3d btn-sky flex-1 py-2.5 rounded-xl text-xs font-extrabold">📋 Copy My Link</button>
+            <button id="recheckSyncBtn" class="btn-3d btn-soft px-3 py-2.5 rounded-xl text-xs font-extrabold">🔄 Sync</button>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="logoutBtn" class="btn-3d btn-soft flex-1 py-2.5 rounded-xl text-xs font-extrabold">🚪 Logout / Switch</button>
+          <button id="resetMonthlyBtn" class="btn-3d btn-pink flex-1 py-2.5 rounded-xl text-xs font-extrabold">Reset Monthly</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DARE / TRUTH / BIRTHDAY -->
+  <div id="dareModal" class="fixed inset-0 z-[95] bg-black/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm p-6 text-center pop-in">
+      <div id="dareModalEmoji" class="text-5xl mb-2">😈</div>
+      <div id="dareModalTag" class="text-xs font-extrabold uppercase tracking-wider text-pink-500">Online Dare!</div>
+      <p id="dareModalText" class="text-base font-extrabold text-[#2b1e3f] mt-2 leading-snug"></p>
+      <div id="dareModalSub" class="text-xs text-[#6f5e88] mt-2"></div>
+      <div class="flex gap-2 mt-5">
+        <button id="dareNextBtn" class="btn-3d btn-soft flex-1 py-2.5 rounded-xl text-xs font-extrabold">Aur Ek 🎲</button>
+        <button onclick="closeModal('dareModal')" class="btn-3d btn-lav flex-1 py-2.5 rounded-xl text-xs font-extrabold">Done! ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <script>
+    // =========================================================================
+    // 1. GAMES & DEFAULTS
+    // =========================================================================
+    const GAMES = [
+      { id: 'likely', name: "Who's More Likely", emoji: '🤔', song: 'Thodi Si Daaru', audioPath: './audio/1_whos_more_likely.mp3', color: 'from-purple-100 to-fuchsia-50', border: 'border-purple-200', tag: 'Bestie Vote', bpm: 100, notes: [261.63, 329.63, 392.00, 440.00, 392.00, 329.63, 293.66, 392.00], bass: 130.81 },
+      { id: 'quiz', name: 'Bestie Quiz', emoji: '🧠', song: 'Boyfriend', audioPath: './audio/2_bestie_quiz.mp3', color: 'from-pink-100 to-rose-50', border: 'border-pink-200', tag: 'Timer Q&A', bpm: 112, notes: [329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63, 293.66], bass: 164.81 },
+      { id: 'memory', name: 'Memory Match', emoji: '🃏', song: 'For A Reason', audioPath: './audio/3_memory_match.mp3', color: 'from-sky-100 to-cyan-50', border: 'border-sky-200', tag: '3D Flip', bpm: 96, notes: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 329.63, 440.00], bass: 146.83 },
+      { id: 'ttt', name: 'Tic-Tac-Toe', emoji: '❌', song: 'Dilruba Dilnasheen', audioPath: './audio/4_tic_tac_toe.mp3', color: 'from-emerald-100 to-teal-50', border: 'border-emerald-200', tag: 'Classic 3D', bpm: 104, notes: [349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00, 440.00], bass: 174.61 },
+      { id: 'tap', name: 'Tap Battle', emoji: '⚡', song: 'Ashke', audioPath: './audio/5_tap_battle.mp3', color: 'from-amber-100 to-yellow-50', border: 'border-amber-200', tag: 'Speed Race', bpm: 128, notes: [392.00, 392.00, 493.88, 587.33, 523.25, 493.88, 440.00, 587.33], bass: 196.00 },
+      { id: 'tod', name: 'Truth or Dare', emoji: '🎡', song: 'Ilahi', audioPath: './audio/6_truth_or_dare.mp3', color: 'from-orange-100 to-amber-50', border: 'border-orange-200', tag: 'Spin Wheel', bpm: 116, notes: [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 523.25], bass: 130.81 },
+      { id: 'ludo', name: 'Pastel Ludo', emoji: '🎲', song: 'Real Bad Man', audioPath: './audio/7_ludo.mp3', color: 'from-indigo-100 to-violet-50', border: 'border-indigo-200', tag: '2-2 / 4-4', bpm: 108, notes: [220.00, 261.63, 329.63, 293.66, 220.00, 392.00, 329.63, 261.63], bass: 110.00 },
+      { id: 'fight', name: 'Roast Arena', emoji: '🥊', song: 'MF GABHRU!', audioPath: './audio/9_mf_gabhru.mp3', color: 'from-rose-100 to-pink-50', border: 'border-rose-200', tag: 'Voice Roast', bpm: 126, notes: [220.00, 261.63, 329.63, 261.63, 392.00, 329.63, 293.66, 246.94], bass: 110.00 },
+      { id: 'slap', name: 'Slap Fight', emoji: '✋', song: 'Straight Up', audioPath: './audio/8_fight_game.mp3', color: 'from-amber-100 to-orange-50', border: 'border-amber-300', tag: 'Power Meter', bpm: 124, notes: [196.00, 233.08, 293.66, 233.08, 349.23, 293.66, 233.08, 261.63], bass: 98.00 }
+    ];
+
+    const DEFAULT_ONLINE_DARES = [
+      "10 second ka full dramatic Bollywood style voice note bhejo!",
+      "24 ghante WhatsApp/Insta bio me likho: 'Officially Badmosh/Don se haar gaya/gayi 😭'",
+      "Agle 5 minute tak sirf emojis me baat karo — ek bhi word nahi!",
+      "Apni gallery ki koi ek random funny purani photo abhi bhejo!",
+      "Agle 3 messages me full 'Ji Sarkar / Ji Ma'am' style me reply do!",
+      "Apna nickname agle 24 ghante ke liye 'Drama Queen/King' rakho chat me!",
+      "Ekdum cringe pickup line bolke voice note bhejo!",
+      "Aakhri sent emoji ka logic 3 lines me samjhao!",
+      "Apne phone ki battery percentage ka screenshot bhejo aur justify karo!",
+      "30 second bina hase apna most serious selfie bhejo!",
+      "Saamne wale ki 3 asli tareef likh ke bhejo (bina sarcasm!)",
+      "Jo pehla gaana yaad aaye uski 2 lines gaa ke voice note bhejo!",
+      "Ek full cheesy 'Thank you bestie' paragraph bhejo!",
+      "Apne recent 3 emojis use karke ek comedy story banao!",
+      "Agli call pe 1 minute tak news anchor ki tarah baat karo!",
+      "Saamne wale ko 'Sir/Ma'am' bolke formal application likho chai/momos ke liye!",
+      "Bina vowel (a,e,i,o,u) use kiye apna intro bhejo!",
+      "Apna favourite embarrassing moment short me type karke bhejo!",
+      "Agle 10 minute tak har message ke end me 'Samjha/Samjhi Boss?' lagao!",
+      "Apne home screen wallpaper ka screenshot bhejo aur reason batao!",
+      "Apna 100% honest first impression likh ke bhejo!",
+      "Ek minute tak sirf Hindi shuddh words me reply do (zero English)!",
+      "Apna sabse zyada use kiya hua sticker 5 baar bhejo!",
+      "Ek funny poem banao sirf 4 lines ki — topic: bad-don!",
+      "Status pe ek mysterious line daalo: 'Aaj ek badi haar hui hai... 😌'"
+    ];
+
+    const DEFAULT_TRUTHS = [
+      "Sach bata — hum dono me se pehla message hamesha kaun karta hai?",
+      "Tera sabse secret comfort food kya hai?",
+      "Last time kis baat pe bina wajah hasi aa gayi thi?",
+      "Teri nazar me mera sabse funny habit kaunsa hai?",
+      "Ek aisi cheez jo tune aaj tak mujhse chhupai ho (safe wali)?",
+      "Agar hume ek movie banani pade, uska naam kya hoga?",
+      "Mera koi ek reply jo tujhe abhi bhi yaad hai?",
+      "Aaj ke din ka sabse cringe moment kya tha?",
+      "Sabse zyada gussa tujhe kis chhoti baat pe aata hai?",
+      "Online baat karte waqt kitni baar type karke delete kiya hai?",
+      "Kaun pehle apna phone chhod sakta hai 1 din ke liye?",
+      "Konsi habit hai jo tu change karna chahta/chahti hai?",
+      "Meri sabse achi quality jo tujhe genuinely pasand hai?",
+      "Subah uthte hi sabse pehla kaam kya karta/karti hai?",
+      "Agar 1 crore mil jaaye toh sabse pehli stupid cheez kya lega/legi?"
+    ];
+
+    const DEFAULT_LIKELY_QS = [
+      "Sabse zyada late reply karke 'so gaya/gayi tha/thi' bolne wala?",
+      "Ghar se nikalne me 1 ghanta extra lagane wala?",
+      "Raat ke 2 baje bina matlab random reels bhejne wala?",
+      "Chhoti si baat pe full Bollywood drama karne wala?",
+      "Pehle fight start karke phir khud hi sorry bolne wala?",
+      "Paise bachaane ki kasam kha ke agle din order karne wala?",
+      "Gana gaate waqt lyrics galat gaake full confidence dikhane wala?",
+      "Sabse zyada funny memes/stickers bhejne wala?",
+      "Ek hi photo 50 angles se kheenchne wala?",
+      "Serious situation me bhi hasne wala?",
+      "Recharge khatam hone pe last minute yaad dilane wala?",
+      "Bina reason 'Ek baat bataun?' bolke suspense banane wala?",
+      "Online shopping cart me 50 cheezein daal ke kuch na lene wala?",
+      "Phone battery 2% pe jeene wala legend?",
+      "Sabse jaldi bhook lagne wala?"
+    ];
+
+    const DEFAULT_QUIZ_QS = [
+      { q: "Badmosh aur Don ki bestie anniversary kab hai?", opts: ["14 Jan", "15 Dec", "08 April", "15 Aug"], ans: 1 },
+      { q: "Agar Don ko mood off ho, best instant fix kya hai?", opts: ["Lecture dena", "Chai/Momos + Memes", "Ignore karna", "So jaana"], ans: 1 },
+      { q: "Badmosh ka birthday kis month me aata hai?", opts: ["January", "April", "December", "June"], ans: 1 },
+      { q: "Don ka birthday kis date ko hai?", opts: ["14 Jan", "15 Dec", "08 Apr", "26 Jan"], ans: 0 },
+      { q: "Sabse dangerous online weapon kya hai?", opts: ["Seen-zone karna", "Typing... dikha ke gayab", "Sirf 'hmm' likhna", "Teeno barabar!"], ans: 3 },
+      { q: "Late reply dene ka national excuse kya hai?", opts: ["Network gaya tha", "So gaya/gayi tha/thi", "Phone silent tha", "Sab ke sab!"], ans: 3 },
+      { q: "Roast Battle ka golden rule kya hai?", opts: ["No galiyan, full banter", "Sirf rona", "Fight chhodna", "Block karna"], ans: 0 },
+      { q: "Hum dono ke duo me asli 'boss' kaun banta hai?", opts: ["Sirf Badmosh", "Sirf Don", "Dono barabar!", "WiFi router"], ans: 2 }
+    ];
+
+    const CLEAN_ROASTS = [
+      "Isse tez toh mera Wi-Fi reply deta hai! 📶",
+      "Kya punch tha bro, macchar bhi hans gaya! 🦟",
+      "Overconfidence free milta hai kya tere ilake me? 😌",
+      "Aaj dimag charge pe lagana bhool gaya/gayi kya? 🔋",
+      "Itna attitude toh full HP ke bina mat dikha! 😂",
+      "Kya strategy hai… direct haarne ka plan hai? 🏳️",
+      "Tera luck aaj 'out of service' lag raha hai! 📵",
+      "Bro Oscar chahiye kya itne drama ke liye? 🏆",
+      "Is attack se toh teddy bear bhi na dare! 🧸",
+      "Seen-zone se zyada dard is roast me hai! 🔥",
+      "Tu rehne de, chai pi aur aaram kar! ☕",
+      "Confidence level: 100, Damage level: 2! 🤣",
+      "Lagta hai aaj subah galat side se utha/uthi hai! 🛏️",
+      "Mere paas reply nahi tha, par phir bhi jeet gaya/gayi! 😎",
+      "Ek kaam kar, Google se naya move search kar! 🔍",
+      "Itni planning karke yahi haal? Sad react only! 😢",
+      "Tere moves se zyada unpredictable mera sleep schedule hai! 💤",
+      "Waah bhai, khud hi self-goal maar liya? ⚽",
+      "Aaj ka weather: 100% chance of roasting! ⛈️",
+      "Slow motion me mat khel, 2x pe aa! ⏩",
+      "Koi isse ek glass thanda paani do re! 🥤",
+      "Tu villain banna chahta/chahti hai par comedy lag raha hai! 🎭",
+      "Abhi toh trailer tha, picture abhi baaki hai! 🎬",
+      "Itna halka punch? Hawa chal rahi thi kya? 💨",
+      "Brain.exe has stopped responding! 💻",
+      "Tera defence mere excuse se bhi kamzor hai! 🛡️",
+      "Nice try boss… next life me try karna! ✨",
+      "Ek 'Hmm' bolke tera poora plan khatam! 💅",
+      "Chup chap dare ke liye ready ho ja! 😈",
+      "Victory meri likhi thi, bas formality baaki thi! 👑"
+    ];
+
+    const CURRENT_MONTH = new Date().toISOString().slice(0, 7);
+    const DEFAULT_LOCKS = {
+      badmosh: { pin: '0804', question: 'Humara asli secret duo naam kya hai?', answer: 'Badmosh & Don', customized: false },
+      don: { pin: '1401', question: 'Humari bestie anniversary (DDMM) kya hai?', answer: '1512', customized: false }
+    };
+
+    const DEFAULT_STATE = {
+      scores: { monthly: { badmosh: 0, don: 0 }, lifetime: { badmosh: 0, don: 0 } },
+      streak: { owner: null, count: 0 },
+      history: [],
+      awardedMatchIds: [],
+      dares: [...DEFAULT_ONLINE_DARES],
+      likelyQs: [...DEFAULT_LIKELY_QS],
+      quizQs: [...DEFAULT_QUIZ_QS],
+      notes: [
+        { id: 'welcome-1', author: 'badmosh', text: "Oye Don 😎! Welcome to humara secret adda! Aaj kis game me harna pasand karegi?", ts: '15 Dec • Bestie Day', createdAt: 1765756800000 },
+        { id: 'welcome-2', author: 'don', text: "Haha sapne dekh Badmosh 👻, Roast Arena me dekh lena!", ts: '15 Dec • Bestie Day', createdAt: 1765756860000 }
+      ],
+      locks: structuredClone(DEFAULT_LOCKS),
+      activeMonth: CURRENT_MONTH,
+      liveGames: {}
+    };
+
+    const STORAGE_KEY = 'badmosh_vs_don_final_v4';
+    let state = loadState();
+    let loggedRole = null;
+    let pendingLoginRole = 'badmosh';
+    let boardMode = 'monthly';
+    let audioOn = true;
+    let activeGameId = null;
+    let playMode = 'bot'; // 'live' (Cloudflare 2-phone, NO fake bot!) | 'bot' (solo practice)
+    let cfConnected = false;
+    let deletedNoteIds = [];
+    let galleryItems = [];
+    let syncTimer = null;
+    let audioCtx = null;
+    let synthLoopTimer = null;
+    let activeIntervals = [];
+    let activeGameRenderFn = null;
+
+    function roleName(r) { return r === 'badmosh' ? 'Badmosh' : 'Chota Don'; }
+    function roleEmoji(r) { return r === 'badmosh' ? '👻' : '😎'; }
+    function otherRole(r) { return r === 'badmosh' ? 'don' : 'badmosh'; }
+
+    function clearGameTimers() {
+      activeIntervals.forEach(id => { clearInterval(id); clearTimeout(id); });
+      activeIntervals = [];
+    }
+
+    function checkAutoMonthlyReset() {
+      if (state.activeMonth && state.activeMonth !== CURRENT_MONTH) {
+        const m = state.scores.monthly;
+        const winner = m.badmosh > m.don ? 'badmosh' : (m.don > m.badmosh ? 'don' : 'draw');
+        state.history.unshift({
+          id: Date.now(), game: `Monthly Crown (${state.activeMonth})`, winner, pts: 0,
+          label: winner === 'draw' ? `Tie (${m.badmosh}-${m.don})` : `${roleEmoji(winner)} ${roleName(winner)} won month (${m.badmosh}-${m.don})`,
+          time: 'Auto Reset'
+        });
+        state.scores.monthly = { badmosh: 0, don: 0 };
+        state.activeMonth = CURRENT_MONTH;
+        saveState();
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          scores: { ...structuredClone(DEFAULT_STATE.scores), ...(parsed.scores || {}) },
+          locks: {
+            badmosh: { ...DEFAULT_LOCKS.badmosh, ...(parsed.locks?.badmosh || {}) },
+            don: { ...DEFAULT_LOCKS.don, ...(parsed.locks?.don || {}) }
+          },
+          awardedMatchIds: Array.isArray(parsed.awardedMatchIds) ? parsed.awardedMatchIds : [],
+          liveGames: parsed.liveGames && typeof parsed.liveGames === 'object' ? parsed.liveGames : {}
+        };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+
+    function saveState(pushRemote = true) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (pushRemote && cfConnected) pushToCloudflare();
+    }
+
+    // =========================================================================
+    // 2. CLOUDFLARE PAGES /api/sync REAL-TIME 2-PHONE ENGINE (Zero Firebase!)
+    // =========================================================================
+    async function pushToCloudflare() {
+      if (!cfConnected && location.protocol === 'file:') return;
+      try {
+        const payload = {
+          data: {
+            scores: state.scores,
+            streak: state.streak,
+            history: state.history.slice(0, 40),
+            awardedMatchIds: state.awardedMatchIds.slice(-80),
+            dares: state.dares,
+            notes: state.notes.slice(-100),
+            locks: state.locks,
+            activeMonth: state.activeMonth,
+            liveGames: state.liveGames
+          },
+          deletedNoteIds
+        };
+        const res = await fetch('/api/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Sync not available');
+        const json = await res.json();
+        if (json && json.ok && json.data) {
+          cfConnected = true;
+          deletedNoteIds = [];
+          applyRemoteState(json.data);
+        }
+      } catch (e) {
+        updateSyncUI(false);
+      }
+    }
+
+    async function pullFromCloudflare(initial = false) {
+      if (location.protocol === 'file:') { updateSyncUI(false); return; }
+      try {
+        const res = await fetch('/api/sync', { cache: 'no-store' });
+        if (!res.ok) throw new Error('No /api/sync');
+        const json = await res.json();
+        if (json && json.ok) {
+          cfConnected = true;
+          if (initial && playMode === 'bot') {
+            playMode = 'live';
+          }
+          if (json.data) applyRemoteState(json.data);
+          updateSyncUI(true);
+        }
+      } catch (e) {
+        cfConnected = false;
+        updateSyncUI(false);
+      }
+    }
+
+    function applyRemoteState(remote) {
+      if (!remote) return;
+      state.scores = remote.scores || state.scores;
+      state.streak = remote.streak || state.streak;
+      state.history = remote.history || state.history;
+      state.awardedMatchIds = Array.isArray(remote.awardedMatchIds) ? remote.awardedMatchIds : state.awardedMatchIds;
+      state.dares = remote.dares || state.dares;
+      state.notes = remote.notes || state.notes;
+      if (remote.locks) state.locks = remote.locks;
+      if (remote.liveGames) state.liveGames = remote.liveGames;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      renderScoreboard(); renderNotes(); renderDares();
+      if (activeGameId && activeGameRenderFn && playMode === 'live') activeGameRenderFn();
+    }
+
+    function updateSyncUI(connected) {
+      const dot = document.getElementById('syncDot');
+      const label = document.getElementById('syncLabel');
+      const toggle = document.getElementById('playModeToggle');
+      const info = document.getElementById('cfStatusInfo');
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        label.textContent = playMode === 'live' ? 'Cloudflare Live (2-Phone)' : 'Synced • Solo Bot';
+        if (info) info.textContent = '✅ Connected to Cloudflare KV (/api/sync)! Dono phones live sync ho rahe hain.';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = playMode === 'live' ? 'Waiting for Cloudflare KV' : 'Solo Bot Mode';
+        if (info) info.innerHTML = 'Cloudflare Pages pe host karte hi <code>/api/sync</code> automatically detect ho jayega — dono phones live sync honge!';
+      }
+      if (toggle) {
+        toggle.textContent = playMode === 'live' ? '🟢 Live' : '🤖 Bot';
+        toggle.className = playMode === 'live'
+          ? 'px-2.5 py-2 rounded-xl bg-emerald-100 text-emerald-800 text-[11px] font-extrabold shadow-sm whitespace-nowrap transition'
+          : 'px-2.5 py-2 rounded-xl bg-amber-100 text-amber-800 text-[11px] font-extrabold shadow-sm whitespace-nowrap transition';
+      }
+    }
+
+    function startSyncLoop() {
+      if (syncTimer) clearInterval(syncTimer);
+      pullFromCloudflare(true);
+      syncTimer = setInterval(() => pullFromCloudflare(false), 2200);
+    }
+
+    document.getElementById('playModeToggle').addEventListener('click', () => {
+      playSfx('tap');
+      if (playMode === 'bot') {
+        playMode = 'live';
+        showToast(cfConnected ? '🟢 Live 2-Phone Mode ON! Real bestie ka wait hoga!' : 'Live Mode ON (Cloudflare pe host karne pe real sync chalega!)');
+      } else {
+        playMode = 'bot';
+        showToast('🤖 Solo Bot Mode ON — Akela practice karo!');
+      }
+      updateSyncUI(cfConnected);
+      if (activeGameId) openGame(activeGameId);
+    });
+
+    // =========================================================================
+    // 3. DUAL-ENGINE AUDIO (Real MP3 on Cloudflare + Synth Beat Fallback)
+    // =========================================================================
+    const bgAudio = document.getElementById('bgAudio');
+    bgAudio.volume = 0.65;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+
+    function stopSynthMusic() { if (synthLoopTimer) { clearInterval(synthLoopTimer); synthLoopTimer = null; } }
+
+    function startSynthMusic(game) {
+      stopSynthMusic();
+      if (!audioOn || !game) return;
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const stepMs = Math.round((60000 / (game.bpm || 108)) / 2);
+      let step = 0;
+      const labelEl = document.getElementById('musicModeLabel');
+      if (labelEl) labelEl.textContent = 'Preview Beat • MP3 plays on Cloudflare 🎶';
+
+      function tick() {
+        if (!audioOn || activeGameId !== game.id) { stopSynthMusic(); return; }
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'triangle'; osc.frequency.setValueAtTime(game.notes[step % game.notes.length], now);
+        gain.gain.setValueAtTime(0.06, now); gain.gain.exponentialRampToValueAtTime(0.001, now + (stepMs / 1000) * 1.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + (stepMs / 1000) * 1.7);
+
+        if (step % 2 === 0) {
+          const bOsc = ctx.createOscillator(), bGain = ctx.createGain();
+          bOsc.type = 'sine'; bOsc.frequency.setValueAtTime(game.bass || 130, now);
+          bOsc.frequency.exponentialRampToValueAtTime(55, now + 0.16);
+          bGain.gain.setValueAtTime(0.08, now); bGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          bOsc.connect(bGain); bGain.connect(ctx.destination);
+          bOsc.start(now); bOsc.stop(now + 0.19);
+        }
+        step++;
+      }
+      tick();
+      synthLoopTimer = setInterval(tick, stepMs);
+    }
+
+    let roastVoiceTurn = 0;
+    let lastRoastVoiceLabel = 'Male Hindi Voice';
+    let lastSpokenRoast = '';
+    function stopRoastVoice() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+      try { bgAudio.volume = 1; } catch {}
+    }
+    function pickHindiVoice(gender) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const hiVoices = voices.filter(v => /^hi(-|_|$)/i.test(v.lang) || /hindi/i.test(v.name));
+      const inVoices = voices.filter(v => /^en(-|_)(in|gb)/i.test(v.lang) || /india/i.test(v.name));
+      const pool = hiVoices.length ? hiVoices : (inVoices.length ? inVoices : voices);
+      if (!pool.length) return null;
+      const femaleRe = /female|swara|kalpana|lekha|heera|neerja|aditi|raveena|ananya|priya|google हिन्दी|zira|samantha|veena/i;
+      const maleRe = /male|madhur|hemant|prabhat|rishi|dev|arjun|david|alex|mark/i;
+      const match = pool.find(v => gender === 'female' ? femaleRe.test(v.name) : maleRe.test(v.name));
+      if (match) return match;
+      return pool[gender === 'female' ? (pool.length > 1 ? 1 : 0) : 0];
+    }
+    function speakRoastHindi(rawText, forcedGender = null) {
+      if (!rawText) return;
+      const clean = rawText
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+        .replace(/[“”"']/g, '')
+        .replace(/\(-?\d+\s*HP\)/gi, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      lastSpokenRoast = clean;
+      const gender = forcedGender || (roastVoiceTurn++ % 2 === 0 ? 'male' : 'female');
+      lastRoastVoiceLabel = gender === 'female' ? 'Female Hindi Voice' : 'Male Hindi Voice';
+      if (!audioOn || !('speechSynthesis' in window) || !clean) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(clean);
+        u.lang = 'hi-IN';
+        const v = pickHindiVoice(gender);
+        if (v) u.voice = v;
+        u.pitch = gender === 'female' ? 1.2 : 0.85;
+        u.rate = gender === 'female' ? 1.05 : 1.02;
+        u.volume = 1;
+        u.onstart = () => { try { bgAudio.volume = 0.16; } catch {} };
+        u.onend = () => { try { bgAudio.volume = 1; } catch {} };
+        u.onerror = () => { try { bgAudio.volume = 1; } catch {} };
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); } catch {}
+    }
+
+    function stopAllMusic() { stopSynthMusic(); stopRoastVoice(); bgAudio.pause(); }
+
+    bgAudio.addEventListener('error', () => {
+      if (!activeGameId || !audioOn) return;
+      const game = GAMES.find(g => g.id === activeGameId);
+      if (game) startSynthMusic(game);
+    });
+
+    function playGameTrack(game) {
+      stopAllMusic();
+      document.getElementById('musicTrackName').textContent = game.song;
+      const labelEl = document.getElementById('musicModeLabel');
+      if (labelEl) labelEl.textContent = audioOn ? 'Now Playing 🎵' : 'Muted 🔇';
+      if (!audioOn) return;
+      getAudioCtx();
+      bgAudio.src = game.audioPath;
+      const p = bgAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.then(() => { stopSynthMusic(); if (labelEl) labelEl.textContent = 'Now Playing Original MP3 🎧'; })
+         .catch(() => startSynthMusic(game));
+      } else startSynthMusic(game);
+    }
+
+    function updateSpeakerIcons() {
+      const emoji = audioOn ? '🔊' : '🔇';
+      document.getElementById('globalSpeakerBtn').textContent = emoji;
+      document.getElementById('gameSpeakerBtn').textContent = emoji;
+    }
+
+    function toggleAudioMaster() {
+      audioOn = !audioOn; updateSpeakerIcons();
+      const labelEl = document.getElementById('musicModeLabel');
+      if (!audioOn) { stopAllMusic(); if (labelEl) labelEl.textContent = 'Muted 🔇'; showToast('Audio Muted 🔇'); }
+      else {
+        getAudioCtx(); playSfx('tap');
+        if (activeGameId) { const g = GAMES.find(x => x.id === activeGameId); if (g) playGameTrack(g); }
+        showToast('Audio On 🔊');
+      }
+    }
+    document.getElementById('globalSpeakerBtn').addEventListener('click', toggleAudioMaster);
+    document.getElementById('gameSpeakerBtn').addEventListener('click', toggleAudioMaster);
+
+    function playSfx(type) {
+      if (!audioOn) return;
+      const ctx = getAudioCtx(); if (!ctx) return;
+      const now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      if (type === 'tap') { osc.type = 'sine'; osc.frequency.setValueAtTime(520, now); osc.frequency.exponentialRampToValueAtTime(760, now + 0.06); gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08); osc.start(now); osc.stop(now + 0.09); }
+      else if (type === 'win') { [523, 659, 784, 1046].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.value = f; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.09, now + i * 0.08); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.25); o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.26); }); }
+      else if (type === 'hit') { osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.exponentialRampToValueAtTime(55, now + 0.14); gain.gain.setValueAtTime(0.11, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15); osc.start(now); osc.stop(now + 0.16); }
+      else if (type === 'heal') { osc.type = 'sine'; osc.frequency.setValueAtTime(440, now); osc.frequency.exponentialRampToValueAtTime(880, now + 0.2); gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24); osc.start(now); osc.stop(now + 0.25); }
+      else if (type === 'wrong') { osc.type = 'square'; osc.frequency.setValueAtTime(220, now); osc.frequency.linearRampToValueAtTime(140, now + 0.2); gain.gain.setValueAtTime(0.07, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22); osc.start(now); osc.stop(now + 0.23); }
+      else if (type === 'dice') { osc.type = 'triangle'; osc.frequency.setValueAtTime(300, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.1); gain.gain.setValueAtTime(0.08, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12); osc.start(now); osc.stop(now + 0.13); }
+      else if (type === 'slap') {
+        const len = Math.floor(ctx.sampleRate * 0.14), buf = ctx.createBuffer(1, len, ctx.sampleRate), data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.03));
+        const noise = ctx.createBufferSource(); noise.buffer = buf;
+        const filt = ctx.createBiquadFilter(); filt.type = 'bandpass'; filt.frequency.value = 1800; filt.Q.value = 0.9;
+        const ng = ctx.createGain(); ng.gain.setValueAtTime(0.35, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        noise.connect(filt); filt.connect(ng); ng.connect(ctx.destination); noise.start(now);
+      }
+    }
+
+    // =========================================================================
+    // 4. HELPERS & SCORE GUARD
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastInner').textContent = msg;
+      t.classList.remove('opacity-0', '-translate-y-2'); t.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('opacity-0', '-translate-y-2'); t.classList.remove('opacity-100', 'translate-y-0'); }, 2700);
+    }
+    function boomConfetti() { if (typeof confetti === 'function') confetti({ particleCount: 75, spread: 70, origin: { y: 0.65 }, colors: ['#a77bff', '#ff6fa5', '#43d392', '#63b5ff', '#ffd166'] }); }
+    function openModal(id) { const m = document.getElementById(id); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); lucide.createIcons(); } }
+    function closeModal(id) { const m = document.getElementById(id); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
+
+    function awardWin(winner, gameName, pts = 10, note = '', matchId = null) {
+      if (matchId && state.awardedMatchIds.includes(matchId)) return; // anti double-score guard
+      if (matchId) state.awardedMatchIds = [...state.awardedMatchIds, matchId].slice(-80);
+
+      if (winner === 'draw') {
+        state.scores.monthly.badmosh += 5; state.scores.monthly.don += 5;
+        state.scores.lifetime.badmosh += 5; state.scores.lifetime.don += 5;
+      } else {
+        state.scores.monthly[winner] += pts; state.scores.lifetime[winner] += pts;
+        if (state.streak.owner === winner) state.streak.count += 1;
+        else { state.streak.owner = winner; state.streak.count = 1; }
+        if (state.streak.count === 3) {
+          state.scores.monthly[winner] += 5; state.scores.lifetime[winner] += 5;
+          showToast(winner === 'badmosh' ? '👻 BADMOSH MODE UNLOCKED! +5 Bonus 🔥' : '😎 ULTIMATE DON UNLOCKED! +5 Bonus 🔥');
+        }
+      }
+      const label = winner === 'draw' ? 'Draw (+5 each)' : `${roleEmoji(winner)} ${roleName(winner)} won`;
+      state.history.unshift({ id: Date.now(), game: gameName, winner, pts, label: note ? `${label} • ${note}` : label, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      state.history = state.history.slice(0, 40);
+      saveState(); renderScoreboard();
+      if (winner !== 'draw') { playSfx('win'); boomConfetti(); }
+    }
+
+    function openRandomDareModal(loserName = '') {
+      const list = state.dares.length ? state.dares : DEFAULT_ONLINE_DARES;
+      document.getElementById('dareModalEmoji').textContent = loserName ? '😂' : '😈';
+      document.getElementById('dareModalTag').textContent = loserName ? `${loserName} ke liye Online Dare!` : 'Random Online Dare!';
+      document.getElementById('dareModalText').textContent = list[Math.floor(Math.random() * list.length)];
+      document.getElementById('dareModalSub').textContent = 'Screenshot / voice note proof bhejna zaroori hai! 📸';
+      openModal('dareModal');
+    }
+    document.getElementById('dareNextBtn').addEventListener('click', () => { playSfx('tap'); openRandomDareModal(''); });
+
+    function applyProfileTheme(role) {
+      const safeRole = role === 'don' ? 'don' : 'badmosh';
+      document.documentElement.setAttribute('data-theme', safeRole);
+      document.body.setAttribute('data-theme', safeRole);
+      const isBad = safeRole === 'badmosh';
+      const avatar = document.getElementById('headerAvatar');
+      if (avatar) {
+        avatar.textContent = roleEmoji(safeRole);
+        avatar.className = isBad
+          ? 'w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 to-sky-400 flex items-center justify-center text-xl shadow-md shrink-0'
+          : 'w-10 h-10 rounded-2xl bg-gradient-to-br from-pink-500 to-orange-400 flex items-center justify-center text-xl shadow-md shrink-0';
+      }
+      const greeting = document.getElementById('headerGreeting');
+      if (greeting) greeting.textContent = `Hey ${roleName(safeRole)} ${roleEmoji(safeRole)}`;
+      const notesSub = document.getElementById('notesSubLabel');
+      if (notesSub) notesSub.textContent = isBad
+        ? 'Tere messages right (Lavender/Sky) • Chota Don ke left (White)'
+        : 'Tere messages right (Pink/Peach) • Badmosh ke left (White)';
+      const cardBad = document.getElementById('cardScoreBadmosh');
+      const cardDon = document.getElementById('cardScoreDon');
+      if (cardBad) cardBad.className = `p-3 rounded-2xl bg-gradient-to-br from-purple-100/95 to-sky-100/80 border-2 ${isBad ? 'border-purple-500 ring-2 ring-purple-300 shadow-md' : 'border-purple-200 opacity-85'}`;
+      if (cardDon) cardDon.className = `p-3 rounded-2xl bg-gradient-to-br from-pink-100/95 to-orange-100/80 border-2 ${!isBad ? 'border-pink-500 ring-2 ring-pink-300 shadow-md' : 'border-pink-200 opacity-85'}`;
+      const cdSub = document.getElementById('countdownSub');
+      if (cdSub) cdSub.textContent = isBad ? "Chota Don ka B'day sabse pehle! 🎂" : "Badmosh ka B'day countdown! 🎈";
+      const lockHead = document.getElementById('settingsLockHeading');
+      if (lockHead) lockHead.style.color = isBad ? '#6d28d9' : '#db2777';
+      // Refresh bottom nav active state immediately so Hub pill matches theme on login
+      const activeView = ['home', 'board', 'notes', 'gallery'].find(id => {
+        const el = document.getElementById(`view-${id}`);
+        return el && !el.classList.contains('hidden');
+      }) || 'home';
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === activeView;
+        btn.className = active
+          ? 'nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl theme-nav-active transition'
+          : 'nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition';
+      });
+    }
+
+    function checkBirthdaySurprise(role) {
+      const now = new Date(), d = now.getDate(), m = now.getMonth();
+      if (role === 'don' && m === 0 && d === 14) {
+        boomConfetti();
+        document.getElementById('dareModalEmoji').textContent = '🎂';
+        document.getElementById('dareModalTag').textContent = 'HAPPY BIRTHDAY CHOTA DON 😎!';
+        document.getElementById('dareModalText').textContent = 'Happy Birthday meri bestie Chota Don! Party aur endless laughs pakke! 🥳';
+        document.getElementById('dareModalSub').textContent = 'Badmosh ki taraf se special surprise!';
+        openModal('dareModal');
+      } else if (role === 'badmosh' && m === 3 && d === 8) {
+        boomConfetti();
+        document.getElementById('dareModalEmoji').textContent = '🎈';
+        document.getElementById('dareModalTag').textContent = 'HAPPY BIRTHDAY BADMOSH 👻!';
+        document.getElementById('dareModalText').textContent = 'Happy Birthday Badmosh legend! Aaj koi dare nahi, sirf celebration! 🥳';
+        document.getElementById('dareModalSub').textContent = 'Chota Don ki taraf se special surprise!';
+        openModal('dareModal');
+      }
+    }
+
+    function updateCountdowns() {
+      const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      function nextDateInfo(monthIdx, day, birthYear) {
+        let target = new Date(today.getFullYear(), monthIdx, day);
+        if (target < today) target = new Date(today.getFullYear() + 1, monthIdx, day);
+        return { days: Math.round((target - today) / 86400000), age: target.getFullYear() - birthYear };
+      }
+      const donInfo = nextDateInfo(0, 14, 2011), badInfo = nextDateInfo(3, 8, 2010);
+      document.getElementById('cdDon').textContent = donInfo.days === 0 ? 'TODAY 🎉' : `${donInfo.days}d`;
+      document.getElementById('ageDon').textContent = donInfo.age;
+      document.getElementById('cdBadmosh').textContent = badInfo.days === 0 ? 'TODAY 🎉' : `${badInfo.days}d`;
+      document.getElementById('ageBadmosh').textContent = badInfo.age;
+      const diff = Math.floor((today - new Date(2026, 11, 15)) / 86400000);
+      document.getElementById('daysTogether').textContent = diff >= 0 ? `${diff}d` : `${Math.abs(diff)}d left`;
+    }
+
+    function attachTiltEffects() {
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = card.getBoundingClientRect();
+          card.style.transform = `perspective(700px) rotateX(${(-((e.clientY - r.top) / r.height - 0.5) * 7).toFixed(2)}deg) rotateY(${(((e.clientX - r.left) / r.width - 0.5) * 7).toFixed(2)}deg) translateY(-2px)`;
+        });
+        card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    // =========================================================================
+    // 5. LOCK SCREEN (Hides default hint automatically once PIN is customized!)
+    // =========================================================================
+    function normAns(s) { return (s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, ''); }
+    function showRolePicker() {
+      stopAllMusic();
+      document.getElementById('lockPickStep').classList.remove('hidden');
+      document.getElementById('lockAuthStep').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('bottomNav').classList.add('hidden');
+      lucide.createIcons();
+    }
+    function selectLoginRole(role) {
+      getAudioCtx(); playSfx('tap');
+      pendingLoginRole = role;
+      applyProfileTheme(role);
+      const isBad = role === 'badmosh', lock = state.locks[role];
+      document.getElementById('lockPickStep').classList.add('hidden');
+      document.getElementById('lockAuthStep').classList.remove('hidden');
+      document.getElementById('lockRoleEmoji').textContent = roleEmoji(role);
+      document.getElementById('lockRoleTitle').textContent = `${roleName(role)} Login`;
+      document.getElementById('lockRoleSub').textContent = isBad ? 'Lavender Space — Sirf Badmosh ke liye!' : 'Pink Space — Sirf Chota Don ke liye!';
+      document.getElementById('lockQuestionLabel').textContent = `Sawaal: ${lock.question}`;
+      document.getElementById('lockPinInput').value = '';
+      document.getElementById('lockAnsInput').value = '';
+      document.getElementById('lockError').textContent = '';
+      document.getElementById('lockHintText').classList.add('hidden');
+      document.getElementById('lockHintText').textContent = lock.customized
+        ? 'Hint: Apna set kiya hua private PIN & jawaab yaad rakh 😉'
+        : (isBad ? "Default PIN: 0804 • Ans: Badmosh & Don" : "Chota Don Default PIN: 1401 • Ans: 1512");
+      document.getElementById('unlockBtn').className = `btn-3d ${isBad ? 'btn-lav' : 'btn-pink'} w-full py-3.5 rounded-2xl font-extrabold text-base mt-1`;
+      lucide.createIcons();
+    }
+    function backToRolePick() { playSfx('tap'); showRolePicker(); }
+    const WRONG_ROASTS = ["Nice try, chal nikal! 😂", "Pakda gaya/gayi! Ye dusre ki profile hai 🚫", "Galat PIN bro — security alert! 🤣", "Asli Badmosh/Don ko bula! 👻😎"];
+    function attemptUnlock() {
+      const pin = document.getElementById('lockPinInput').value.trim();
+      const ans = document.getElementById('lockAnsInput').value.trim();
+      const lock = state.locks[pendingLoginRole];
+      if (pin === lock.pin && normAns(ans) === normAns(lock.answer)) {
+        loggedRole = pendingLoginRole; applyProfileTheme(loggedRole); getAudioCtx(); playSfx('win'); boomConfetti();
+        document.getElementById('lockScreen').classList.add('hidden');
+        document.getElementById('appShell').classList.remove('hidden');
+        document.getElementById('bottomNav').classList.remove('hidden');
+        renderScoreboard(); renderNotes(); updateSyncUI(cfConnected);
+        showToast(`Welcome ${roleName(loggedRole)} ${roleEmoji(loggedRole)}!`);
+        checkBirthdaySurprise(loggedRole); lucide.createIcons();
+      } else {
+        playSfx('wrong');
+        const card = document.getElementById('lockCard');
+        card.classList.remove('animate-shake'); void card.offsetWidth; card.classList.add('animate-shake');
+        document.getElementById('lockError').textContent = WRONG_ROASTS[Math.floor(Math.random() * WRONG_ROASTS.length)];
+      }
+    }
+    document.getElementById('unlockBtn').addEventListener('click', attemptUnlock);
+    document.getElementById('lockAnsInput').addEventListener('keydown', e => { if (e.key === 'Enter') attemptUnlock(); });
+    document.getElementById('lockPinInput').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('lockAnsInput').focus(); });
+    document.getElementById('lockHintBtn').addEventListener('click', () => document.getElementById('lockHintText').classList.toggle('hidden'));
+
+    // =========================================================================
+    // 6. NAV & SETTINGS
+    // =========================================================================
+    function switchTab(tab) {
+      playSfx('tap'); clearGameTimers();
+      if (tab !== 'game') { stopAllMusic(); activeGameId = null; activeGameRenderFn = null; }
+      ['home', 'game', 'board', 'notes', 'gallery'].forEach(id => document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab));
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.className = active ? 'nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl theme-nav-active transition' : 'nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' }); lucide.createIcons();
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.nav)));
+    function exitGame() { switchTab('home'); }
+
+    document.getElementById('openSettingsBtn').addEventListener('click', () => {
+      const r = loggedRole || 'badmosh', lock = state.locks[r];
+      document.getElementById('settingsLockHeading').textContent = `🔐 ${roleName(r)} ${roleEmoji(r)} ki Lock Settings`;
+      document.getElementById('setPin').value = lock.pin;
+      document.getElementById('setQuestion').value = lock.question;
+      document.getElementById('setAnswer').value = lock.answer;
+      openModal('settingsModal');
+    });
+    document.getElementById('saveLockSettingsBtn').addEventListener('click', () => {
+      const r = loggedRole || 'badmosh';
+      const p = document.getElementById('setPin').value.trim(), q = document.getElementById('setQuestion').value.trim(), a = document.getElementById('setAnswer').value.trim();
+      if (!/^\d{4}$/.test(p)) return showToast('PIN exact 4 digits ka hona chahiye!');
+      if (!q || !a) return showToast('Question aur Answer dono bharo!');
+      state.locks[r] = { pin: p, question: q, answer: a, customized: true }; saveState();
+      showToast('Teri lock update ho gayi! Hint hidden! 🔐'); closeModal('settingsModal');
+    });
+    document.getElementById('copyMyLinkBtn').addEventListener('click', () => {
+      const base = location.origin + location.pathname;
+      const link = `${base}?user=${loggedRole || 'badmosh'}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast('Link copied! Apne phone pe save kar 📋')).catch(() => fallbackCopy(link));
+      } else fallbackCopy(link);
+    });
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Link copied! 📋'); } catch (e) { showToast(text); }
+      document.body.removeChild(ta);
+    }
+    document.getElementById('recheckSyncBtn').addEventListener('click', () => { pullFromCloudflare(false); showToast('Sync checked! 🔄'); });
+    document.getElementById('logoutBtn').addEventListener('click', () => { closeModal('settingsModal'); loggedRole = null; showRolePicker(); });
+    document.getElementById('resetMonthlyBtn').addEventListener('click', () => {
+      state.scores.monthly = { badmosh: 0, don: 0 }; saveState(); renderScoreboard();
+      showToast('Monthly scoreboard reset! 🆕'); closeModal('settingsModal');
+    });
+
+    // =========================================================================
+    // 7. RENDER SECTIONS
+    // =========================================================================
+    function renderGameGrid() {
+      document.getElementById('gameGrid').innerHTML = GAMES.map(g => `
+        <button onclick="openGame('${g.id}')" class="tilt-card text-left p-3.5 rounded-3xl bg-gradient-to-br ${g.color} border-2 ${g.border} shadow-sm active:scale-[0.98] transition">
+          <div class="flex items-start justify-between"><span class="text-3xl">${g.emoji}</span><span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white/80 text-[#3d2c59]">${g.tag}</span></div>
+          <div class="text-sm font-extrabold mt-2.5 text-[#2b1e3f]">${g.name}</div>
+          <div class="text-[10px] font-semibold text-[#6f5e88] mt-0.5 truncate">🎵 ${g.song}</div>
+        </button>`).join('');
+      attachTiltEffects();
+    }
+    function renderScoreboard() {
+      const s = state.scores[boardMode];
+      document.getElementById('homeScoreBadmosh').textContent = s.badmosh;
+      document.getElementById('homeScoreDon').textContent = s.don;
+      document.getElementById('leaderCrownText').textContent = s.badmosh > s.don ? '👻 Badmosh aage hai!' : (s.don > s.badmosh ? '😎 Don aage hai!' : 'Barabar chal raha hai!');
+      document.getElementById('badgeBadmosh').textContent = state.streak.owner === 'badmosh' && state.streak.count >= 3 ? `🔥 Badmosh Mode (${state.streak.count})` : (state.streak.owner === 'badmosh' && state.streak.count > 0 ? `Streak x${state.streak.count}` : '');
+      document.getElementById('badgeDon').textContent = state.streak.owner === 'don' && state.streak.count >= 3 ? `🔥 Ultimate Don (${state.streak.count})` : (state.streak.owner === 'don' && state.streak.count > 0 ? `Streak x${state.streak.count}` : '');
+      document.getElementById('monthLabel').textContent = `Season: ${state.activeMonth} (auto-resets every month!)`;
+
+      const me = loggedRole || 'badmosh';
+      const myWins = state.history.filter(h => h.winner === me).length;
+      const totalDecided = state.history.filter(h => h.winner === 'badmosh' || h.winner === 'don').length;
+      document.getElementById('myWinsCount').textContent = myWins;
+      document.getElementById('myWinRate').textContent = totalDecided ? `${Math.round((myWins / totalDecided) * 100)}%` : '0%';
+      document.getElementById('myStreakVal').textContent = state.streak.owner === me ? state.streak.count : 0;
+
+      document.querySelectorAll('.board-mode-btn').forEach(btn => {
+        const active = btn.dataset.boardMode === boardMode;
+        btn.className = active ? 'board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-purple-700 shadow-sm' : 'board-mode-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#6f5e88]';
+      });
+      const total = Math.max(1, s.badmosh + s.don), bp = Math.round((s.badmosh / total) * 100);
+      const rows = [
+        { name: '👻 Badmosh', score: s.badmosh, pct: s.badmosh === 0 && s.don === 0 ? 50 : bp, bar: 'bg-gradient-to-r from-purple-500 to-sky-400', text: 'text-purple-700' },
+        { name: '😎 Don', score: s.don, pct: s.badmosh === 0 && s.don === 0 ? 50 : 100 - bp, bar: 'bg-gradient-to-r from-pink-500 to-orange-400', text: 'text-pink-600' }
+      ].sort((a, b) => b.score - a.score);
+      document.getElementById('leaderboardDetail').innerHTML = rows.map((r, i) => `
+        <div class="p-3 rounded-2xl bg-white/85 border border-purple-100">
+          <div class="flex items-center justify-between text-sm font-extrabold"><span>#${i + 1} ${r.name}</span><span class="${r.text}">${r.score} pts</span></div>
+          <div class="w-full h-2.5 bg-purple-100 rounded-full mt-2 overflow-hidden"><div class="h-full ${r.bar} rounded-full transition-all duration-500" style="width:${r.pct}%"></div></div>
+        </div>`).join('');
+      document.getElementById('matchHistoryList').innerHTML = state.history.length
+        ? state.history.map(h => `<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/85 border border-purple-100 text-xs"><div class="min-w-0"><span class="font-extrabold">${escapeHtml(h.game)}</span><div class="text-[11px] text-[#6f5e88] truncate">${escapeHtml(h.label)}</div></div><span class="text-[10px] font-bold text-purple-500 shrink-0 ml-2">${escapeHtml(h.time)}</span></div>`).join('')
+        : `<p class="text-xs text-[#6f5e88] text-center py-3">Abhi koi match nahi khela — chalo shuru karein! 🎮</p>`;
+    }
+    document.querySelectorAll('.board-mode-btn').forEach(btn => btn.addEventListener('click', () => { playSfx('tap'); boardMode = btn.dataset.boardMode; renderScoreboard(); }));
+
+    function renderDares() {
+      document.getElementById('dareListPreview').innerHTML = state.dares.map((d, i) => `<div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-purple-50/70 border border-purple-100 text-xs font-semibold"><span>${i + 1}. ${escapeHtml(d)}</span><button onclick="removeDare(${i})" class="text-rose-400 hover:text-rose-600 shrink-0">✕</button></div>`).join('');
+    }
+    function removeDare(idx) { state.dares.splice(idx, 1); saveState(); renderDares(); }
+    document.getElementById('addDareBtn').addEventListener('click', () => {
+      const inp = document.getElementById('newDareInput'), v = inp.value.trim(); if (!v) return;
+      state.dares.unshift(v); inp.value = ''; saveState(); renderDares(); playSfx('tap'); showToast('Nayi online dare add ho gayi! 😈');
+    });
+
+    document.getElementById('saveNoteBtn').addEventListener('click', () => {
+      const inp = document.getElementById('newNoteInput'), txt = inp.value.trim();
+      if (!txt) return showToast('Kuch toh likho pehle! 💌');
+      state.notes.push({
+        id: 'n-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        author: loggedRole || 'badmosh', text: txt, createdAt: Date.now(),
+        ts: new Date().toLocaleDateString([], { day: '2-digit', month: 'short' }) + ' • ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      inp.value = ''; saveState(); renderNotes(); playSfx('tap');
+      const feed = document.getElementById('notesFeed'); feed.scrollTop = feed.scrollHeight;
+    });
+    function deleteNote(id) {
+      deletedNoteIds.push(id);
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState(); renderNotes();
+    }
+    function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function renderNotes() {
+      const me = loggedRole || 'badmosh';
+      document.getElementById('notesCountBadge').textContent = state.notes.length;
+      document.getElementById('notesFeed').innerHTML = state.notes.map(n => {
+        const isMine = n.author === me;
+        return `<div class="flex ${isMine ? 'justify-end' : 'justify-start'}"><div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl shadow-sm ${isMine ? 'theme-bubble-me' : 'theme-bubble-other'}"><div class="flex items-center justify-between gap-3 text-[10px] font-bold opacity-85 mb-0.5"><span>${isMine ? 'You' : `${roleEmoji(n.author)} ${roleName(n.author)}`}</span><button onclick="deleteNote('${n.id}')" class="opacity-70 hover:opacity-100">✕</button></div><p class="text-sm font-semibold leading-snug break-words whitespace-pre-wrap">${escapeHtml(n.text)}</p><div class="text-[9px] opacity-75 text-right mt-1">${escapeHtml(n.ts)}</div></div></div>`;
+      }).join('');
+    }
+
+    const PLACEHOLDER_SLOTS = [
+      { title: 'Bestie Day 1', date: '15 Dec 2026', emoji: '🤝', bg: 'from-purple-100 to-pink-100' },
+      { title: "Don's B'day", date: '14 Jan 2027', emoji: '🎂', bg: 'from-pink-100 to-amber-100' },
+      { title: "Badmosh's B'day", date: '08 Apr 2027', emoji: '🎈', bg: 'from-sky-100 to-purple-100' },
+      { title: 'Future Crazy Memory', date: 'Coming Soon', emoji: '📸', bg: 'from-emerald-100 to-sky-100' }
+    ];
+    function renderGallery() {
+      const up = galleryItems.map(it => `<div class="glass-card p-2 pb-3 pop-in"><img src="${it.url}" alt="${escapeHtml(it.name)}" class="w-full h-36 object-cover rounded-2xl" /><div class="text-xs font-extrabold mt-2 px-1 truncate">${escapeHtml(it.name)}</div><div class="text-[10px] text-[#6f5e88] px-1">Preview Only</div></div>`).join('');
+      const ph = PLACEHOLDER_SLOTS.map(p => `<div class="glass-card p-2.5 pb-3 text-center tilt-card"><div class="w-full h-32 rounded-2xl bg-gradient-to-br ${p.bg} border-2 border-dashed border-white flex flex-col items-center justify-center"><span class="text-4xl mb-1">${p.emoji}</span><span class="text-[10px] font-bold text-[#6f5e88] bg-white/70 px-2 py-0.5 rounded-full">Photo Slot</span></div><div class="text-xs font-extrabold mt-2">${p.title}</div><div class="text-[10px] text-[#6f5e88]">${p.date}</div></div>`).join('');
+      document.getElementById('galleryGrid').innerHTML = up + ph; attachTiltEffects();
+    }
+    document.getElementById('galleryFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      galleryItems.unshift({ url: URL.createObjectURL(file), name: file.name.replace(/\.[^.]+$/, '') });
+      renderGallery(); showToast('Memory preview add ho gaya! 📸');
+    });
+
+    // =========================================================================
+    // 8. GAMES (Real Live 2-Phone Cloudflare Sync OR Optional Solo Bot!)
+    // =========================================================================
+    function openGame(gameId) {
+      const game = GAMES.find(g => g.id === gameId); if (!game) return;
+      getAudioCtx(); playSfx('tap');
+      activeGameId = gameId; activeGameRenderFn = null;
+      document.getElementById('activeGameTitle').textContent = game.name;
+      document.getElementById('activeGameEmoji').textContent = game.emoji;
+      updateSpeakerIcons();
+      switchTab('game');
+      playGameTrack(game);
+
+      const area = document.getElementById('gameArea');
+      if (gameId === 'likely') renderLikelyGame(area);
+      else if (gameId === 'quiz') renderQuizGame(area);
+      else if (gameId === 'memory') renderMemoryGame(area);
+      else if (gameId === 'ttt') renderTicTacToe(area);
+      else if (gameId === 'tap') renderTapBattle(area);
+      else if (gameId === 'tod') renderTruthOrDare(area);
+      else if (gameId === 'ludo') renderLudoGame(area);
+      else if (gameId === 'fight') renderRoastArena(area);
+      else if (gameId === 'slap') renderSlapFight(area);
+      lucide.createIcons();
+    }
+
+    function modeBadge() {
+      return playMode === 'live'
+        ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">🟢 Live 2-Phone</span>`
+        : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🤖 Solo Bot</span>`;
+    }
+
+    // 1. WHO'S MORE LIKELY
+    function renderLikelyGame(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      let idx = 0, matches = 0, myPick = null, oppPick = null, revealed = false;
+      function draw() {
+        const q = state.likelyQs[idx % state.likelyQs.length];
+        if (playMode === 'live' && state.liveGames.likely && state.liveGames.likely.idx === idx) {
+          const g = state.liveGames.likely;
+          myPick = g.votes?.[me] || null; oppPick = g.votes?.[opp] || null;
+          revealed = Boolean(myPick && oppPick);
+        }
+        if (revealed) {
+          const matched = myPick === oppPick;
+          area.innerHTML = `
+            <div class="text-center space-y-4 pop-in">
+              <div class="flex justify-between items-center"><span class="text-xs font-extrabold text-purple-600">Q ${idx + 1}/5</span>${modeBadge()}</div>
+              <p class="text-lg font-extrabold leading-snug">"${escapeHtml(q)}"</p>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="p-3 rounded-2xl bg-purple-50 border border-purple-200"><div class="text-xs font-bold text-purple-700">${roleEmoji(me)} Tune kaha</div><div class="text-lg font-black mt-1">${roleEmoji(myPick)} ${roleName(myPick)}</div></div>
+                <div class="p-3 rounded-2xl bg-pink-50 border border-pink-200"><div class="text-xs font-bold text-pink-600">${roleEmoji(opp)} ${roleName(opp)}</div><div class="text-lg font-black mt-1">${roleEmoji(oppPick)} ${roleName(oppPick)}</div></div>
+              </div>
+              <div class="p-3 rounded-2xl ${matched ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} font-extrabold text-sm">${matched ? '🎉 MATCH! +5 Sync Points!' : '😂 Alag soch! Controversy!'}</div>
+              <button id="likelyNext" class="btn-3d btn-lav w-full py-3 rounded-2xl font-extrabold text-sm">${idx >= 4 ? 'Finish Round 🏆' : 'Next Question →'}</button>
+            </div>`;
+          document.getElementById('likelyNext').addEventListener('click', () => {
+            if (matched) matches++;
+            if (idx >= 4) {
+              awardWin('draw', "Who's More Likely", 5, `${matches}/5 Match!`, `likely-${state.activeMonth}-${Date.now()}`);
+              area.innerHTML = `<div class="text-center space-y-4 pop-in"><div class="text-5xl">🎉</div><h3 class="text-xl font-extrabold">Round Complete!</h3><p class="text-sm text-[#6f5e88]">Total <b>${matches}/5</b> match hue!</p><button onclick="openGame('likely')" class="btn-3d btn-pink w-full py-3 rounded-2xl font-extrabold text-sm">Dobara Khelo 🔁</button></div>`;
+            } else {
+              idx++; myPick = null; oppPick = null; revealed = false;
+              if (playMode === 'live') { state.liveGames.likely = { idx, votes: {}, updatedAt: Date.now() }; saveState(); }
+              draw();
+            }
+          });
+          return;
+        }
+        const waitingOpp = Boolean(playMode === 'live' && myPick && !oppPick);
+        area.innerHTML = `
+          <div class="text-center space-y-4 pop-in">
+            <div class="flex justify-between items-center"><span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">${roleEmoji(me)} ${roleName(me)} Vote (${idx + 1}/5)</span>${modeBadge()}</div>
+            <p class="text-lg font-extrabold leading-snug py-2">"${escapeHtml(q)}"</p>
+            ${waitingOpp ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm font-bold text-emerald-800">✅ Tera vote save ho gaya!<br>⏳ Waiting for real ${roleEmoji(opp)} ${roleName(opp)}...</div>` : `
+            <div class="grid grid-cols-2 gap-3">
+              <button data-pick="badmosh" class="likely-pick btn-3d btn-lav py-5 rounded-2xl font-extrabold text-base"><div class="text-3xl mb-1">👻</div>Badmosh</button>
+              <button data-pick="don" class="likely-pick btn-3d btn-pink py-5 rounded-2xl font-extrabold text-base"><div class="text-3xl mb-1">😎</div>Don</button>
+            </div>
+            <p class="text-[11px] text-[#6f5e88]">${playMode === 'live' ? `No fake bot — ${roleName(opp)} ke real phone vote ka wait hoga!` : 'Solo Bot mode: rival auto-vote karega.'}</p>`}
+          </div>`;
+        area.querySelectorAll('.likely-pick').forEach(b => b.addEventListener('click', () => {
+          playSfx('tap'); myPick = b.dataset.pick;
+          if (playMode === 'live') {
+            const cur = state.liveGames.likely && state.liveGames.likely.idx === idx ? state.liveGames.likely : { idx, votes: {} };
+            cur.votes = { ...(cur.votes || {}), [me]: myPick }; cur.updatedAt = Date.now();
+            state.liveGames.likely = cur; saveState();
+          } else {
+            oppPick = Math.random() < 0.55 ? myPick : otherRole(myPick); revealed = true;
+          }
+          draw();
+        }));
+      }
+      activeGameRenderFn = draw; draw();
+    }
+
+    // 2. BESTIE QUIZ
+    function renderQuizGame(area) {
+      let idx = 0, score = 0, timer = null, timeLeft = 15, matchId = `quiz-${Date.now()}`;
+      const qs = [...state.quizQs].sort(() => Math.random() - 0.5).slice(0, 6);
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      function stopT() { if (timer) { clearInterval(timer); timer = null; } }
+      function draw() {
+        stopT(); if (activeGameId !== 'quiz') return;
+        if (idx >= qs.length) {
+          awardWin(score >= 3 ? me : opp, 'Bestie Quiz', score >= 5 ? 10 : 5, `${score}/${qs.length} Sahi`, matchId);
+          area.innerHTML = `<div class="text-center space-y-4 pop-in"><div class="text-5xl">${score >= 4 ? '🏆' : '😂'}</div><h3 class="text-xl font-extrabold">${score}/${qs.length} Correct!</h3><button onclick="openGame('quiz')" class="btn-3d btn-pink w-full py-3 rounded-2xl font-extrabold">Play Again 🔁</button></div>`;
+          return;
+        }
+        const cur = qs[idx]; timeLeft = 15;
+        area.innerHTML = `
+          <div class="space-y-4 pop-in">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">Q ${idx + 1}/${qs.length}</span>
+              <span id="quizTimer" class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">⏱ ${timeLeft}s</span>
+              <span class="text-emerald-600">Score: ${score}</span>
+            </div>
+            <p class="text-base font-extrabold leading-snug">${escapeHtml(cur.q)}</p>
+            <div class="space-y-2">${cur.opts.map((o, i) => `<button data-opt="${i}" class="quiz-opt btn-3d btn-soft w-full text-left px-4 py-3 rounded-2xl text-sm font-bold">${escapeHtml(o)}</button>`).join('')}</div>
+          </div>`;
+        timer = setInterval(() => {
+          if (activeGameId !== 'quiz') { stopT(); return; }
+          timeLeft--; const el = document.getElementById('quizTimer'); if (el) el.textContent = `⏱ ${timeLeft}s`;
+          if (timeLeft <= 0) { stopT(); showToast('Time Up! ⏰'); idx++; draw(); }
+        }, 1000);
+        activeIntervals.push(timer);
+        area.querySelectorAll('.quiz-opt').forEach(btn => btn.addEventListener('click', () => {
+          stopT();
+          if (parseInt(btn.dataset.opt, 10) === cur.ans) { score++; playSfx('heal'); showToast('Sahi jawaab! ✅'); }
+          else { playSfx('wrong'); showToast(`Galat! Sahi tha: ${cur.opts[cur.ans]}`); }
+          idx++; const t = setTimeout(draw, 450); activeIntervals.push(t);
+        }));
+      }
+      draw();
+    }
+
+    // 3. MEMORY MATCH (Strict live or bot!)
+    function renderMemoryGame(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      const icons = ['👻', '😎', '🍕', '☕', '🎮', '🎧', '🎂', '🚀'];
+      let deck = [...icons, ...icons].sort(() => Math.random() - 0.5).map((e, i) => ({ id: i, emoji: e, flipped: false, matched: false }));
+      let open = [], lock = false, turn = me, pts = { badmosh: 0, don: 0 }, matchId = `mem-${Date.now()}`;
+      function checkEnd() {
+        if (deck.every(x => x.matched)) { awardWin(pts.badmosh > pts.don ? 'badmosh' : (pts.don > pts.badmosh ? 'don' : 'draw'), 'Memory Match', 10, `${pts.badmosh}-${pts.don}`, matchId); return true; }
+        return false;
+      }
+      function botFlipTurn() {
+        if (playMode === 'live' || activeGameId !== 'memory' || turn !== opp || checkEnd()) return;
+        lock = true; const hidden = deck.filter(c => !c.flipped && !c.matched); if (hidden.length < 2) { lock = false; return; }
+        const a = hidden[Math.floor(Math.random() * hidden.length)], rest = hidden.filter(c => c.id !== a.id), b = rest[Math.floor(Math.random() * rest.length)];
+        a.flipped = true; draw();
+        const t1 = setTimeout(() => {
+          if (activeGameId !== 'memory') return; b.flipped = true; playSfx('tap'); draw();
+          const t2 = setTimeout(() => {
+            if (activeGameId !== 'memory') return;
+            if (a.emoji === b.emoji) { a.matched = b.matched = true; pts[opp]++; playSfx('hit'); lock = false; draw(); if (!checkEnd()) { const t3 = setTimeout(botFlipTurn, 650); activeIntervals.push(t3); } }
+            else { a.flipped = b.flipped = false; turn = me; lock = false; draw(); }
+          }, 650); activeIntervals.push(t2);
+        }, 420); activeIntervals.push(t1);
+      }
+      function draw() {
+        area.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-xl ${turn === me ? 'bg-purple-200 text-purple-900 ring-2 ring-purple-400' : 'bg-purple-50 text-purple-700'}">${roleEmoji(me)} You: ${pts[me]}</span>
+              ${modeBadge()}
+              <span class="px-2.5 py-1 rounded-xl ${turn === opp ? 'bg-pink-200 text-pink-900 ring-2 ring-pink-400' : 'bg-pink-50 text-pink-600'}">${roleEmoji(opp)} ${roleName(opp)}: ${pts[opp]}</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2.5">${deck.map(c => `<button data-mid="${c.id}" class="mem-card h-16 sm:h-20 ${c.flipped ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" ${turn !== me ? 'disabled' : ''}><div class="mem-inner"><div class="mem-face mem-front">✨</div><div class="mem-face mem-back">${c.emoji}</div></div></button>`).join('')}</div>
+            <button onclick="openGame('memory')" class="btn-3d btn-soft w-full py-2.5 rounded-xl text-xs font-extrabold">Restart Board 🔄</button>
+          </div>`;
+        area.querySelectorAll('.mem-card').forEach(btn => btn.addEventListener('click', () => {
+          if (lock || turn !== me) return;
+          const c = deck[parseInt(btn.dataset.mid, 10)]; if (c.flipped || c.matched) return;
+          playSfx('tap'); c.flipped = true; open.push(c); draw();
+          if (open.length === 2) {
+            lock = true; const [a, b] = open;
+            if (a.emoji === b.emoji) { const t = setTimeout(() => { if (activeGameId !== 'memory') return; a.matched = b.matched = true; pts[me]++; playSfx('heal'); open = []; lock = false; checkEnd(); draw(); }, 380); activeIntervals.push(t); }
+            else { const t = setTimeout(() => { if (activeGameId !== 'memory') return; a.flipped = b.flipped = false; open = []; lock = false; if (playMode === 'bot') { turn = opp; draw(); const tb = setTimeout(botFlipTurn, 550); activeIntervals.push(tb); } else { draw(); } }, 650); activeIntervals.push(t); }
+          }
+        }));
+      }
+      draw();
+    }
+
+    // 4. TIC-TAC-TOE (Real Live 2-Phone Cloudflare Sync OR Solo Bot!)
+    function renderTicTacToe(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+      let local = { board: Array(9).fill(null), turn: me, over: false, winner: null, winLine: [], matchId: `ttt-${Date.now()}` };
+
+      function getGame() {
+        if (playMode === 'live') {
+          if (!state.liveGames.ttt) state.liveGames.ttt = { ...local, updatedAt: Date.now() };
+          return state.liveGames.ttt;
+        }
+        return local;
+      }
+      function checkWin(b) {
+        for (const l of lines) { if (b[l[0]] && b[l[0]] === b[l[1]] && b[l[0]] === b[l[2]]) return { w: b[l[0]], line: l }; }
+        return b.every(Boolean) ? { w: 'draw', line: [] } : null;
+      }
+      function playMove(i, isBot = false) {
+        const g = getGame();
+        if (g.over || g.board[i] || (!isBot && g.turn !== me)) return;
+        playSfx('tap'); g.board[i] = g.turn;
+        const res = checkWin(g.board);
+        if (res) { g.over = true; g.winner = res.w; g.winLine = res.line; awardWin(res.w, 'Tic-Tac-Toe', 10, '', g.matchId); }
+        else g.turn = otherRole(g.turn);
+        g.updatedAt = Date.now();
+        if (playMode === 'live') { state.liveGames.ttt = g; saveState(); }
+        draw();
+        if (playMode === 'bot' && !g.over && g.turn === opp && !isBot) {
+          const t = setTimeout(() => {
+            if (activeGameId !== 'ttt') return;
+            const empty = g.board.map((v, idx) => v ? null : idx).filter(v => v !== null);
+            if (!empty.length) return;
+            let pick = empty[Math.floor(Math.random() * empty.length)];
+            for (const target of [opp, me]) for (const idx of empty) { const c = [...g.board]; c[idx] = target; if (checkWin(c)?.w === target) { pick = idx; break; } }
+            playMove(pick, true);
+          }, 480); activeIntervals.push(t);
+        }
+      }
+      function draw() {
+        const g = getGame();
+        if (lastHeardMoveSeq === null) {
+          lastHeardMoveSeq = g.moveSeq || 0;
+        } else if (playMode === 'live' && g.moveSeq && g.moveSeq !== lastHeardMoveSeq && g.roastLine) {
+          lastHeardMoveSeq = g.moveSeq;
+          speakRoastHindi(g.roastLine, g.voiceGender || null);
+        }
+        area.innerHTML = `
+          <div class="space-y-4 text-center">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="px-3 py-1 rounded-full ${g.turn === me ? 'bg-purple-200 text-purple-900' : 'bg-pink-200 text-pink-900'}">
+                ${g.over ? (g.winner === 'draw' ? '🤝 Draw!' : `${roleEmoji(g.winner)} ${roleName(g.winner)} Won!`) : (g.turn === me ? `Teri Turn (${roleEmoji(me)})` : (playMode === 'live' ? `Waiting for ${roleEmoji(opp)} ${roleName(opp)}...` : `${roleName(opp)} Bot...`))}
+              </span>
+              ${modeBadge()}
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto">
+              ${g.board.map((v, i) => `<button data-t="${i}" class="ttt-cell h-20 rounded-2xl text-4xl font-bold border-2 transition ${(g.winLine || []).includes(i) ? 'bg-emerald-100 border-emerald-400 scale-105' : 'bg-gradient-to-br from-white to-purple-50 border-purple-200 shadow-sm'}" ${g.turn !== me || g.over || v ? 'disabled' : ''}>${v ? roleEmoji(v) : ''}</button>`).join('')}
+            </div>
+            <div class="flex gap-2">
+              <button id="tttReset" class="btn-3d btn-lav flex-1 py-2.5 rounded-xl text-xs font-extrabold">New Game 🔄</button>
+              ${g.over && g.winner !== 'draw' ? `<button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-2.5 rounded-xl text-xs font-extrabold">Loser Dare 😈</button>` : ''}
+            </div>
+          </div>`;
+        area.querySelectorAll('.ttt-cell').forEach(b => b.addEventListener('click', () => playMove(parseInt(b.dataset.t, 10))));
+        document.getElementById('tttReset').addEventListener('click', () => {
+          const fresh = { board: Array(9).fill(null), turn: me, over: false, winner: null, winLine: [], matchId: `ttt-${Date.now()}`, updatedAt: Date.now() };
+          if (playMode === 'live') { state.liveGames.ttt = fresh; saveState(); } else local = fresh;
+          draw();
+        });
+      }
+      activeGameRenderFn = draw; draw();
+    }
+
+    // 5. TAP BATTLE
+    function renderTapBattle(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      let running = false, time = 10, myTaps = 0, rivalTaps = 0, timer = null, botTimer = null, matchId = `tap-${Date.now()}`;
+      function stopAll() { clearInterval(timer); clearInterval(botTimer); running = false; }
+      function draw() {
+        const myPct = myTaps === 0 && rivalTaps === 0 ? 50 : Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100);
+        area.innerHTML = `
+          <div class="text-center space-y-4">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700">${roleEmoji(me)} You: ${myTaps}</span>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">⏱ ${time}s</span>
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600">${roleEmoji(opp)} ${roleName(opp)}: ${rivalTaps}</span>
+            </div>
+            <div class="w-full h-4 bg-pink-200 rounded-full overflow-hidden flex shadow-inner"><div class="h-full bg-gradient-to-r from-purple-500 to-sky-400 transition-all duration-100" style="width:${myPct}%"></div></div>
+            ${!running && time === 10 ? `<button id="tapStartBtn" class="btn-3d btn-lav w-full py-5 rounded-3xl font-extrabold text-lg">Start 10s Race ⚡</button>` :
+              (!running && time <= 0 ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 pop-in"><div class="text-2xl font-black">${myTaps > rivalTaps ? '🏆 Tu Jeet Gaya/Gayi!' : (myTaps === rivalTaps ? '🤝 Draw!' : '😂 Haara bro!')}</div><div class="text-xs text-[#6f5e88] mt-1">${myTaps} vs ${rivalTaps} taps</div></div><button onclick="openGame('tap')" class="btn-3d btn-pink w-full py-3 rounded-2xl font-extrabold text-sm">Rematch 🔁</button>` :
+              `<button id="tapHitBtn" class="btn-3d btn-peach w-full h-40 rounded-3xl font-black text-3xl select-none active:scale-95">TAP! ⚡</button>`)}
+          </div>`;
+        const sBtn = document.getElementById('tapStartBtn');
+        if (sBtn) sBtn.addEventListener('click', () => {
+          running = true; myTaps = 0; rivalTaps = 0; time = 10; matchId = `tap-${Date.now()}`; playSfx('tap'); draw();
+          timer = setInterval(() => {
+            if (activeGameId !== 'tap') { stopAll(); return; }
+            time--;
+            if (time <= 0) { stopAll(); awardWin(myTaps > rivalTaps ? me : (myTaps === rivalTaps ? 'draw' : opp), 'Tap Battle', 10, `${myTaps} vs ${rivalTaps}`, matchId); }
+            draw();
+          }, 1000);
+          botTimer = setInterval(() => {
+            if (!running || activeGameId !== 'tap') return;
+            rivalTaps += Math.random() < 0.72 ? 1 : 0;
+            const bar = area.querySelector('.h-4 > div'); if (bar) bar.style.width = `${Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100)}%`;
+          }, 215);
+          activeIntervals.push(timer, botTimer);
+        });
+        const hBtn = document.getElementById('tapHitBtn');
+        if (hBtn) hBtn.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); if (!running) return; myTaps++; playSfx('tap');
+          const badges = area.querySelectorAll('.px-3'); if (badges[0]) badges[0].textContent = `${roleEmoji(me)} You: ${myTaps}`;
+          const bar = area.querySelector('.h-4 > div'); if (bar) bar.style.width = `${Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100)}%`;
+        });
+      }
+      draw();
+    }
+
+    // 6. TRUTH OR DARE WHEEL
+    function renderTruthOrDare(area) {
+      let angle = 0, spinning = false;
+      area.innerHTML = `
+        <div class="text-center space-y-4">
+          <div class="relative w-56 h-56 mx-auto">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-10 text-2xl drop-shadow">🔻</div>
+            <div id="todWheel" class="w-full h-full rounded-full border-4 border-white shadow-xl flex items-center justify-center relative"
+              style="background: conic-gradient(#c4b5fd 0deg 45deg,#fbcfe8 45deg 90deg,#a7f3d0 90deg 135deg,#fed7aa 135deg 180deg,#bae6fd 180deg 225deg,#ddd6fe 225deg 270deg,#fecdd3 270deg 315deg,#fde68a 315deg 360deg);">
+              <div class="w-16 h-16 rounded-full bg-white shadow-md flex items-center justify-center text-2xl font-black">🎡</div>
+              <span class="absolute top-6 text-[10px] font-black">TRUTH</span><span class="absolute bottom-6 text-[10px] font-black">DARE</span>
+              <span class="absolute left-5 text-[10px] font-black">DARE</span><span class="absolute right-5 text-[10px] font-black">TRUTH</span>
+            </div>
+          </div>
+          <button id="spinTodBtn" class="btn-3d btn-peach w-full py-3.5 rounded-2xl font-extrabold text-base">Spin Karo! 🎡</button>
+          <p class="text-[11px] text-[#6f5e88]">Sirf online-friendly dares & juicy truths!</p>
+        </div>`;
+      document.getElementById('spinTodBtn').addEventListener('click', () => {
+        if (spinning) return; spinning = true; playSfx('dice');
+        angle += 1440 + Math.floor(Math.random() * 360);
+        document.getElementById('todWheel').style.transform = `rotate(${angle}deg)`;
+        const t = setTimeout(() => {
+          spinning = false; if (activeGameId !== 'tod') return;
+          const isDare = Math.random() < 0.55, pool = isDare ? state.dares : DEFAULT_TRUTHS; playSfx('win');
+          document.getElementById('dareModalEmoji').textContent = isDare ? '😈' : '🤫';
+          document.getElementById('dareModalTag').textContent = isDare ? 'ONLINE DARE!' : 'SACCHI TRUTH!';
+          document.getElementById('dareModalText').textContent = pool[Math.floor(Math.random() * pool.length)];
+          document.getElementById('dareModalSub').textContent = isDare ? 'Screenshot / voice note proof bhejo!' : 'No jhoot allowed 😤';
+          openModal('dareModal');
+        }, 3850); activeIntervals.push(t);
+      });
+    }
+
+    // 7. CLASSIC 15x15 INDIAN LUDO (Blue vs Yellow — Exact Ludo King Style + Live Sync!)
+    function renderLudoGame(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      const OUTER_LEN = 52;
+      const HOME_GOAL = 56; // 0..50 outer track, 51..55 home lane, 56 center triangle!
+      const SAFE_GLOBALS = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+      const START_OFFSET = { badmosh: 0, don: 26 }; // Badmosh = Blue (top-left), Don = Yellow (bottom-right)
+      const COLOR = {
+        blue:   { main: '#0080ff', dark: '#0047a3', light: '#66ccff', shade: '#0056b8' },
+        green:  { main: '#40a010', dark: '#1e5c06', light: '#80f53c', shade: '#2c770a' },
+        red:    { main: '#e61c1c', dark: '#8c0d0d', light: '#ff6b6b', shade: '#b51212' },
+        yellow: { main: '#facc15', dark: '#9a6700', light: '#fff280', shade: '#ca8a04' }
+      };
+      // Exact 52-cell clockwise outer path starting at Blue Star (6,1)
+      const OUTER_PATH = [
+        [6,1],[6,2],[6,3],[6,4],[6,5],
+        [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+        [0,7],
+        [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
+        [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+        [7,14],
+        [8,14],[8,13],[8,12],[8,11],[8,10],[8,9],
+        [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+        [14,7],
+        [14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
+        [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+        [7,0],[6,0]
+      ];
+      const HOME_LANES = {
+        badmosh: [[7,1],[7,2],[7,3],[7,4],[7,5]],
+        don:     [[7,13],[7,12],[7,11],[7,10],[7,9]]
+      };
+      const STAR_CELLS = {
+        '6,1': COLOR.blue.main,
+        '1,8': COLOR.green.main,
+        '8,13': COLOR.yellow.main,
+        '13,6': COLOR.red.main,
+        '2,6': '#9ca3af',
+        '6,12': '#9ca3af',
+        '12,8': '#9ca3af',
+        '8,2': '#9ca3af'
+      };
+      const HOME_CELLS = {
+        '7,1': COLOR.blue.main, '7,2': COLOR.blue.main, '7,3': COLOR.blue.main, '7,4': COLOR.blue.main, '7,5': COLOR.blue.main,
+        '1,7': COLOR.green.main, '2,7': COLOR.green.main, '3,7': COLOR.green.main, '4,7': COLOR.green.main, '5,7': COLOR.green.main,
+        '7,9': COLOR.yellow.main, '7,10': COLOR.yellow.main, '7,11': COLOR.yellow.main, '7,12': COLOR.yellow.main, '7,13': COLOR.yellow.main,
+        '9,7': COLOR.red.main, '10,7': COLOR.red.main, '11,7': COLOR.red.main, '12,7': COLOR.red.main, '13,7': COLOR.red.main
+      };
+      const ARROW_SVG = {
+        '0,7':  `<svg viewBox="0 0 24 24" class="w-3/4 h-3/4" fill="none" stroke="${COLOR.green.main}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>`,
+        '7,14': `<svg viewBox="0 0 24 24" class="w-3/4 h-3/4" fill="none" stroke="${COLOR.yellow.shade}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>`,
+        '14,7': `<svg viewBox="0 0 24 24" class="w-3/4 h-3/4" fill="none" stroke="${COLOR.red.main}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>`,
+        '7,0':  `<svg viewBox="0 0 24 24" class="w-3/4 h-3/4" fill="none" stroke="${COLOR.blue.main}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`
+      };
+      const WHITE_STAR = `<svg viewBox="0 0 24 24" class="w-[70%] h-[70%]" fill="#ffffff"><path d="M12 2.4l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17l-5.7 2.9 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>`;
+      let pawnUid = 0;
+      function pawnSvg(colorKey, sizeClass = 'w-full h-full') {
+        const c = COLOR[colorKey];
+        const gid = `pg_${colorKey}_${++pawnUid}`;
+        return `<svg viewBox="0 0 40 48" class="${sizeClass}" style="overflow:visible">
+          <defs>
+            <radialGradient id="${gid}" cx="35%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="${c.light}"/>
+              <stop offset="52%" stop-color="${c.main}"/>
+              <stop offset="100%" stop-color="${c.dark}"/>
+            </radialGradient>
+          </defs>
+          <ellipse cx="20" cy="40" rx="13" ry="6.2" fill="${c.dark}" opacity="0.92"/>
+          <path d="M20 14 C13 14 7.5 29 7.5 36 C7.5 41 13 43.5 20 43.5 C27 43.5 32.5 41 32.5 36 C32.5 29 27 14 20 14 Z" fill="url(#${gid})" stroke="#1c1917" stroke-width="1.6"/>
+          <circle cx="20" cy="11.5" r="7.5" fill="url(#${gid})" stroke="#1c1917" stroke-width="1.6"/>
+          <ellipse cx="17.2" cy="9" rx="2.4" ry="1.8" fill="#ffffff" opacity="0.78" transform="rotate(-24 17.2 9)"/>
+          <path d="M12.5 31 Q15 24 17.5 21" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.55" fill="none"/>
+        </svg>`;
+      }
+
+      let rolling = false;
+      function makeFresh(count) {
+        return {
+          version: 2,
+          tokenCount: count,
+          turn: me,
+          diceVal: null,
+          canMove: false,
+          winner: null,
+          statusText: `${roleEmoji(me)} ${roleName(me)} ki baari! Dice roll karo 🎲`,
+          tokens: { badmosh: Array(count).fill(-1), don: Array(count).fill(-1) },
+          matchId: `ludo-${Date.now()}`,
+          updatedAt: Date.now()
+        };
+      }
+      let local = makeFresh(4);
+
+      function getGame() {
+        if (playMode === 'live') {
+          if (!state.liveGames.ludo || state.liveGames.ludo.version !== 2) {
+            state.liveGames.ludo = makeFresh(4);
+          }
+          return state.liveGames.ludo;
+        }
+        return local;
+      }
+      function commit(g) { g.updatedAt = Date.now(); if (playMode === 'live') { state.liveGames.ludo = g; saveState(); } }
+      function resetLudo(count) {
+        rolling = false;
+        const fresh = makeFresh(count);
+        if (playMode === 'live') { state.liveGames.ludo = fresh; saveState(); } else local = fresh;
+        draw();
+      }
+      function globalIndex(p, rel) {
+        return (rel < 0 || rel > 50) ? null : (START_OFFSET[p] + rel) % OUTER_LEN;
+      }
+      function coordForToken(p, rel) {
+        if (rel < 0 || rel >= HOME_GOAL) return null;
+        if (rel <= 50) return OUTER_PATH[globalIndex(p, rel)];
+        return HOME_LANES[p][rel - 51];
+      }
+      function movableIndices(g, p, d) {
+        const res = [];
+        g.tokens[p].forEach((pos, i) => {
+          if ((pos === -1 && d === 6) || (pos >= 0 && pos < HOME_GOAL && pos + d <= HOME_GOAL)) res.push(i);
+        });
+        return res;
+      }
+      function executeMove(p, idx) {
+        const g = getGame(); playSfx('tap');
+        const oldPos = g.tokens[p][idx];
+        const rolled = g.diceVal;
+        g.tokens[p][idx] = oldPos === -1 && rolled === 6 ? 0 : oldPos + rolled;
+        const newPos = g.tokens[p][idx];
+        const enemy = otherRole(p);
+        let bonusTurn = rolled === 6;
+
+        if (newPos === HOME_GOAL) {
+          bonusTurn = true;
+          playSfx('win');
+          showToast(`🏆 ${roleEmoji(p)} ${roleName(p)} ki goti ghar pahunch gayi!`);
+        } else {
+          const myG = globalIndex(p, newPos);
+          if (myG !== null && !SAFE_GLOBALS.has(myG)) {
+            let cut = false;
+            g.tokens[enemy].forEach((opPos, oi) => {
+              if (globalIndex(enemy, opPos) === myG) {
+                g.tokens[enemy][oi] = -1;
+                cut = true;
+              }
+            });
+            if (cut) {
+              bonusTurn = true;
+              playSfx('hit');
+              showToast(`💥 ${roleEmoji(p)} ${roleName(p)} ne goti kaat di! Extra turn!`);
+            }
+          }
+        }
+
+        if (g.tokens[p].every(pos => pos >= HOME_GOAL)) {
+          g.winner = p;
+          g.statusText = `🏆 ${roleEmoji(p)} ${roleName(p)} jeet gaya/gayi!`;
+          awardWin(p, `Classic Ludo (${g.tokenCount}-${g.tokenCount})`, 15, '', g.matchId);
+        } else {
+          g.canMove = false;
+          g.diceVal = null;
+          if (!bonusTurn) {
+            g.turn = enemy;
+            g.statusText = `${roleEmoji(enemy)} ${roleName(enemy)} ki baari!`;
+          } else {
+            g.statusText = `🎁 ${roleEmoji(p)} ${roleName(p)} ko extra turn mila!`;
+          }
+        }
+        commit(g); draw();
+        if (playMode === 'bot' && g.turn === opp && !g.winner) {
+          const tb = setTimeout(botLudoTurn, 620);
+          activeIntervals.push(tb);
+        }
+      }
+      function moveToken(idx) {
+        const g = getGame();
+        if (!g.canMove || g.winner || g.turn !== me || !movableIndices(g, me, g.diceVal).includes(idx)) return;
+        executeMove(me, idx);
+      }
+      function chooseBestBotMove(g, p, allowed) {
+        const enemy = otherRole(p);
+        for (const idx of allowed) {
+          const next = g.tokens[p][idx] === -1 ? 0 : g.tokens[p][idx] + g.diceVal;
+          if (next === HOME_GOAL) return idx;
+        }
+        for (const idx of allowed) {
+          const next = g.tokens[p][idx] === -1 ? 0 : g.tokens[p][idx] + g.diceVal;
+          const mg = globalIndex(p, next);
+          if (mg !== null && !SAFE_GLOBALS.has(mg) && g.tokens[enemy].some(ep => globalIndex(enemy, ep) === mg)) return idx;
+        }
+        for (const idx of allowed) if (g.tokens[p][idx] === -1) return idx;
+        return allowed.sort((a, b) => g.tokens[p][b] - g.tokens[p][a])[0];
+      }
+      function botLudoTurn() {
+        const g = getGame();
+        if (playMode === 'live' || activeGameId !== 'ludo' || g.winner || g.turn !== opp) return;
+        rolling = true; playSfx('dice');
+        const el = document.getElementById('ludoDiceBox'); if (el) el.classList.add('dice-rolling');
+        const t = setTimeout(() => {
+          rolling = false; if (activeGameId !== 'ludo') return;
+          g.diceVal = 1 + Math.floor(Math.random() * 6);
+          const allowed = movableIndices(g, opp, g.diceVal);
+          if (!allowed.length) {
+            g.statusText = `${roleName(opp)} ne ${g.diceVal} phenka — koi chaal nahi!`;
+            showToast(`${roleName(opp)} rolled ${g.diceVal} — no move!`);
+            g.turn = me; g.diceVal = null; draw();
+          } else {
+            draw();
+            const pick = chooseBestBotMove(g, opp, allowed);
+            const tm = setTimeout(() => { if (activeGameId === 'ludo') executeMove(opp, pick); }, 500);
+            activeIntervals.push(tm);
+          }
+        }, 420);
+        activeIntervals.push(t);
+      }
+      function rollDice() {
+        const g = getGame();
+        if (rolling || g.canMove || g.winner || g.turn !== me) return;
+        rolling = true; playSfx('dice');
+        const el = document.getElementById('ludoDiceBox'); if (el) el.classList.add('dice-rolling');
+        const t = setTimeout(() => {
+          rolling = false; if (activeGameId !== 'ludo') return;
+          g.diceVal = 1 + Math.floor(Math.random() * 6);
+          const allowed = movableIndices(g, me, g.diceVal);
+          if (!allowed.length) {
+            g.statusText = `Tune ${g.diceVal} phenka — koi chaal nahi!`;
+            showToast(`Rolled ${g.diceVal} — no move!`);
+            g.turn = opp; g.diceVal = null; commit(g); draw();
+            if (playMode === 'bot') { const tb = setTimeout(botLudoTurn, 620); activeIntervals.push(tb); }
+          } else {
+            g.canMove = true;
+            g.statusText = `${g.diceVal} aaya! Chamakti goti tap karo ✨`;
+            commit(g); draw();
+          }
+        }, 420);
+        activeIntervals.push(t);
+      }
+      function renderYard(colorKey, playerRole, g, allowed) {
+        const isActive = Boolean(playerRole);
+        const slots = [0, 1, 2, 3].map(i => {
+          if (!isActive) {
+            return `<div class="ludo-yard-slot opacity-95">${pawnSvg(colorKey, 'w-[86%] h-[86%]')}</div>`;
+          }
+          if (i >= g.tokenCount) {
+            return `<div class="ludo-yard-slot"><div class="w-4 h-4 rounded-full border-2 border-dashed border-slate-200"></div></div>`;
+          }
+          const pos = g.tokens[playerRole][i];
+          if (pos === -1) {
+            const isMov = playerRole === me && allowed.includes(i);
+            return `<div class="ludo-yard-slot"><button ${isMov ? `onclick="window._ludoMove(${i})"` : 'disabled'} class="ludo-pawn-btn w-[92%] h-[92%] ${isMov ? 'movable' : ''}" title="${roleName(playerRole)} goti #${i + 1}">${pawnSvg(colorKey, 'w-full h-full')}</button></div>`;
+          }
+          if (pos >= HOME_GOAL) {
+            return `<div class="ludo-yard-slot text-xs sm:text-sm">🏆</div>`;
+          }
+          return `<div class="ludo-yard-slot"><div class="w-3.5 h-3.5 rounded-full opacity-25" style="background:${COLOR[colorKey].main}"></div></div>`;
+        }).join('');
+        const ringHighlight = isActive && g.turn === playerRole && !g.winner ? 'box-shadow: inset 0 0 0 3px #fff, inset 0 0 18px rgba(255,255,255,0.65);' : '';
+        return `<div class="ludo-yard" style="grid-area: auto; background:${COLOR[colorKey].main}; ${ringHighlight}"><div class="ludo-yard-inner">${slots}</div></div>`;
+      }
+      function draw() {
+        const g = getGame();
+        const allowed = (g.canMove && g.turn === me) ? movableIndices(g, me, g.diceVal) : [];
+        // Map active board tokens by "r,c"
+        const tokenMap = {};
+        ['badmosh', 'don'].forEach(p => {
+          g.tokens[p].forEach((rel, idx) => {
+            const rc = coordForToken(p, rel);
+            if (!rc) return;
+            const key = `${rc[0]},${rc[1]}`;
+            if (!tokenMap[key]) tokenMap[key] = [];
+            tokenMap[key].push({ p, idx, colorKey: p === 'badmosh' ? 'blue' : 'yellow', mov: p === me && allowed.includes(idx) });
+          });
+        });
+
+        const homeBlue = g.tokens.badmosh.filter(x => x >= HOME_GOAL).length;
+        const homeYellow = g.tokens.don.filter(x => x >= HOME_GOAL).length;
+
+        let cellsHtml = '';
+        for (let r = 0; r < 15; r++) {
+          for (let c = 0; c < 15; c++) {
+            // Skip inside of 4 yards & center 3x3
+            if (r < 6 && c < 6) {
+              if (r === 0 && c === 0) cellsHtml += renderYard('blue', 'badmosh', g, allowed).replace('grid-area: auto;', 'grid-column: 1 / 7; grid-row: 1 / 7;');
+              continue;
+            }
+            if (r < 6 && c > 8) {
+              if (r === 0 && c === 9) cellsHtml += renderYard('green', null, g, allowed).replace('grid-area: auto;', 'grid-column: 10 / 16; grid-row: 1 / 7;');
+              continue;
+            }
+            if (r > 8 && c < 6) {
+              if (r === 9 && c === 0) cellsHtml += renderYard('red', null, g, allowed).replace('grid-area: auto;', 'grid-column: 1 / 7; grid-row: 10 / 16;');
+              continue;
+            }
+            if (r > 8 && c > 8) {
+              if (r === 9 && c === 9) cellsHtml += renderYard('yellow', 'don', g, allowed).replace('grid-area: auto;', 'grid-column: 10 / 16; grid-row: 10 / 16;');
+              continue;
+            }
+            if (r >= 6 && r <= 8 && c >= 6 && c <= 8) {
+              if (r === 6 && c === 6) {
+                cellsHtml += `<div class="ludo-center" style="grid-column: 7 / 10; grid-row: 7 / 10;">
+                  <svg viewBox="0 0 100 100" class="w-full h-full block">
+                    <polygon points="0,0 100,0 50,50" fill="${COLOR.green.main}" stroke="#18181b" stroke-width="1.5"/>
+                    <polygon points="100,0 100,100 50,50" fill="${COLOR.yellow.main}" stroke="#18181b" stroke-width="1.5"/>
+                    <polygon points="0,100 100,100 50,50" fill="${COLOR.red.main}" stroke="#18181b" stroke-width="1.5"/>
+                    <polygon points="0,0 0,100 50,50" fill="${COLOR.blue.main}" stroke="#18181b" stroke-width="1.5"/>
+                  </svg>
+                  ${homeBlue ? `<span class="ludo-home-badge" style="left:11%;top:50%;transform:translateY(-50%)">${homeBlue}</span>` : ''}
+                  ${homeYellow ? `<span class="ludo-home-badge" style="right:11%;top:50%;transform:translateY(-50%)">${homeYellow}</span>` : ''}
+                </div>`;
+              }
+              continue;
+            }
+            const key = `${r},${c}`;
+            const bg = STAR_CELLS[key] || HOME_CELLS[key] || '#ffffff';
+            const innerMark = STAR_CELLS[key] ? WHITE_STAR : (ARROW_SVG[key] || '');
+            const toks = tokenMap[key] || [];
+            let tokHtml = '';
+            if (toks.length === 1) {
+              const tk = toks[0];
+              tokHtml = `<button ${tk.mov ? `onclick="window._ludoMove(${tk.idx})"` : 'disabled'} class="ludo-pawn-btn w-[92%] h-[92%] absolute ${tk.mov ? 'movable' : ''}">${pawnSvg(tk.colorKey, 'w-full h-full')}</button>`;
+            } else if (toks.length > 1) {
+              // Fan overlapping tokens cleanly so each clickable pawn is visible
+              tokHtml = `<div class="ludo-stack">${toks.map((tk, si) => {
+                const shift = (si - (toks.length - 1) / 2) * 26;
+                return `<button ${tk.mov ? `onclick="window._ludoMove(${tk.idx})"` : 'disabled'} style="transform:translateX(${shift}%)" class="ludo-pawn-btn ${tk.mov ? 'movable' : ''}">${pawnSvg(tk.colorKey, 'w-full h-full')}</button>`;
+              }).join('')}</div>`;
+            }
+            cellsHtml += `<div class="ludo-sq" style="background:${bg}">${innerMark}${tokHtml}</div>`;
+          }
+        }
+
+        const diceFaces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+        area.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="inline-flex bg-purple-50 p-0.5 rounded-xl border border-purple-100">
+                <button onclick="window._ludoMode(2)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${g.tokenCount === 2 ? 'bg-white text-purple-700 shadow-sm' : 'text-[#6f5e88]'}">2-2 Fast</button>
+                <button onclick="window._ludoMode(4)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${g.tokenCount === 4 ? 'bg-white text-purple-700 shadow-sm' : 'text-[#6f5e88]'}">4-4 Classic</button>
+              </div>
+              ${modeBadge()}
+            </div>
+            <div class="flex items-center justify-between text-[11px] font-extrabold px-1">
+              <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-700 border border-blue-200">🔵 Badmosh 👻 (${homeBlue}/${g.tokenCount})</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300">🟡 Chota Don 😎 (${homeYellow}/${g.tokenCount})</span>
+            </div>
+            <div class="ludo-board-wrap">
+              <div class="ludo-grid">${cellsHtml}</div>
+            </div>
+            <div class="text-center text-xs font-extrabold text-[#3d2c59]">${escapeHtml(g.statusText || '')}</div>
+            <div class="flex items-center justify-between gap-3 pt-0.5">
+              <div id="ludoDiceBox" class="w-14 h-14 rounded-2xl bg-white border-2 shadow-md flex items-center justify-center text-4xl shrink-0" style="border-color:${g.turn === 'badmosh' ? COLOR.blue.main : COLOR.yellow.shade}">${g.diceVal ? diceFaces[g.diceVal - 1] : '🎲'}</div>
+              ${g.winner
+                ? `<button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-3 rounded-2xl font-extrabold text-sm">Loser Dare 😈</button><button onclick="window._ludoMode(${g.tokenCount})" class="btn-3d btn-soft px-4 py-3 rounded-2xl font-extrabold text-xs">Replay</button>`
+                : `<button id="ludoRollBtn" class="btn-3d ${g.turn === 'badmosh' ? 'btn-sky' : 'btn-peach'} flex-1 py-3.5 rounded-2xl font-extrabold text-sm" ${g.canMove || g.turn !== me ? 'disabled' : ''}>${g.turn !== me ? (playMode === 'live' ? `Waiting for ${roleName(opp)}...` : `${roleName(opp)} rolling...`) : (g.canMove ? 'Chamakti goti tap karo!' : 'Roll Dice 🎲')}</button>`}
+            </div>
+          </div>`;
+        const rb = document.getElementById('ludoRollBtn'); if (rb) rb.addEventListener('click', rollDice);
+      }
+      window._ludoMove = moveToken; window._ludoMode = resetLudo; activeGameRenderFn = draw; draw();
+    }
+
+    // 8. ROAST BATTLE ARENA (MF GABHRU! + Mixed Male/Female Hindi Voice + Live Sync!)
+    function renderRoastArena(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      let hitTarget = null;
+      let lastHeardMoveSeq = null;
+      let local = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Ready ${roleName(me)}? Solid clean roasting only! 🔥`, roastLine: '', voiceLabel: 'Male Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}` };
+
+      function getGame() {
+        if (playMode === 'live') {
+          if (!state.liveGames.fight) state.liveGames.fight = { ...structuredClone(local), updatedAt: Date.now() };
+          return state.liveGames.fight;
+        }
+        return local;
+      }
+      function commit(g) { g.updatedAt = Date.now(); if (playMode === 'live') { state.liveGames.fight = g; saveState(); } }
+      function executeMove(atk, move) {
+        const g = getGame(); if (g.winner) return;
+        const def = otherRole(atk); if (g.cd[atk] > 0) g.cd[atk]--;
+        const line = CLEAN_ROASTS[Math.floor(Math.random() * CLEAN_ROASTS.length)];
+        let spoken = '';
+
+        if (move === 'roast') {
+          let dmg = 12 + Math.floor(Math.random() * 7);
+          if (g.shield[def]) { dmg = Math.round(dmg * 0.35); g.shield[def] = false; g.bubble = `🛡️ ${roleName(def)} Shield Block! (${dmg} dmg) — "${line}"`; }
+          else g.bubble = `${roleEmoji(atk)} ${roleName(atk)}: "${line}" (-${dmg} HP)`;
+          spoken = line;
+          g.hp[def] = Math.max(0, g.hp[def] - dmg); hitTarget = def; playSfx('hit');
+        } else if (move === 'savage') {
+          if (g.cd[atk] > 0) return showToast(`Cooldown active (${g.cd[atk]} left)!`);
+          let dmg = 24 + Math.floor(Math.random() * 9); g.cd[atk] = 2;
+          if (g.shield[def]) { dmg = Math.round(dmg * 0.4); g.shield[def] = false; g.bubble = `🛡️ Blocked Savage! (${dmg} dmg) — "${line}"`; }
+          else g.bubble = `🔥 SAVAGE! ${roleEmoji(atk)} "${line}" (-${dmg} HP)`;
+          spoken = line;
+          g.hp[def] = Math.max(0, g.hp[def] - dmg); hitTarget = def; playSfx('hit');
+        } else if (move === 'shield') {
+          g.shield[atk] = true; g.bubble = `${roleEmoji(atk)} ${roleName(atk)} ne Attitude Shield lagaya! 🛡️`; spoken = `${roleName(atk)} ne shield laga liya!`; hitTarget = null; playSfx('tap');
+        } else if (move === 'heal') {
+          if (g.heals[atk] <= 0) return showToast('Chai khatam ho gayi bhai! ☕');
+          g.heals[atk]--; g.hp[atk] = Math.min(100, g.hp[atk] + 18); g.bubble = `☕ ${roleName(atk)} Chai Break! +18 HP!`; spoken = `${roleName(atk)} chai break le raha hai!`; hitTarget = null; playSfx('heal');
+        }
+
+        const nextGender = (roastVoiceTurn++ % 2 === 0 ? 'male' : 'female');
+        g.roastLine = spoken;
+        g.voiceGender = nextGender;
+        g.moveSeq = Date.now();
+        lastHeardMoveSeq = g.moveSeq;
+        speakRoastHindi(spoken, nextGender);
+        g.voiceLabel = lastRoastVoiceLabel;
+
+        if (g.hp[def] <= 0) { g.winner = atk; awardWin(atk, 'Roast Arena', 10, `KO! ${g.hp[atk]} HP left`, g.matchId); }
+        else g.turn = def;
+        commit(g); draw();
+        setTimeout(() => { hitTarget = null; }, 420);
+
+        if (playMode === 'bot' && g.turn === opp && !g.winner) {
+          const tb = setTimeout(() => {
+            if (activeGameId !== 'fight') return;
+            const choices = ['roast', 'roast'];
+            if (g.cd[opp] <= 0) choices.push('savage');
+            if (!g.shield[opp]) choices.push('shield');
+            if (g.hp[opp] < 50 && g.heals[opp] > 0) choices.push('heal', 'heal');
+            executeMove(opp, choices[Math.floor(Math.random() * choices.length)]);
+          }, 2600); activeIntervals.push(tb);
+        }
+      }
+      function myMove(move) { const g = getGame(); if (g.turn !== me || g.winner) return; executeMove(me, move); }
+      function replayVoice() {
+        const g = getGame();
+        const txt = g.roastLine || g.bubble;
+        if (!txt) return;
+        speakRoastHindi(txt);
+        g.voiceLabel = lastRoastVoiceLabel;
+        draw();
+      }
+      function resetArena() {
+        stopRoastVoice();
+        lastHeardMoveSeq = 0;
+        const fresh = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Rematch! Ready ${roleName(me)}? 🔥`, roastLine: '', voiceLabel: 'Male Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}`, updatedAt: Date.now() };
+        if (playMode === 'live') { state.liveGames.fight = fresh; saveState(); } else local = fresh;
+        draw();
+      }
+      function draw() {
+        const g = getGame();
+        area.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold border border-rose-200">🎙️ Hindi Voice Mix</span>
+              ${modeBadge()}
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-purple-100 to-sky-50 border-2 ${g.turn === 'badmosh' && !g.winner ? 'border-purple-500 shadow-md' : 'border-white'} ${hitTarget === 'badmosh' ? 'animate-shake' : ''}">
+                <div class="text-4xl float-char">👻</div>
+                <div class="text-xs font-extrabold mt-1">Badmosh ${me === 'badmosh' ? '(You)' : ''} ${g.shield.badmosh ? '🛡️' : ''}</div>
+                <div class="w-full h-3 bg-white rounded-full mt-2 overflow-hidden shadow-inner"><div class="h-full bg-gradient-to-r from-purple-500 to-sky-400 transition-all duration-300" style="width:${g.hp.badmosh}%"></div></div>
+                <div class="text-xs font-black text-purple-700 mt-1">${g.hp.badmosh} / 100 HP</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-gradient-to-br from-pink-100 to-orange-50 border-2 ${g.turn === 'don' && !g.winner ? 'border-pink-500 shadow-md' : 'border-white'} ${hitTarget === 'don' ? 'animate-shake' : ''}">
+                <div class="text-4xl float-char" style="animation-delay:0.6s">😎</div>
+                <div class="text-xs font-extrabold mt-1">Chota Don ${me === 'don' ? '(You)' : ''} ${g.shield.don ? '🛡️' : ''}</div>
+                <div class="w-full h-3 bg-white rounded-full mt-2 overflow-hidden shadow-inner"><div class="h-full bg-gradient-to-r from-pink-500 to-orange-400 transition-all duration-300" style="width:${g.hp.don}%"></div></div>
+                <div class="text-xs font-black text-pink-600 mt-1">${g.hp.don} / 100 HP</div>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#2b1e3f] text-white text-center shadow-lg pop-in space-y-2">
+              <p class="text-sm font-bold leading-snug">${escapeHtml(g.bubble)}</p>
+              <div class="flex items-center justify-center gap-2 pt-0.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-amber-200">🎙️ ${escapeHtml(g.voiceLabel || 'Mixed Voice')}</span>
+                <button onclick="window._roastReplayVoice()" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#2b1e3f] hover:scale-105 active:scale-95 transition">🔊 Suno</button>
+              </div>
+            </div>
+            ${g.winner ? `<div class="text-center space-y-3 pop-in"><div class="text-2xl font-black text-purple-700">🏆 K.O.! ${roleEmoji(g.winner)} ${roleName(g.winner)} Won!</div><div class="flex gap-2"><button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-3 rounded-2xl text-xs font-extrabold">Loser Dare 😈</button><button onclick="window._roastReset()" class="btn-3d btn-lav flex-1 py-3 rounded-2xl text-xs font-extrabold">Rematch 🥊</button></div></div>` :
+            `<div class="text-center text-xs font-extrabold text-[#6f5e88]">${g.turn === me ? `Teri Turn (${roleEmoji(me)} ${roleName(me)}) — Apna move choose kar!` : (playMode === 'live' ? `⏳ Waiting for real ${roleEmoji(opp)} ${roleName(opp)} on her/his phone...` : `${roleEmoji(opp)} ${roleName(opp)} Bot roast bolne wali hai...`)}</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="window._roastMove('roast')" class="btn-3d btn-lav py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me ? 'disabled' : ''}>😏 Roast Hit<div class="text-[10px] font-semibold opacity-90">12–18 DMG</div></button>
+              <button onclick="window._roastMove('savage')" class="btn-3d btn-pink py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me || g.cd[me] > 0 ? 'disabled' : ''}>🔥 Savage Combo<div class="text-[10px] font-semibold opacity-90">${g.cd[me] > 0 ? `Cooldown: ${g.cd[me]}` : '24–32 DMG'}</div></button>
+              <button onclick="window._roastMove('shield')" class="btn-3d btn-sky py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me ? 'disabled' : ''}>🛡️ Shield Block<div class="text-[10px] font-semibold opacity-90">Deflect next hit</div></button>
+              <button onclick="window._roastMove('heal')" class="btn-3d btn-mint py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me || g.heals[me] <= 0 ? 'disabled' : ''}>☕ Chai Break<div class="text-[10px] font-semibold opacity-90">+18 HP (${g.heals[me]} left)</div></button>
+            </div>`}
+          </div>`;
+      }
+      window._roastMove = myMove; window._roastReset = resetArena; window._roastReplayVoice = replayVoice; activeGameRenderFn = draw; draw();
+    }
+
+    // 9. SLAP FIGHT ARENA (Power Meter Arc + Octagon Ring + Straight Up + Live Sync!)
+    function renderSlapFight(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      let meterPos = 50, meterDir = 1, meterRaf = null, slapping = false;
+      let animState = { badmosh: '', don: '' }, flashText = '', flashSub = '';
+      let local = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'Stop the meter at the CENTER for MAX SLAP! ✋', winner: null, matchId: `slap-${Date.now()}` };
+
+      function getGame() {
+        if (playMode === 'live') {
+          if (!state.liveGames.slap) state.liveGames.slap = { ...structuredClone(local), updatedAt: Date.now() };
+          return state.liveGames.slap;
+        }
+        return local;
+      }
+      function commit(g) { g.updatedAt = Date.now(); if (playMode === 'live') { state.liveGames.slap = g; saveState(); } }
+      function stopMeter() { if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; } }
+      function updateNeedleUI() {
+        const needle = document.getElementById('slapNeedle');
+        if (needle) needle.style.transform = `rotate(${-78 + (meterPos / 100) * 156}deg)`;
+        const powerTxt = document.getElementById('slapLivePower');
+        if (powerTxt) powerTxt.textContent = `${calcDamageFromPos(meterPos).dmg}`;
+      }
+      function startMeterLoop() {
+        stopMeter();
+        let lastTs = performance.now();
+        function step(ts) {
+          if (activeGameId !== 'slap') { stopMeter(); return; }
+          const g = getGame();
+          if (g.turn === me && !g.winner && !slapping) {
+            const dt = Math.min(40, ts - lastTs);
+            lastTs = ts;
+            const speed = 0.145 + Math.min(0.06, (g.round - 1) * 0.008);
+            meterPos += meterDir * dt * speed;
+            if (meterPos >= 100) { meterPos = 100; meterDir = -1; }
+            if (meterPos <= 0) { meterPos = 0; meterDir = 1; }
+            updateNeedleUI();
+          } else { lastTs = ts; }
+          meterRaf = requestAnimationFrame(step);
+        }
+        meterRaf = requestAnimationFrame(step);
+      }
+      function calcDamageFromPos(pos) {
+        const dist = Math.abs(pos - 50);
+        if (dist <= 9) return { dmg: 34, label: 'PATAAK!! CRIT! 💥', tier: 'crit' };
+        if (dist <= 20) return { dmg: 24, label: 'ZORDAAR SLAP! 🔥', tier: 'high' };
+        if (dist <= 34) return { dmg: 16, label: 'SOLID THAPPAD! 👋', tier: 'mid' };
+        return { dmg: 9, label: 'Halka Tap! 😅', tier: 'low' };
+      }
+      function applySlap(atk, posUsed) {
+        const g = getGame(); if (g.winner) return;
+        const def = otherRole(atk);
+        const { dmg, label, tier } = calcDamageFromPos(posUsed);
+        slapping = true;
+        animState = { badmosh: atk === 'badmosh' ? 'slap-swing-l' : 'slap-recoil-l', don: atk === 'don' ? 'slap-swing-r' : 'slap-recoil-r' };
+        flashText = label; flashSub = `-${dmg} HP`;
+        playSfx('slap');
+        if (tier === 'crit') boomConfetti();
+        g.hp[def] = Math.max(0, g.hp[def] - dmg);
+        g.round = (g.round || 1) + 1;
+        g.lastHit = `${roleEmoji(atk)} ${roleName(atk)}: ${label} (-${dmg} HP)`;
+        if (g.hp[def] <= 0) {
+          g.winner = atk;
+          awardWin(atk, 'Slap Fight', 12, `KO in R${g.round - 1}!`, g.matchId);
+        } else {
+          g.turn = def;
+        }
+        commit(g); draw();
+        const t = setTimeout(() => {
+          slapping = false; animState = { badmosh: '', don: '' }; flashText = ''; flashSub = '';
+          if (activeGameId === 'slap') draw();
+          if (playMode === 'bot' && g.turn === opp && !g.winner && activeGameId === 'slap') {
+            const botDelay = setTimeout(() => {
+              if (activeGameId !== 'slap' || g.turn !== opp || g.winner) return;
+              const botPos = Math.max(5, Math.min(95, 50 + (Math.random() - 0.5) * 76));
+              applySlap(opp, botPos);
+            }, 900);
+            activeIntervals.push(botDelay);
+          }
+        }, 560);
+        activeIntervals.push(t);
+      }
+      function slapNow() {
+        const g = getGame();
+        if (slapping || g.winner || g.turn !== me) return;
+        applySlap(me, meterPos);
+      }
+      function resetSlap() {
+        stopMeter(); slapping = false; meterPos = 50; meterDir = 1;
+        const fresh = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'Stop the meter at the CENTER for MAX SLAP! ✋', winner: null, matchId: `slap-${Date.now()}`, updatedAt: Date.now() };
+        if (playMode === 'live') { state.liveGames.slap = fresh; saveState(); } else local = fresh;
+        draw(); startMeterLoop();
+      }
+      function draw() {
+        const g = getGame();
+        area.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold border border-amber-300">✋ Round ${g.round || 1}</span>
+              ${modeBadge()}
+            </div>
+            <div class="relative rounded-3xl overflow-hidden p-3.5 border-2 border-slate-800 shadow-xl" style="background: radial-gradient(circle at 50% 10%, #4338ca 0%, #1e1b4b 45%, #0f172a 100%);">
+              <div class="absolute top-0 left-1/4 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_24px_12px_rgba(251,191,36,0.35)]"></div>
+              <div class="absolute top-0 right-1/4 w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_24px_12px_rgba(244,63,94,0.35)]"></div>
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-3 relative z-10">
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-black text-white mb-0.5"><span>👻 Badmosh</span><span>${g.hp.badmosh}</span></div>
+                  <div class="h-3 rounded-full bg-slate-800/90 border border-white/25 overflow-hidden"><div class="h-full bg-gradient-to-r from-lime-400 to-emerald-500 transition-all duration-300" style="width:${g.hp.badmosh}%"></div></div>
+                </div>
+                <div class="text-center px-1.5">
+                  <div class="text-xs font-black text-amber-300 leading-none">VS</div>
+                  <div class="text-[9px] font-bold text-slate-300 mt-0.5">R${g.round || 1}</div>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-black text-white mb-0.5"><span>${g.hp.don}</span><span>Chota Don 😎</span></div>
+                  <div class="h-3 rounded-full bg-slate-800/90 border border-white/25 overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 ml-auto" style="width:${g.hp.don}%"></div></div>
+                </div>
+              </div>
+              <div class="relative mx-auto w-48 h-24 flex flex-col items-center justify-end z-10">
+                <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
+                  <path d="M 18 98 A 82 82 0 0 1 56 29" fill="none" stroke="#ef4444" stroke-width="20" stroke-linecap="butt"/>
+                  <path d="M 56 29 A 82 82 0 0 1 82 18" fill="none" stroke="#facc15" stroke-width="20" stroke-linecap="butt"/>
+                  <path d="M 82 18 A 82 82 0 0 1 118 18" fill="none" stroke="#22c55e" stroke-width="24" stroke-linecap="butt"/>
+                  <path d="M 118 18 A 82 82 0 0 1 144 29" fill="none" stroke="#facc15" stroke-width="20" stroke-linecap="butt"/>
+                  <path d="M 144 29 A 82 82 0 0 1 182 98" fill="none" stroke="#ef4444" stroke-width="20" stroke-linecap="butt"/>
+                  <text x="100" y="64" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" id="slapLivePower">${calcDamageFromPos(meterPos).dmg}</text>
+                  <text x="100" y="79" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">DMG</text>
+                  <g id="slapNeedle" style="transform-origin: 100px 98px; transform: rotate(${-78 + (meterPos / 100) * 156}deg);">
+                    <polygon points="96,98 104,98 100,14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                    <circle cx="100" cy="98" r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
+                  </g>
+                </svg>
+              </div>
+              <div class="relative mt-1 h-28 flex items-end justify-center gap-6 pb-2 rounded-2xl border border-white/15" style="background: radial-gradient(ellipse at 50% 80%, #92400e 0%, #451a03 55%, #1e293b 100%);">
+                <div class="text-center ${animState.badmosh}">
+                  <div class="text-5xl select-none drop-shadow-lg">👻</div>
+                  <div class="text-[10px] font-black text-sky-200 mt-0.5">${me === 'badmosh' ? 'YOU' : 'BADMOSH'}</div>
+                </div>
+                <div class="w-16 h-11 rounded-t-md bg-gradient-to-b from-blue-500 to-blue-700 border-2 border-white shadow-lg flex flex-col items-center justify-end pb-1">
+                  <div class="w-full h-1.5 bg-red-500/80 mb-1"></div>
+                  <span class="text-[8px] font-black text-white/90 tracking-wider">RING</span>
+                </div>
+                <div class="text-center ${animState.don}">
+                  <div class="text-5xl select-none drop-shadow-lg">😎</div>
+                  <div class="text-[10px] font-black text-pink-200 mt-0.5">${me === 'don' ? 'YOU' : 'CHOTA DON'}</div>
+                </div>
+                ${flashText ? `<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pop-in z-20"><div class="px-3 py-1 rounded-xl bg-amber-400 text-[#1e1b4b] font-black text-lg shadow-2xl border-2 border-white">${escapeHtml(flashText)}</div><div class="text-xs font-black text-white mt-0.5 drop-shadow">${escapeHtml(flashSub)}</div></div>` : ''}
+              </div>
+            </div>
+            <div class="text-center text-xs font-extrabold text-[#3d2c59]">${escapeHtml(g.lastHit || '')}</div>
+            ${g.winner
+              ? `<div class="text-center space-y-2.5 pop-in"><div class="text-2xl font-black text-amber-600">🏆 K.O.! ${roleEmoji(g.winner)} ${roleName(g.winner)} Jeeta!</div><div class="flex gap-2"><button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-3 rounded-2xl text-xs font-extrabold">Loser Dare 😈</button><button onclick="window._slapReset()" class="btn-3d btn-lav flex-1 py-3 rounded-2xl text-xs font-extrabold">Rematch ✋</button></div></div>`
+              : `<button onclick="window._slapNow()" class="btn-3d btn-peach w-full py-4 rounded-2xl font-black text-base tracking-wide" ${g.turn !== me || slapping ? 'disabled' : ''}>${g.turn !== me ? (playMode === 'live' ? `⏳ Waiting for ${roleName(opp)}...` : `${roleName(opp)} winding up...`) : '✋ SLAP NOW! (Green Center = MAX)'}</button>`}
+          </div>`;
+      }
+      window._slapNow = slapNow; window._slapReset = resetSlap; activeGameRenderFn = draw; draw(); startMeterLoop();
+    }
+
+    // =========================================================================
+    // 9. INIT
+    // =========================================================================
+    function init() {
+      checkAutoMonthlyReset();
+      updateCountdowns(); renderGameGrid(); renderScoreboard(); renderDares(); renderNotes(); renderGallery(); startSyncLoop();
+      const params = new URLSearchParams(window.location.search);
+      const urlUser = params.get('user');
+      if (urlUser === 'badmosh' || urlUser === 'don') selectLoginRole(urlUser);
+      else showRolePicker();
+      lucide.createIcons();
+    }
+    init();
+  </script>
+</body>
+</html>
