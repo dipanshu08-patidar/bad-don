@@ -5,3 +5,7 @@ compatibility_date = "2026-12-18"
 [assets]
 binding = "ASSETS"
 directory = "."
+
+[[kv_namespaces]]
+binding = "BESTIE_KV"
+id = "1242afd270d54aadb29bf50c8ce289a7"

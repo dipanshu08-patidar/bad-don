@@ -1,4 +1,4 @@
-const KV_KEY = "badmosh_vs_don_state_v4";
+const KV_KEY = "badmosh_vs_don_state_v5";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -55,4 +55,3 @@ export default {
     return env.ASSETS.fetch(request);
   }
 };
-                                                                    
