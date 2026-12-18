@@ -13,6 +13,15 @@ function json(data, status = 200) {
   });
 }
 
+function mergeRoleMeta(a = {}, b = {}) {
+  return {
+    lastReadAt: Math.max(a.lastReadAt || 0, b.lastReadAt || 0),
+    lastSeen: Math.max(a.lastSeen || 0, b.lastSeen || 0),
+    typingAt: (b.typingAt || 0) >= (a.typingAt || 0) ? (b.typingAt || 0) : (a.typingAt || 0),
+    typingUpdatedAt: Math.max(a.typingUpdatedAt || 0, b.typingUpdatedAt || 0)
+  };
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -32,7 +41,7 @@ export default {
         const existingRaw = await env.BESTIE_KV.get(KV_KEY);
         const existing = existingRaw ? JSON.parse(existingRaw) : {};
 
-        // Merge WhatsApp notes by ID (prefer newer updatedAt so reactions stay synced!)
+        // Merge WhatsApp notes by ID (prefer newer updatedAt so edits/stars/reactions sync!)
         const noteMap = new Map();
         for (const n of (existing.notes || [])) if (n && n.id) noteMap.set(n.id, n);
         for (const n of (incoming.notes || [])) {
@@ -41,7 +50,7 @@ export default {
           if (!prev || (n.updatedAt || n.createdAt || 0) >= (prev.updatedAt || prev.createdAt || 0)) noteMap.set(n.id, n);
         }
         if (Array.isArray(body.deletedNoteIds)) for (const id of body.deletedNoteIds) noteMap.delete(id);
-        const mergedNotes = Array.from(noteMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-120);
+        const mergedNotes = Array.from(noteMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-150);
 
         // Merge auto-saved gallery photos by ID
         const galMap = new Map();
@@ -50,10 +59,11 @@ export default {
         if (Array.isArray(body.deletedGalleryIds)) for (const id of body.deletedGalleryIds) galMap.delete(id);
         const mergedGallery = Array.from(galMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 25);
 
-        // Merge match history by ID
+        // Respect scoreResetAt so 0-0 reset does not resurrect old history
+        const scoreResetAt = Math.max(existing.scoreResetAt || 0, incoming.scoreResetAt || 0);
         const histMap = new Map();
-        for (const h of (existing.history || [])) if (h && h.id) histMap.set(String(h.id), h);
-        for (const h of (incoming.history || [])) if (h && h.id) histMap.set(String(h.id), h);
+        for (const h of (existing.history || [])) if (h && h.id && (h.id || 0) >= scoreResetAt) histMap.set(String(h.id), h);
+        for (const h of (incoming.history || [])) if (h && h.id && (h.id || 0) >= scoreResetAt) histMap.set(String(h.id), h);
         const mergedHistory = Array.from(histMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 40);
 
         // Merge live games by updatedAt
@@ -65,7 +75,40 @@ export default {
           }
         }
 
-        const merged = { ...existing, ...incoming, notes: mergedNotes, gallery: mergedGallery, history: mergedHistory, liveGames: mergedLiveGames, updatedAt: Date.now() };
+        // Smart merge chatMeta: per-role read receipts/typing + latest shared wallpaper
+        const em = existing.chatMeta || {};
+        const im = incoming.chatMeta || {};
+        const ew = em.wallpaper || { mode: "classic", updatedAt: 0 };
+        const iw = im.wallpaper || { mode: "classic", updatedAt: 0 };
+        const mergedWallpaper = (iw.updatedAt || 0) >= (ew.updatedAt || 0) ? iw : ew;
+        const ed = em.disappear || { mode: "off", updatedAt: 0 };
+        const id = im.disappear || { mode: "off", updatedAt: 0 };
+        const mergedDisappear = (id.updatedAt || 0) >= (ed.updatedAt || 0) ? id : ed;
+        const mergedChatMeta = {
+          badmosh: mergeRoleMeta(em.badmosh, im.badmosh),
+          don: mergeRoleMeta(em.don, im.don),
+          wallpaper: mergedWallpaper,
+          disappear: mergedDisappear
+        };
+
+                const disMode = mergedDisappear.mode || "off";
+        const nowTs = Date.now();
+        const finalNotes = mergedNotes.filter(n => {
+          if (disMode === "24h" && nowTs - (n.createdAt || 0) > 86400000) return false;
+          if (disMode === "7d" && nowTs - (n.createdAt || 0) > 604800000) return false;
+          return true;
+        });
+        const merged = {
+          ...existing,
+          ...incoming,
+          notes: finalNotes,
+          gallery: mergedGallery,
+          history: mergedHistory,
+          liveGames: mergedLiveGames,
+          chatMeta: mergedChatMeta,
+          scoreResetAt,
+          updatedAt: Date.now()
+        };
         await env.BESTIE_KV.put(KV_KEY, JSON.stringify(merged));
         return json({ ok: true, data: merged });
       }

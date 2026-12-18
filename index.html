@@ -204,6 +204,40 @@
     .wa-send-btn:active { transform: scale(0.94); }
     .wa-highlight { outline: 2.5px solid #00a884; transition: outline 0.3s ease; }
 
+    .wa-bg-aurora { background: linear-gradient(155deg, #1e1b4b 0%, #5b21b6 50%, #0284c7 100%); }
+    .wa-bg-ocean {
+      background: linear-gradient(160deg, #0c4a6e 0%, #0369a1 45%, #38bdf8 100%);
+    }
+    .wa-bg-sunset {
+      background: linear-gradient(160deg, #4c1d95 0%, #be185d 52%, #fb923c 100%);
+    }
+    .wa-bg-custom {
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .wa-composer-shell {
+      background: #ffffff;
+      border-radius: 22px;
+      box-shadow: 0 2px 8px rgba(11,20,26,0.12);
+      overflow: hidden;
+    }
+    .wa-reply-card {
+      background: rgba(11,20,26,0.06);
+      border-left: 4px solid #00a884;
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .wa-notif-banner {
+      transition: transform 0.32s cubic-bezier(.22,1,.36,1), opacity 0.25s ease;
+    }
+
+
     .theme-nav-active { background: var(--nav-active-bg); color: var(--nav-active-text); }
 
     .tilt-card { transform-style: preserve-3d; transition: transform 0.18s ease, box-shadow 0.2s ease; }
@@ -404,6 +438,7 @@
           <div><div class="text-[10px] font-bold text-[#6f5e88]">Win Rate</div><div id="myWinRate" class="font-black text-sm">0%</div></div>
           <div><div class="text-[10px] font-bold text-[#6f5e88]">Meri Streak</div><div id="myStreakVal" class="font-black text-sm">0</div></div>
         </div>
+        <div class="mt-2.5 flex justify-end"><button type="button" onclick="resetScoreboardZero()" class="px-2.5 py-1 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-extrabold border border-rose-200 transition">🔄 Reset Score 0–0</button></div>
       </div>
 
       <div>
@@ -474,7 +509,10 @@
           </div>
         </div>
         <div id="leaderboardDetail" class="space-y-3"></div>
-        <p id="monthLabel" class="text-[11px] text-[#6f5e88] mt-2 text-right font-semibold"></p>
+        <div class="mt-3 pt-2.5 border-t border-black/5 flex items-center justify-between gap-2">
+          <button type="button" onclick="resetScoreboardZero()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-extrabold border border-rose-200 transition">🔄 Reset Score to 0–0</button>
+          <p id="monthLabel" class="text-[11px] text-[#6f5e88] text-right font-semibold"></p>
+        </div>
       </div>
 
       <div class="glass-card p-4 sm:p-5">
@@ -522,7 +560,8 @@
             <button type="button" id="waStarFilterBtn" onclick="toggleWaStarFilter()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-sm" title="Starred Messages">☆</button>
             <button type="button" onclick="toggleWaMenu()" class="w-8 h-8 rounded-full hover:bg-white/10 flex items-center justify-center text-base font-bold" title="Menu">⋮</button>
             <div id="waHeaderMenu" class="hidden absolute right-0 top-10 bg-white text-[#111b21] rounded-xl shadow-2xl border border-black/10 py-1.5 w-44 z-40 text-xs font-semibold">
-              <button type="button" onclick="cycleWaWallpaper()" class="w-full text-left px-3.5 py-2 hover:bg-black/5">🎨 Change Wallpaper</button>
+              <button type="button" onclick="openWaDisappearModal()" class="w-full text-left px-3.5 py-2 hover:bg-black/5">⏳ Disappearing Msgs</button>
+              <button type="button" onclick="openWaWallpaperModal()" class="w-full text-left px-3.5 py-2 hover:bg-black/5">🎨 Change Wallpaper</button>
               <button type="button" onclick="toggleWaStarFilter(); toggleWaMenu();" class="w-full text-left px-3.5 py-2 hover:bg-black/5">⭐ Starred Messages</button>
               <button type="button" onclick="scrollWaToBottom(true); toggleWaMenu();" class="w-full text-left px-3.5 py-2 hover:bg-black/5">↓ Jump to Latest</button>
               <button type="button" onclick="clearAllWaChat()" class="w-full text-left px-3.5 py-2 text-rose-600 hover:bg-rose-50">🗑️ Clear Chat</button>
@@ -550,14 +589,7 @@
           <button type="button" id="waScrollDownBtn" onclick="scrollWaToBottom(true)" class="hidden absolute right-3 bottom-3 w-8 h-8 rounded-full bg-white text-[#54656f] shadow-lg border border-black/10 text-sm font-black flex items-center justify-center">↓</button>
         </div>
 
-        <!-- Reply / Edit Preview Bar -->
-        <div id="waReplyBar" class="hidden bg-[#f0f2f5] px-3 py-2 flex items-center justify-between gap-2 border-t border-black/10">
-          <div class="min-w-0 flex-1 pl-2.5 border-l-4 border-[#00a884]">
-            <div id="waReplyAuthor" class="text-[10px] font-extrabold text-[#008069]">Replying to...</div>
-            <div id="waReplyText" class="text-xs font-medium text-[#54656f] truncate"></div>
-          </div>
-          <button type="button" onclick="cancelReply()" class="w-6 h-6 rounded-full bg-black/10 text-[#111b21] text-xs font-black shrink-0">✕</button>
-        </div>
+
 
         <!-- Categorized Emoji Picker -->
         <div id="waEmojiBar" class="hidden bg-[#f0f2f5] px-2.5 py-2 border-t border-black/10 space-y-1.5">
@@ -574,13 +606,24 @@
 
         <!-- WhatsApp Bottom Composer -->
         <div class="bg-[#f0f2f5] px-2 py-2 flex gap-1.5 items-end border-t border-black/5">
-          <div class="flex-1 bg-white rounded-3xl flex items-end px-2 py-1 shadow-sm gap-1">
-            <button type="button" id="waEmojiToggle" class="w-8 h-8 rounded-full text-xl flex items-center justify-center shrink-0 hover:bg-black/5" title="Emoji">😊</button>
-            <textarea id="newNoteInput" rows="1" placeholder="Message"
-              oninput="handleWaTyping(this)"
-              class="flex-1 py-1.5 text-[14px] text-[#111b21] font-normal bg-transparent focus:outline-none resize-none max-h-24 leading-snug"></textarea>
-            <input id="waPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleWaPhotoUpload(event)" />
-            <button type="button" onclick="document.getElementById('waPhotoInput').click()" class="w-8 h-8 rounded-full text-base flex items-center justify-center shrink-0 hover:bg-black/5 text-[#54656f]" title="Attach Photo">📎</button>
+          <div class="flex-1 wa-composer-shell p-1.5 flex flex-col gap-1">
+            <!-- Exact WhatsApp-style Reply / Edit Preview Card inside Composer -->
+            <div id="waReplyBar" class="hidden wa-reply-card pl-2.5 pr-1 py-1.5">
+              <div class="min-w-0 flex-1 pr-6">
+                <div id="waReplyAuthor" class="text-[11px] font-extrabold text-[#008069] truncate">Replying to...</div>
+                <div id="waReplyText" class="text-xs font-medium text-[#54656f] line-clamp-2 leading-snug"></div>
+              </div>
+              <img id="waReplyThumb" src="" alt="" class="hidden w-11 h-11 rounded-lg object-cover shrink-0" />
+              <button type="button" onclick="cancelReply()" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/45 text-white text-[10px] font-black flex items-center justify-center">✕</button>
+            </div>
+            <div class="flex items-end px-0.5 gap-1">
+              <button type="button" id="waEmojiToggle" class="w-8 h-8 rounded-full text-xl flex items-center justify-center shrink-0 hover:bg-black/5" title="Emoji">😊</button>
+              <textarea id="newNoteInput" rows="1" placeholder="Message"
+                oninput="handleWaTyping(this)"
+                class="flex-1 py-1.5 text-[14px] text-[#111b21] font-normal bg-transparent focus:outline-none resize-none max-h-24 leading-snug"></textarea>
+              <input id="waPhotoInput" type="file" accept="image/*" class="hidden" onchange="handleWaPhotoUpload(event)" />
+              <button type="button" onclick="document.getElementById('waPhotoInput').click()" class="w-8 h-8 rounded-full text-base flex items-center justify-center shrink-0 hover:bg-black/5 text-[#54656f]" title="Attach Photo">📎</button>
+            </div>
           </div>
           <button type="button" id="waMicBtn" onclick="toggleWaVoiceDictate()" class="w-10 h-10 rounded-full bg-white text-[#54656f] shadow-sm flex items-center justify-center text-base shrink-0 hidden" title="Voice Typing">🎤</button>
           <button type="button" id="saveNoteBtn" class="wa-send-btn w-10 h-10 rounded-full flex items-center justify-center text-base font-bold shrink-0" title="Send">➤</button>
@@ -618,8 +661,9 @@
         <button data-nav="board" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
           <i data-lucide="trophy" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Rank</span>
         </button>
-        <button data-nav="notes" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
+        <button data-nav="notes" class="nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
           <i data-lucide="message-circle-heart" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Chat</span>
+          <span id="navChatUnreadBadge" class="hidden absolute top-0.5 right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#25d366] text-white text-[9px] font-black flex items-center justify-center shadow">0</span>
         </button>
         <button data-nav="gallery" class="nav-btn flex flex-col items-center gap-0.5 px-3 py-1.5 rounded-xl text-[#6f5e88] transition">
           <i data-lucide="image" class="w-5 h-5"></i><span class="text-[10px] font-extrabold">Memories</span>
@@ -695,6 +739,69 @@
       <div id="lightboxCaption" class="text-sm font-bold text-white"></div>
       <div id="lightboxMeta" class="text-[11px] text-white/70"></div>
       <button onclick="closeModal('photoLightbox')" class="btn-3d btn-soft px-5 py-2 rounded-xl text-xs font-extrabold">Close ✕</button>
+    </div>
+  </div>
+
+  <!-- WHATSAPP IN-APP NOTIFICATION BANNER -->
+  <div id="waNotifBanner" onclick="openChatFromNotif()" class="wa-notif-banner fixed top-3 left-1/2 -translate-x-1/2 -translate-y-28 opacity-0 pointer-events-none z-[130] w-[92vw] max-w-sm bg-[#1f2c34] text-white rounded-2xl shadow-2xl border border-white/15 px-3 py-2.5 flex items-center gap-2.5 cursor-pointer">
+    <img id="waNotifAvatar" src="" alt="" class="w-10 h-10 rounded-full object-cover ring-2 ring-[#00a884] shrink-0" />
+    <div class="min-w-0 flex-1">
+      <div class="flex items-center justify-between gap-2">
+        <span id="waNotifName" class="text-xs font-extrabold text-[#25d366] truncate">Chota Don</span>
+        <span class="text-[10px] text-white/60 font-semibold shrink-0">now</span>
+      </div>
+      <div id="waNotifText" class="text-xs text-white/95 truncate mt-0.5">New message</div>
+    </div>
+    <span class="text-[10px] font-bold px-2 py-1 rounded-full bg-[#00a884] text-white shrink-0">Reply</span>
+  </div>
+
+  <!-- MODAL: SHARED SYNCED CHAT WALLPAPER -->
+  <div id="waWallpaperModal" class="fixed inset-0 z-[95] bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm p-5 pop-in space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">🎨 Shared Chat Wallpaper</h3>
+          <p class="text-[11px] text-[#6f5e88]">Dono phones par same dikhega & dono change kar sakte ho!</p>
+        </div>
+        <button type="button" onclick="closeModal('waWallpaperModal')" class="w-8 h-8 rounded-full bg-black/5 font-black text-sm">✕</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <button type="button" onclick="setSharedWallpaper('classic')" class="rounded-xl py-3.5 px-2 border border-black/10 wa-bg-classic text-[#111b21] shadow-sm">Classic Doodle</button>
+        <button type="button" onclick="setSharedWallpaper('dark')" class="rounded-xl py-3.5 px-2 border border-white/10 wa-bg-dark text-white shadow-sm">Midnight Dark</button>
+        <button type="button" onclick="setSharedWallpaper('aurora')" class="rounded-xl py-3.5 px-2 border border-indigo-300 wa-bg-aurora text-white shadow-sm">Aurora Glow</button>
+        <button type="button" onclick="setSharedWallpaper('sunset')" class="rounded-xl py-3.5 px-2 border border-pink-300 wa-bg-sunset text-white shadow-sm">Warm Sunset</button>
+        <button type="button" onclick="document.getElementById('waWallpaperInput').click()" class="col-span-2 rounded-xl py-3 px-3 border-2 border-dashed border-[#00a884] bg-emerald-50 text-[#008069] shadow-sm">📷 Upload Custom Photo (From Files)</button>
+      </div>
+      <input id="waWallpaperInput" type="file" accept="image/*" class="hidden" onchange="handleWaWallpaperUpload(event)" />
+      <p class="text-[10px] text-[#6f5e88] text-center">Custom photo auto-compress hoke dono phones par live sync hogi ✨</p>
+    </div>
+  </div>
+
+  <!-- MODAL: DISAPPEARING MESSAGES (SNAP / 24H / 7D / OFF) -->
+  <div id="waDisappearModal" class="fixed inset-0 z-[95] bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm p-5 pop-in space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-extrabold">⏳ Disappearing Messages</h3>
+          <p class="text-[11px] text-[#6f5e88]">Dono phones par same auto-delete timer sync hoga!</p>
+        </div>
+        <button type="button" onclick="closeModal('waDisappearModal')" class="w-8 h-8 rounded-full bg-black/5 font-black text-sm">✕</button>
+      </div>
+      <div class="space-y-2 text-xs font-bold">
+        <button type="button" data-dis="instant" onclick="setDisappearMode('instant')" class="dis-opt w-full text-left px-3.5 py-3 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-800 flex items-center justify-between">
+          <span>🔥 Immediately (Snap Style)</span><span class="text-[10px] opacity-80">Seen hote hi delete</span>
+        </button>
+        <button type="button" data-dis="24h" onclick="setDisappearMode('24h')" class="dis-opt w-full text-left px-3.5 py-3 rounded-xl border border-amber-200 bg-amber-50/70 text-amber-900 flex items-center justify-between">
+          <span>🕒 24 Hours</span><span class="text-[10px] opacity-80">1 din baad delete</span>
+        </button>
+        <button type="button" data-dis="7d" onclick="setDisappearMode('7d')" class="dis-opt w-full text-left px-3.5 py-3 rounded-xl border border-sky-200 bg-sky-50/70 text-sky-900 flex items-center justify-between">
+          <span>📅 7 Days</span><span class="text-[10px] opacity-80">1 hafte baad delete</span>
+        </button>
+        <button type="button" data-dis="off" onclick="setDisappearMode('off')" class="dis-opt w-full text-left px-3.5 py-3 rounded-xl border border-black/10 bg-white text-[#111b21] flex items-center justify-between">
+          <span>♾️ Off</span><span class="text-[10px] opacity-80">Hamesha save rahenge</span>
+        </button>
+      </div>
+      <p id="disappearActiveLabel" class="text-[11px] font-bold text-center text-[#008069] pt-1"></p>
     </div>
   </div>
 
@@ -865,6 +972,10 @@
     let chatWallpaperMode = 'classic'; // 'classic' | 'theme' | 'dark'
     let activeMsgMenuId = null;
     let lastTypingPushAt = 0;
+    let currentTab = 'home';
+    let knownNoteIds = new Set();
+    let initialSyncDone = false;
+    let waNotifTimer = null;
     let galleryItems = [];
     let syncTimer = null;
     let audioCtx = null;
@@ -988,15 +1099,48 @@
 
     function applyRemoteState(remote) {
       if (!remote) return;
+      const prevNotes = Array.isArray(remote.notes) ? remote.notes : (state.notes || []);
+      const me = loggedRole || 'badmosh';
+      const newIncoming = [];
+      if (initialSyncDone) {
+        for (const n of prevNotes) {
+          if (n && n.id && !knownNoteIds.has(n.id) && n.author !== me) newIncoming.push(n);
+        }
+      }
       state.scores = remote.scores || state.scores;
       state.streak = remote.streak || state.streak;
       state.history = remote.history || state.history;
       state.awardedMatchIds = Array.isArray(remote.awardedMatchIds) ? remote.awardedMatchIds : state.awardedMatchIds;
       state.dares = remote.dares || state.dares;
-      state.notes = remote.notes || state.notes;
+      if (Array.isArray(remote.notes)) state.notes = remote.notes;
+      if (Array.isArray(remote.gallery)) state.gallery = remote.gallery;
+      if (remote.chatMeta && typeof remote.chatMeta === 'object') {
+        const curWp = (state.chatMeta && state.chatMeta.wallpaper) || { mode: 'classic', updatedAt: 0 };
+        const remWp = remote.chatMeta.wallpaper || { mode: 'classic', updatedAt: 0 };
+        state.chatMeta = {
+          badmosh: { ...(state.chatMeta?.badmosh || {}), ...(remote.chatMeta.badmosh || {}) },
+          don: { ...(state.chatMeta?.don || {}), ...(remote.chatMeta.don || {}) },
+          wallpaper: (remWp.updatedAt || 0) >= (curWp.updatedAt || 0) ? remWp : curWp,
+          disappear: ((remote.chatMeta.disappear?.updatedAt || 0) >= (state.chatMeta?.disappear?.updatedAt || 0)) ? (remote.chatMeta.disappear || { mode: 'off', updatedAt: 0 }) : (state.chatMeta?.disappear || { mode: 'off', updatedAt: 0 })
+        };
+      }
       if (remote.locks) state.locks = remote.locks;
       if (remote.liveGames) state.liveGames = remote.liveGames;
+      if (remote.scoreResetAt && (remote.scoreResetAt > (state.scoreResetAt || 0))) state.scoreResetAt = remote.scoreResetAt;
+      pruneDisappearingNotes();
+      knownNoteIds = new Set((state.notes || []).map(n => n.id));
+      initialSyncDone = true;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+      // Show WhatsApp notification banner EVEN IF user is already inside chat!
+      if (newIncoming.length && loggedRole) {
+        const latest = newIncoming[newIncoming.length - 1];
+        showWaIncomingNotif(latest);
+        if (currentTab === 'notes' && document.visibilityState === 'visible') {
+          markChatAsRead();
+        }
+      }
+      updateUnreadChatBadge();
       renderScoreboard(); renderNotes(); renderGallery(); renderDares();
       if (activeGameId && activeGameRenderFn && playMode === 'live') activeGameRenderFn();
     }
@@ -1409,6 +1553,8 @@
     // 6. NAV & SETTINGS
     // =========================================================================
     function switchTab(tab) {
+      currentTab = tab;
+      if (tab === 'notes') { markChatAsRead(); }
       playSfx('tap'); clearGameTimers();
       if (tab !== 'game') { stopAllMusic(); activeGameId = null; activeGameRenderFn = null; }
       ['home', 'game', 'board', 'notes', 'gallery'].forEach(id => document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab));
@@ -1518,6 +1664,204 @@
     document.getElementById('waEmojiToggle').addEventListener('click', () => {
       document.getElementById('waEmojiBar').classList.toggle('hidden');
     });
+    // === WHATSAPP LIVE MECHANICS v8 ===
+    function playWaNotifSound() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(880, ctx.currentTime);
+        o.frequency.exponentialRampToValueAtTime(1180, ctx.currentTime + 0.09);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+    function showWaIncomingNotif(msg) {
+      const b = document.getElementById('waNotifBanner');
+      const av = document.getElementById('waNotifAvatar');
+      const nm = document.getElementById('waNotifName');
+      const tx = document.getElementById('waNotifText');
+      if (!b || !msg) return;
+      if (av && typeof ROLE_AVATARS !== 'undefined') av.src = ROLE_AVATARS[msg.author] || ROLE_AVATARS.don;
+      if (nm) nm.textContent = roleName(msg.author);
+      if (tx) tx.textContent = msg.text ? msg.text : (msg.imageDataUrl ? '📷 Photo bheja!' : 'New message');
+      b.classList.remove('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      playWaNotifSound();
+      if (waNotifTimer) clearTimeout(waNotifTimer);
+      waNotifTimer = setTimeout(() => {
+        b.classList.add('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      }, 4200);
+    }
+    function openChatFromNotif() {
+      const b = document.getElementById('waNotifBanner');
+      if (b) b.classList.add('-translate-y-28', 'opacity-0', 'pointer-events-none');
+      if (loggedRole) { switchTab('notes'); scrollWaToBottom(true); }
+    }
+    function markChatAsRead() {
+      if (!loggedRole) return;
+      if (!state.chatMeta) state.chatMeta = {};
+      const now = Date.now();
+      const prev = state.chatMeta[loggedRole]?.lastReadAt || 0;
+      const latestOpp = (state.notes || []).filter(n => n.author !== loggedRole).reduce((m, n) => Math.max(m, n.createdAt || 0), 0);
+      const target = Math.max(now, latestOpp);
+      state.chatMeta[loggedRole] = { ...(state.chatMeta[loggedRole] || {}), lastReadAt: target, lastSeen: now };
+      updateUnreadChatBadge();
+      if (target > prev && cfConnected) pushToCloudflare();
+    }
+    function updateUnreadChatBadge() {
+      const el = document.getElementById('navChatUnreadBadge');
+      if (!el || !loggedRole) return;
+      const myRead = (state.chatMeta && state.chatMeta[loggedRole]?.lastReadAt) || 0;
+      const unread = (state.notes || []).filter(n => n.author !== loggedRole && (n.createdAt || 0) > myRead).length;
+      if (unread > 0 && currentTab !== 'notes') {
+        el.textContent = unread > 99 ? '99+' : String(unread);
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+    // === v9: DISAPPEARING MESSAGES (SNAP / 24H / 7D / OFF) + SCORE RESET ===
+    function getDisappearMode() {
+      return (state.chatMeta && state.chatMeta.disappear && state.chatMeta.disappear.mode) || 'off';
+    }
+    function getDisappearLabel(mode) {
+      if (mode === 'instant') return '🔥 Snap (Seen=Del)';
+      if (mode === '24h') return '⏳ 24h';
+      if (mode === '7d') return '⏳ 7d';
+      return '';
+    }
+    function openWaDisappearModal() {
+      toggleWaMenu();
+      const mode = getDisappearMode();
+      document.querySelectorAll('.dis-opt').forEach(btn => {
+        const active = btn.dataset.dis === mode;
+        btn.style.outline = active ? '2.5px solid #00a884' : 'none';
+      });
+      const lbl = document.getElementById('disappearActiveLabel');
+      if (lbl) lbl.textContent = mode === 'off' ? 'Current: Off (Saved forever)' : `Current: ${getDisappearLabel(mode)} Active`;
+      const m = document.getElementById('waDisappearModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function setDisappearMode(mode) {
+      if (!state.chatMeta) state.chatMeta = {};
+      state.chatMeta.disappear = { mode, updatedAt: Date.now() };
+      pruneDisappearingNotes();
+      saveState();
+      renderNotes();
+      closeModal('waDisappearModal');
+      const txt = mode === 'instant' ? 'Snap mode ON! Seen hote hi delete 🔥' : mode === '24h' ? '24 Hours auto-delete ON 🕒' : mode === '7d' ? '7 Days auto-delete ON 📅' : 'Disappearing messages OFF ♾️';
+      showToast(txt);
+    }
+    function pruneDisappearingNotes() {
+      const mode = getDisappearMode();
+      if (mode === 'off' || !Array.isArray(state.notes)) return false;
+      const now = Date.now();
+      const badRead = (state.chatMeta && state.chatMeta.badmosh?.lastReadAt) || 0;
+      const donRead = (state.chatMeta && state.chatMeta.don?.lastReadAt) || 0;
+      const before = state.notes.length;
+      const kept = [];
+      for (const n of state.notes) {
+        const age = now - (n.createdAt || 0);
+        let drop = false;
+        if (mode === '24h' && age > 86400000) drop = true;
+        else if (mode === '7d' && age > 604800000) drop = true;
+        else if (mode === 'instant') {
+          const oppRead = n.author === 'badmosh' ? donRead : badRead;
+          if (oppRead > 0 && (n.createdAt || 0) <= oppRead) drop = true;
+        }
+        if (drop) deletedNoteIds.push(n.id);
+        else kept.push(n);
+      }
+      if (kept.length !== before) {
+        state.notes = kept;
+        return true;
+      }
+      return false;
+    }
+    let resetScoreArmedUntil = 0;
+    function resetScoreboardZero() {
+      if (Date.now() > resetScoreArmedUntil) {
+        resetScoreArmedUntil = Date.now() + 5000;
+        showToast('Confirm karne ke liye 5 sec me phir Reset 0–0 dabao ⚠️');
+        return;
+      }
+      resetScoreArmedUntil = 0;
+      state.scores = { monthly: { badmosh: 0, don: 0 }, lifetime: { badmosh: 0, don: 0 } };
+      state.streak = { owner: null, count: 0 };
+      state.history = [];
+      state.awardedMatchIds = [];
+      state.scoreResetAt = Date.now();
+      saveState();
+      renderScoreboard();
+      showToast('Scoreboard 0–0 reset ho gaya! Dono phones par sync ✨');
+      playSfx('pop');
+    }
+
+    function openWaWallpaperModal() {
+      toggleWaMenu();
+      const m = document.getElementById('waWallpaperModal');
+      if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+    }
+    function setSharedWallpaper(mode) {
+      if (!state.chatMeta) state.chatMeta = {};
+      state.chatMeta.wallpaper = { mode, imageDataUrl: '', updatedAt: Date.now() };
+      saveState();
+      renderNotes();
+      closeModal('waWallpaperModal');
+      showToast('Shared wallpaper set! Dono phones par update ho jayega 🎨');
+    }
+    async function handleWaWallpaperUpload(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        showToast('Setting wallpaper... 📷');
+        const dataUrl = await compressImageFile(file, 640, 0.70);
+        if (!state.chatMeta) state.chatMeta = {};
+        state.chatMeta.wallpaper = { mode: 'custom', imageDataUrl: dataUrl, updatedAt: Date.now() };
+        saveState();
+        renderNotes();
+        closeModal('waWallpaperModal');
+        showToast('Custom wallpaper synced to both phones! ✨');
+      } catch (err) {
+        showToast('Wallpaper upload failed 😅');
+      }
+      e.target.value = '';
+    }
+    // Touch Swipe-Right-to-Reply handler
+    let _swStartX = 0, _swStartY = 0, _swEl = null, _swId = null;
+    function waTouchStart(ev, id) {
+      const t = ev.touches && ev.touches[0];
+      if (!t) return;
+      _swStartX = t.clientX; _swStartY = t.clientY;
+      _swEl = ev.currentTarget; _swId = id;
+    }
+    function waTouchMove(ev) {
+      if (!_swEl || !_swStartX) return;
+      const t = ev.touches && ev.touches[0];
+      if (!t) return;
+      const dx = t.clientX - _swStartX;
+      const dy = Math.abs(t.clientY - _swStartY);
+      if (dx > 8 && dy < 28) {
+        _swEl.style.transform = `translateX(${Math.min(dx, 68)}px)`;
+        _swEl.style.transition = 'none';
+      }
+    }
+    function waTouchEnd(ev) {
+      if (!_swEl) return;
+      const t = ev.changedTouches && ev.changedTouches[0];
+      const dx = t ? t.clientX - _swStartX : 0;
+      _swEl.style.transition = 'transform 0.2s ease';
+      _swEl.style.transform = '';
+      if (dx > 48 && _swId) {
+        startReply(_swId);
+        playSfx('tap');
+      }
+      _swStartX = 0; _swEl = null; _swId = null;
+    }
+
     const WA_EMOJI_SETS = {
       smileys: ['😂','🤣','😭','😍','🥰','😘','😊','😎','🤩','🥳','🥺','🥹','😅','😉','🤔','😴','😡','🤯','🙈','🙉','🙊','😏','🤗','😇'],
       hearts: ['❤️','🧡','💛','💚','💙','💜','🖤','🤍','💖','💗','💓','💞','💕','💘','❣️','💔','🫶','🫂','💋','🌹','✨','⭐','🎉','🎊'],
@@ -1600,12 +1944,17 @@
       const n = state.notes.find(x => x.id === id);
       if (!n) return;
       editingNoteId = null;
-      replyingToNote = { id: n.id, author: n.author, text: n.text || (n.imageDataUrl ? '📷 Photo' : '') };
+      replyingToNote = { id: n.id, author: n.author, text: n.text || (n.imageDataUrl ? '📷 Photo' : ''), thumb: n.imageDataUrl || '' };
       activeMsgMenuId = null;
       const bar = document.getElementById('waReplyBar');
+      const th = document.getElementById('waReplyThumb');
       if (bar) {
-        document.getElementById('waReplyAuthor').textContent = 'Replying to ' + roleName(n.author);
+        document.getElementById('waReplyAuthor').textContent = roleName(n.author);
         document.getElementById('waReplyText').textContent = replyingToNote.text;
+        if (th) {
+          if (replyingToNote.thumb) { th.src = replyingToNote.thumb; th.classList.remove('hidden'); }
+          else { th.src = ''; th.classList.add('hidden'); }
+        }
         bar.classList.remove('hidden');
       }
       renderNotes();
@@ -1633,6 +1982,8 @@
       editingNoteId = null;
       const bar = document.getElementById('waReplyBar');
       if (bar) bar.classList.add('hidden');
+      const th = document.getElementById('waReplyThumb');
+      if (th) { th.src = ''; th.classList.add('hidden'); }
       const inp = document.getElementById('newNoteInput');
       if (inp && editingNoteId === null) { /* keep typed text unless cancelled */ }
     }
@@ -1776,8 +2127,10 @@
         showToast('Message edited ✏️');
         return;
       }
+      const _newNoteId = 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      knownNoteIds.add(_newNoteId);
       state.notes.push({
-        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        id: _newNoteId,
         author: me,
         text,
         ts: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -1832,19 +2185,29 @@
       if (hs) {
         const meta = state.chatMeta && state.chatMeta[opp];
         const isTyping = meta && meta.typingAt && (Date.now() - meta.typingAt < 5500);
+        const disLbl = getDisappearLabel(getDisappearMode());
+        const disChip = disLbl ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-bold">${disLbl}</span>` : '';
         if (isTyping) {
-          hs.innerHTML = '<span class="text-[#25d366] font-bold">typing...</span>';
+          hs.innerHTML = '<span class="text-[#25d366] font-bold">typing...</span>' + disChip;
         } else if (cfConnected) {
-          hs.innerHTML = 'online • live sync';
+          hs.innerHTML = 'online • live sync' + disChip;
         } else {
-          hs.innerHTML = 'local mode';
+          hs.innerHTML = 'local mode' + disChip;
         }
       }
 
       const feed = document.getElementById('notesFeed');
       if (!feed) return;
-      feed.classList.remove('wa-bg-classic', 'wa-bg-theme', 'wa-bg-dark');
-      feed.classList.add('wa-bg-' + chatWallpaperMode);
+      const wpObj = (state.chatMeta && state.chatMeta.wallpaper) || { mode: chatWallpaperMode || 'classic' };
+      pruneDisappearingNotes();
+      feed.classList.remove('wa-bg-classic', 'wa-bg-theme', 'wa-bg-dark', 'wa-bg-aurora', 'wa-bg-ocean', 'wa-bg-sunset', 'wa-bg-custom');
+      if (wpObj.mode === 'custom' && wpObj.imageDataUrl) {
+        feed.classList.add('wa-bg-custom');
+        feed.style.backgroundImage = `url(${wpObj.imageDataUrl})`;
+      } else {
+        feed.style.backgroundImage = '';
+        feed.classList.add('wa-bg-' + (wpObj.mode || 'classic'));
+      }
 
       const nearBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 140;
 
@@ -1872,7 +2235,7 @@
           lastDay = dKey;
           html += `<div class="flex justify-center my-2"><span class="wa-day-pill text-[10px] font-bold px-2.5 py-0.5 rounded-lg tracking-wide">${escapeHtml(formatDayPill(dKey, n.dayLabel))}</span></div>`;
         }
-        const quoteHtml = n.replyTo ? `<div onclick="jumpToWaMessage('${n.replyTo.id}')" class="wa-quote-box px-2 py-1 mb-1 text-[11px] cursor-pointer"><div class="font-bold text-[#008069]">${escapeHtml(roleName(n.replyTo.author))}</div><div class="truncate opacity-80">${escapeHtml(n.replyTo.text)}</div></div>` : '';
+        const quoteHtml = n.replyTo ? `<div onclick="event.stopPropagation();jumpToWaMessage('${n.replyTo.id}')" class="wa-quote-box px-2 py-1 mb-1 text-[11px] cursor-pointer flex items-center justify-between gap-2"><div class="min-w-0 flex-1"><div class="font-bold text-[#008069] truncate">${escapeHtml(roleName(n.replyTo.author))}</div><div class="truncate opacity-80">${escapeHtml(n.replyTo.text)}</div></div>${n.replyTo.thumb ? `<img src="${n.replyTo.thumb}" class="w-9 h-9 rounded object-cover shrink-0" />` : ''}</div>` : '';
         const imgHtml = n.imageDataUrl ? `<img src="${n.imageDataUrl}" onclick="openChatPhoto('${n.id}')" alt="Photo" class="w-full max-w-[240px] rounded-lg mb-1 cursor-pointer object-cover" />` : '';
         const reactVals = n.reactions ? Object.values(n.reactions).filter(Boolean) : [];
         const reactMap = {};
@@ -1893,9 +2256,18 @@
           </div>
         </div>` : '';
 
-        const tickHtml = isMe ? `<span class="text-[11px] font-bold ${cfConnected ? 'text-[#53bdeb]' : 'text-[#8696a0]'} leading-none">✓✓</span>` : '';
+        const oppReadAt = (state.chatMeta && state.chatMeta[opp]?.lastReadAt) || 0;
+        const isSeen = isMe && oppReadAt > 0 && (n.createdAt || 0) <= oppReadAt;
+        const isDelivered = isMe && cfConnected;
+        const tickHtml = isMe
+          ? (isSeen
+              ? `<span class="text-[11px] font-bold text-[#53bdeb] leading-none" title="Seen">✓✓</span>`
+              : isDelivered
+                ? `<span class="text-[11px] font-bold text-[#8696a0] leading-none" title="Delivered">✓✓</span>`
+                : `<span class="text-[11px] font-bold text-[#8696a0] leading-none" title="Sent">✓</span>`)
+          : '';
         html += `<div id="wa-msg-${n.id}" class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-          <div onclick="toggleMsgMenu('${n.id}')" class="max-w-[82%] px-2.5 py-1.5 cursor-pointer ${isMe ? 'wa-b-me' : 'wa-b-other'}">
+          <div ontouchstart="waTouchStart(event,'${n.id}')" ontouchmove="waTouchMove(event)" ontouchend="waTouchEnd(event)" onclick="toggleMsgMenu('${n.id}')" class="max-w-[82%] px-2.5 py-1.5 cursor-pointer ${isMe ? 'wa-b-me' : 'wa-b-other'}">
             ${quoteHtml}
             ${imgHtml}
             ${n.text ? `<div class="text-[13.5px] leading-[1.35] whitespace-pre-wrap break-words">${escapeHtml(n.text)}</div>` : ''}
@@ -3079,6 +3451,7 @@
       });
     }
     function init() {
+      knownNoteIds = new Set((state.notes || []).map(n => n.id));
       hydrateRoleAvatars();
       if (!state.scoreResetV5) {
         state.scores = { monthly: { badmosh: 0, don: 0 }, lifetime: { badmosh: 0, don: 0 } };
