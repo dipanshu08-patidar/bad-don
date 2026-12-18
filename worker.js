@@ -31,15 +31,32 @@ export default {
         if (!incoming || typeof incoming !== "object") return json({ ok: false, error: "Invalid payload" }, 400);
         const existingRaw = await env.BESTIE_KV.get(KV_KEY);
         const existing = existingRaw ? JSON.parse(existingRaw) : {};
+
+        // Merge WhatsApp notes by ID (prefer newer updatedAt so reactions stay synced!)
         const noteMap = new Map();
         for (const n of (existing.notes || [])) if (n && n.id) noteMap.set(n.id, n);
-        for (const n of (incoming.notes || [])) if (n && n.id) noteMap.set(n.id, n);
+        for (const n of (incoming.notes || [])) {
+          if (!n || !n.id) continue;
+          const prev = noteMap.get(n.id);
+          if (!prev || (n.updatedAt || n.createdAt || 0) >= (prev.updatedAt || prev.createdAt || 0)) noteMap.set(n.id, n);
+        }
         if (Array.isArray(body.deletedNoteIds)) for (const id of body.deletedNoteIds) noteMap.delete(id);
-        const mergedNotes = Array.from(noteMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-100);
+        const mergedNotes = Array.from(noteMap.values()).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)).slice(-120);
+
+        // Merge auto-saved gallery photos by ID
+        const galMap = new Map();
+        for (const g of (existing.gallery || [])) if (g && g.id) galMap.set(g.id, g);
+        for (const g of (incoming.gallery || [])) if (g && g.id) galMap.set(g.id, g);
+        if (Array.isArray(body.deletedGalleryIds)) for (const id of body.deletedGalleryIds) galMap.delete(id);
+        const mergedGallery = Array.from(galMap.values()).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 25);
+
+        // Merge match history by ID
         const histMap = new Map();
         for (const h of (existing.history || [])) if (h && h.id) histMap.set(String(h.id), h);
         for (const h of (incoming.history || [])) if (h && h.id) histMap.set(String(h.id), h);
         const mergedHistory = Array.from(histMap.values()).sort((a, b) => (b.id || 0) - (a.id || 0)).slice(0, 40);
+
+        // Merge live games by updatedAt
         const mergedLiveGames = { ...(existing.liveGames || {}) };
         if (incoming.liveGames && typeof incoming.liveGames === "object") {
           for (const [gid, gstate] of Object.entries(incoming.liveGames)) {
@@ -47,7 +64,8 @@ export default {
             if (!prev || (gstate && (gstate.updatedAt || 0) >= (prev.updatedAt || 0))) mergedLiveGames[gid] = gstate;
           }
         }
-        const merged = { ...existing, ...incoming, notes: mergedNotes, history: mergedHistory, liveGames: mergedLiveGames, updatedAt: Date.now() };
+
+        const merged = { ...existing, ...incoming, notes: mergedNotes, gallery: mergedGallery, history: mergedHistory, liveGames: mergedLiveGames, updatedAt: Date.now() };
         await env.BESTIE_KV.put(KV_KEY, JSON.stringify(merged));
         return json({ ok: true, data: merged });
       }
