@@ -972,6 +972,8 @@
     let chatWallpaperMode = 'classic'; // 'classic' | 'theme' | 'dark'
     let activeMsgMenuId = null;
     let lastTypingPushAt = 0;
+    let pushInFlight = 0;
+    let pullInFlight = false;
     let currentTab = 'home';
     let knownNoteIds = new Set();
     let initialSyncDone = false;
@@ -1045,6 +1047,7 @@
     // =========================================================================
     async function pushToCloudflare() {
       if (location.protocol === 'file:') return;
+      pushInFlight++;
       try {
         const payload = {
           data: {
@@ -1057,6 +1060,7 @@
             gallery: (state.gallery || []).slice(0, 25),
             chatMeta: state.chatMeta || {},
             scoreResetAt: state.scoreResetAt || 0,
+            scoresUpdatedAt: state.scoresUpdatedAt || 0,
             locks: state.locks,
             activeMonth: state.activeMonth,
             liveGames: state.liveGames
@@ -1078,11 +1082,32 @@
         }
       } catch (e) {
         updateSyncUI(false);
+      } finally {
+        pushInFlight = Math.max(0, pushInFlight - 1);
       }
+    }
+    async function pushMetaOnly(extra = {}) {
+      if (!loggedRole || location.protocol === 'file:') return;
+      try {
+        const res = await fetch('/api/sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'meta', role: loggedRole, lastSeen: Date.now(), ...extra })
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (json && json.ok && json.data && pushInFlight === 0) {
+          cfConnected = true;
+          applyRemoteState(json.data);
+          updateSyncUI(true);
+        }
+      } catch (e) {}
     }
 
     async function pullFromCloudflare(initial = false) {
       if (location.protocol === 'file:') { updateSyncUI(false); return; }
+      if (pullInFlight || pushInFlight > 0) return;
+      pullInFlight = true;
       try {
         const res = await fetch('/api/sync?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } });
         if (!res.ok) throw new Error('No /api/sync');
@@ -1092,12 +1117,14 @@
           if (initial && playMode === 'bot') {
             playMode = 'live';
           }
-          if (json.data) applyRemoteState(json.data);
+          if (json.data && pushInFlight === 0) applyRemoteState(json.data);
           updateSyncUI(true);
         }
       } catch (e) {
         cfConnected = false;
         updateSyncUI(false);
+      } finally {
+        pullInFlight = false;
       }
     }
 
@@ -1134,6 +1161,7 @@
       if (remote.locks) state.locks = remote.locks;
       if (remote.liveGames) state.liveGames = remote.liveGames;
       if (remote.scoreResetAt && (remote.scoreResetAt > (state.scoreResetAt || 0))) state.scoreResetAt = remote.scoreResetAt;
+      if (remote.scoresUpdatedAt && (remote.scoresUpdatedAt > (state.scoresUpdatedAt || 0))) state.scoresUpdatedAt = remote.scoresUpdatedAt;
       pruneDisappearingNotes();
       knownNoteIds = new Set((state.notes || []).map(n => n.id));
       initialSyncDone = true;
@@ -1177,10 +1205,7 @@
     let heartbeatTimer = null;
     function sendOnlineHeartbeat() {
       if (!loggedRole || location.protocol === 'file:' || document.visibilityState !== 'visible') return;
-      if (!state.chatMeta) state.chatMeta = {};
-      const now = Date.now();
-      state.chatMeta[loggedRole] = { ...(state.chatMeta[loggedRole] || {}), lastSeen: now };
-      pushToCloudflare();
+      pushMetaOnly({ lastSeen: Date.now() });
     }
     function startSyncLoop() {
       if (syncTimer) clearInterval(syncTimer);
@@ -1391,6 +1416,7 @@
       }
       if (matchId && state.awardedMatchIds.includes(matchId)) return; // anti double-score guard
       if (matchId) state.awardedMatchIds = [...state.awardedMatchIds, matchId].slice(-80);
+      state.scoresUpdatedAt = Date.now();
 
       if (winner === 'draw') {
         state.scores.monthly.badmosh += 5; state.scores.monthly.don += 5;
@@ -1727,7 +1753,7 @@
       const target = Math.max(now, latestOpp);
       state.chatMeta[loggedRole] = { ...(state.chatMeta[loggedRole] || {}), lastReadAt: target, lastSeen: now };
       updateUnreadChatBadge();
-      if (target > prev && cfConnected) pushToCloudflare();
+      if (target > prev) pushMetaOnly({ lastReadAt: target, lastSeen: now });
     }
     function updateUnreadChatBadge() {
       const el = document.getElementById('navChatUnreadBadge');
@@ -1812,6 +1838,7 @@
       state.history = [];
       state.awardedMatchIds = [];
       state.scoreResetAt = Date.now();
+      state.scoresUpdatedAt = Date.now();
       saveState();
       renderScoreboard();
       showToast('Scoreboard 0–0 reset ho gaya! Dono phones par sync ✨');
@@ -1907,11 +1934,9 @@
         el.style.height = Math.min(el.scrollHeight, 96) + 'px';
       }
       const now = Date.now();
-      if (loggedRole && cfConnected && now - lastTypingPushAt > 3000) {
+      if (loggedRole && now - lastTypingPushAt > 2500) {
         lastTypingPushAt = now;
-        if (!state.chatMeta) state.chatMeta = {};
-        state.chatMeta[loggedRole] = { ...(state.chatMeta[loggedRole] || {}), typingAt: now, lastSeen: now };
-        pushToCloudflare();
+        pushMetaOnly({ typingAt: now, lastSeen: now });
       }
     }
     function toggleWaMenu() {
