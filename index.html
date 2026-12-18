@@ -1037,28 +1037,32 @@
 
     function saveState(pushRemote = true) {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      if (pushRemote && cfConnected) pushToCloudflare();
+      if (pushRemote && location.protocol !== 'file:') pushToCloudflare();
     }
 
     // =========================================================================
     // 2. CLOUDFLARE PAGES /api/sync REAL-TIME 2-PHONE ENGINE (Zero Firebase!)
     // =========================================================================
     async function pushToCloudflare() {
-      if (!cfConnected && location.protocol === 'file:') return;
+      if (location.protocol === 'file:') return;
       try {
         const payload = {
           data: {
             scores: state.scores,
             streak: state.streak,
-            history: state.history.slice(0, 40),
-            awardedMatchIds: state.awardedMatchIds.slice(-80),
+            history: (state.history || []).slice(0, 40),
+            awardedMatchIds: (state.awardedMatchIds || []).slice(-80),
             dares: state.dares,
-            notes: state.notes.slice(-100),
+            notes: (state.notes || []).slice(-120),
+            gallery: (state.gallery || []).slice(0, 25),
+            chatMeta: state.chatMeta || {},
+            scoreResetAt: state.scoreResetAt || 0,
             locks: state.locks,
             activeMonth: state.activeMonth,
             liveGames: state.liveGames
           },
-          deletedNoteIds
+          deletedNoteIds,
+          deletedGalleryIds
         };
         const res = await fetch('/api/sync', {
           method: 'POST',
@@ -1080,7 +1084,7 @@
     async function pullFromCloudflare(initial = false) {
       if (location.protocol === 'file:') { updateSyncUI(false); return; }
       try {
-        const res = await fetch('/api/sync', { cache: 'no-store' });
+        const res = await fetch('/api/sync?t=' + Date.now(), { cache: 'no-store', headers: { 'Cache-Control': 'no-cache' } });
         if (!res.ok) throw new Error('No /api/sync');
         const json = await res.json();
         if (json && json.ok) {
@@ -1112,7 +1116,10 @@
       state.history = remote.history || state.history;
       state.awardedMatchIds = Array.isArray(remote.awardedMatchIds) ? remote.awardedMatchIds : state.awardedMatchIds;
       state.dares = remote.dares || state.dares;
-      if (Array.isArray(remote.notes)) state.notes = remote.notes;
+      if (Array.isArray(remote.notes)) {
+        const deletedSet = new Set(deletedNoteIds || []);
+        state.notes = remote.notes.filter(n => n && !deletedSet.has(n.id));
+      }
       if (Array.isArray(remote.gallery)) state.gallery = remote.gallery;
       if (remote.chatMeta && typeof remote.chatMeta === 'object') {
         const curWp = (state.chatMeta && state.chatMeta.wallpaper) || { mode: 'classic', updatedAt: 0 };
@@ -1167,10 +1174,21 @@
       }
     }
 
+    let heartbeatTimer = null;
+    function sendOnlineHeartbeat() {
+      if (!loggedRole || location.protocol === 'file:' || document.visibilityState !== 'visible') return;
+      if (!state.chatMeta) state.chatMeta = {};
+      const now = Date.now();
+      state.chatMeta[loggedRole] = { ...(state.chatMeta[loggedRole] || {}), lastSeen: now };
+      pushToCloudflare();
+    }
     function startSyncLoop() {
       if (syncTimer) clearInterval(syncTimer);
+      if (heartbeatTimer) clearInterval(heartbeatTimer);
       pullFromCloudflare(true);
-      syncTimer = setInterval(() => pullFromCloudflare(false), 2200);
+      syncTimer = setInterval(() => pullFromCloudflare(false), 1200);
+      heartbeatTimer = setInterval(sendOnlineHeartbeat, 10000);
+      setTimeout(sendOnlineHeartbeat, 1500);
     }
 
     document.getElementById('playModeToggle').addEventListener('click', () => {
@@ -2187,10 +2205,17 @@
         const isTyping = meta && meta.typingAt && (Date.now() - meta.typingAt < 5500);
         const disLbl = getDisappearLabel(getDisappearMode());
         const disChip = disLbl ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-bold">${disLbl}</span>` : '';
+        const lastSeenAt = (meta && meta.lastSeen) || 0;
+        const isOnlineNow = lastSeenAt > 0 && (Date.now() - lastSeenAt < 30000);
+        const lastSeenTxt = lastSeenAt > 0
+          ? 'last seen ' + new Date(lastSeenAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : 'offline';
         if (isTyping) {
           hs.innerHTML = '<span class="text-[#25d366] font-bold">typing...</span>' + disChip;
+        } else if (isOnlineNow) {
+          hs.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#25d366] mr-0.5"></span>online' + disChip;
         } else if (cfConnected) {
-          hs.innerHTML = 'online • live sync' + disChip;
+          hs.innerHTML = escapeHtml(lastSeenTxt) + disChip;
         } else {
           hs.innerHTML = 'local mode' + disChip;
         }

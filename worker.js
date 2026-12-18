@@ -5,7 +5,8 @@ function json(data, status = 200) {
     status,
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "no-store",
+      "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+      "Pragma": "no-cache",
       "Access-Control-Allow-Origin": "*",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type"
@@ -98,9 +99,18 @@ export default {
           if (disMode === "7d" && nowTs - (n.createdAt || 0) > 604800000) return false;
           return true;
         });
+        // Keep newer reset score when scoreResetAt bumps
+        let finalScores = incoming.scores || existing.scores;
+        let finalStreak = incoming.streak || existing.streak;
+        if ((incoming.scoreResetAt || 0) > (existing.scoreResetAt || 0)) {
+          finalScores = incoming.scores;
+          finalStreak = incoming.streak || { owner: null, count: 0 };
+        }
         const merged = {
           ...existing,
           ...incoming,
+          scores: finalScores,
+          streak: finalStreak,
           notes: finalNotes,
           gallery: mergedGallery,
           history: mergedHistory,
