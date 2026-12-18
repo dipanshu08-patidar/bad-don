@@ -1,9 +1,7 @@
 name = "bad-don"
-pages_build_output_dir = "."
+main = "worker.js"
 compatibility_date = "2026-12-18"
 
-# Cloudflare Pages -> Settings -> Bindings me add karo:
-# Variable name: BESTIE_KV
-# [[kv_namespaces]]
-# binding = "BESTIE_KV"
-# id = "YOUR_KV_NAMESPACE_ID"
+[assets]
+binding = "ASSETS"
+directory = "."
