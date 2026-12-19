@@ -594,7 +594,7 @@
 
       <div>
         <div class="flex items-center justify-between px-1 mb-2">
-          <h2 class="text-sm font-extrabold">🎮 12 Games & Battles</h2>
+          <h2 class="text-sm font-extrabold">🎮 11 Games & Battles</h2>
           <span class="text-[11px] font-semibold text-purple-600">Har game ka alag music 🎵</span>
         </div>
         <div id="gameGrid" class="grid grid-cols-2 gap-3"></div>
@@ -943,7 +943,6 @@
       { id: 'tap', name: 'Tap Battle', emoji: '⚡', song: 'Ashke', audioPath: './5_tap_battle.mp3', color: 'from-amber-100 to-yellow-50', border: 'border-amber-200', tag: 'Speed Race', bpm: 128, notes: [392.00, 392.00, 493.88, 587.33, 523.25, 493.88, 440.00, 587.33], bass: 196.00 },
       { id: 'tod', name: 'Truth or Dare', emoji: '🎡', song: 'Ilahi', audioPath: './6_truth_or_dare.mp3', color: 'from-orange-100 to-amber-50', border: 'border-orange-200', tag: 'Spin Wheel', bpm: 116, notes: [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 523.25], bass: 130.81 },
       { id: 'ludo', name: 'Pastel Ludo', emoji: '🎲', song: 'Real Bad Man', audioPath: './7_ludo.mp3', color: 'from-indigo-100 to-violet-50', border: 'border-indigo-200', tag: '2-2 / 4-4', bpm: 108, notes: [220.00, 261.63, 329.63, 293.66, 220.00, 392.00, 329.63, 261.63], bass: 110.00 },
-      { id: 'fight', name: 'Roast Arena', emoji: '🥊', song: 'MF GABHRU!', audioPath: './9_mf_gabhru.mp3', color: 'from-rose-100 to-pink-50', border: 'border-rose-200', tag: 'Voice Roast', bpm: 126, notes: [220.00, 261.63, 329.63, 261.63, 392.00, 329.63, 293.66, 246.94], bass: 110.00 },
       { id: 'slap', name: 'Slap Fight', emoji: '✋', song: 'Straight Up', audioPath: './8_fight_game.mp3', color: 'from-amber-100 to-orange-50', border: 'border-amber-300', tag: 'Power Meter', bpm: 124, notes: [196.00, 233.08, 293.66, 233.08, 349.23, 293.66, 233.08, 261.63], bass: 98.00 },
       { id: 'bomb', name: 'Ticking Bomb', emoji: '💣', song: 'Straight Up', audioPath: './8_fight_game.mp3', color: 'from-red-100 to-orange-50', border: 'border-red-300', tag: 'Hot Potato', bpm: 132, notes: [220, 261.63, 293.66, 329.63, 293.66, 261.63, 220, 196], bass: 110 },
       { id: 'fruitknife', name: 'Fruit Knife Master', emoji: '🍓', song: 'Ilahi', audioPath: './6_truth_or_dare.mp3', color: 'from-rose-100 to-lime-50', border: 'border-emerald-300', tag: 'Knife Slice', bpm: 122, notes: [329.63, 392, 440, 523.25, 440, 392, 329.63, 293.66], bass: 164.81 },
@@ -1113,21 +1112,15 @@
     ];
 
     const HUNTER_ROASTS = [
-      { txt: "Pakad ke dikha mujhe! Tere bas ki baat nahi!", voice: "macchar_taunt1" },
-      { txt: "Bhin bhin! Nishana bahut kachha hai tera! 😂", voice: "macchar_taunt2" },
-      { txt: "Arey chashma lagwa ke aa pehle! 🤓", voice: "roast_practice" },
-      { txt: "Itna slow haath toh kachue ka bhi nahi hota! 🐢", voice: "roast_easy" },
-      { txt: "Dimag ghar pe chhod aaya kya? Miss ho gaya! 🧠", voice: "roast_dimaag" },
-      { txt: "Bada hero ban raha tha, ek macchar na mara! 😏", voice: "roast_out" },
-      { txt: "Bach ke rehna! Ab tera khoon choosunga! 🧛", voice: "roast_bacchke" },
-      { txt: "Pehle practice karke aa beta! 🎯", voice: "roast_practice" },
-      { txt: "Meri speed teri WiFi se bhi fast hai! ⚡", voice: "macchar_taunt1" },
-      { txt: "Haar maan le bhai, chappal bula le! 🩴", voice: "roast_chappal" },
-      { txt: "Tera aim dekh ke mujhe hasi aa rahi hai! 🤣", voice: "macchar_taunt2" },
-      { txt: "Ek aur miss? Bhai tu rehne de! 💀", voice: "roast_haar" },
-      { txt: "Are itna asaan target bhi nahi laga? 😜", voice: "roast_easy" },
-      { txt: "Oye shooter! Target yahan hai upar! 👀", voice: "roast_dimaag" },
-      { txt: "Main toh naach ke dikhaunga, pakad ke dikha! 💃", voice: "macchar_taunt1" }
+      { txt: "Pakad ke dikha mujhe! Tere bas ki baat nahi hai! 😈", voice: "macchar_taunt1" },
+      { txt: "Bhin bhin bhin! Nishana bahut kachha hai tera! 😂", voice: "macchar_taunt2" },
+      { txt: "Bach ke rehna! Aaj koi reham nahi hoga! 🔥", voice: "roast_bacchke" },
+      { txt: "Padi udti hui chappal! Seedha nishane par! 🩴", voice: "roast_chappal" },
+      { txt: "Are dimag ghar par chhod aaya kya? Itna galat! 🧠", voice: "roast_dimaag" },
+      { txt: "Are itna asaan bhi nahi hua tumse? Sharm kar le! 😜", voice: "roast_easy" },
+      { txt: "Haha, haar gaya! Chal ab fatafat dare poora kar! 🤣", voice: "roast_haar" },
+      { txt: "Are itni jaldi out? Bada hero ban raha tha! 😏", voice: "roast_out" },
+      { txt: "Beta, pehle thodi practice karke aa, phir khelna! 🎯", voice: "roast_practice" }
     ];
 
     const HUNTER_PRAISE = [
@@ -2959,7 +2952,6 @@
       else if (gameId === 'tap') renderTapBattle(area);
       else if (gameId === 'tod') renderTruthOrDare(area);
       else if (gameId === 'ludo') renderLudoGame(area);
-      else if (gameId === 'fight') renderRoastArena(area);
       else if (gameId === 'slap') renderSlapFight(area);
       else if (gameId === 'bomb') renderTickingBomb(area);
       else if (gameId === 'fruitknife') renderFruitKnifeMaster(area);
@@ -3808,137 +3800,6 @@
     }
 
     // 8. ROAST BATTLE ARENA (MF GABHRU! + Mixed Male/Female Hindi Voice + Live Sync!)
-    function renderRoastArena(area) {
-      const me = loggedRole || 'badmosh', opp = otherRole(me);
-      let hitTarget = null;
-      let lastHeardMoveSeq = null;
-      let local = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `तैयार हो ${roleName(me)}? आज कोई रहम नहीं होगा! 🔥`, roastLine: '', voiceLabel: 'Real Desi Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}` };
-
-      function getGame() {
-        if (playMode === 'live') {
-          if (!state.liveGames.fight) state.liveGames.fight = { ...structuredClone(local), updatedAt: Date.now() };
-          return state.liveGames.fight;
-        }
-        return local;
-      }
-      function commit(g) { g.updatedAt = Date.now(); if (playMode === 'live') { state.liveGames.fight = g; saveState(); } }
-      function executeMove(atk, move) {
-        const g = getGame(); if (g.winner) return;
-        const def = otherRole(atk); if (g.cd[atk] > 0) g.cd[atk]--;
-        const roastObj = CLEAN_ROASTS[Math.floor(Math.random() * CLEAN_ROASTS.length)];
-        const line = typeof roastObj === 'string' ? roastObj : roastObj.text;
-        const lineHi = typeof roastObj === 'string' ? roastObj : roastObj.hi;
-        let spoken = '';
-
-        if (move === 'roast') {
-          let dmg = 12 + Math.floor(Math.random() * 7);
-          if (g.shield[def]) { dmg = Math.round(dmg * 0.35); g.shield[def] = false; g.bubble = `🛡️ ${roleName(def)} Shield Block! (${dmg} dmg) — "${line}"`; }
-          else g.bubble = `${roleEmoji(atk)} ${roleName(atk)}: "${line}" (-${dmg} HP)`;
-          spoken = lineHi;
-          g.hp[def] = Math.max(0, g.hp[def] - dmg); hitTarget = def; playSfx('hit');
-        } else if (move === 'savage') {
-          if (g.cd[atk] > 0) return showToast(`Cooldown active (${g.cd[atk]} left)!`);
-          let dmg = 24 + Math.floor(Math.random() * 9); g.cd[atk] = 2;
-          if (g.shield[def]) { dmg = Math.round(dmg * 0.4); g.shield[def] = false; g.bubble = `🛡️ Blocked Savage! (${dmg} dmg) — "${line}"`; }
-          else g.bubble = `🔥 SAVAGE! ${roleEmoji(atk)} "${line}" (-${dmg} HP)`;
-          spoken = lineHi;
-          g.hp[def] = Math.max(0, g.hp[def] - dmg); hitTarget = def; playSfx('hit');
-        } else if (move === 'shield') {
-          g.shield[atk] = true; g.bubble = `${roleEmoji(atk)} ${roleName(atk)} ne Attitude Shield lagaya! 🛡️`; spoken = atk === 'badmosh' ? 'बदमाश ने शील्ड लगा लिया!' : 'छोटा डॉन ने शील्ड लगा लिया!'; hitTarget = null; playSfx('tap');
-        } else if (move === 'heal') {
-          if (g.heals[atk] <= 0) return showToast('Chai khatam ho gayi bhai! ☕');
-          g.heals[atk]--; g.hp[atk] = Math.min(100, g.hp[atk] + 18); g.bubble = `☕ ${roleName(atk)} Chai Break! +18 HP!`; spoken = atk === 'badmosh' ? 'बदमाश चाय ब्रेक ले रहा है!' : 'छोटा डॉन चाय ब्रेक ले रही है!'; hitTarget = null; playSfx('heal');
-        }
-
-        const nextGender = (roastVoiceTurn++ % 2 === 0 ? 'male' : 'female');
-        g.roastLine = spoken;
-        g.voiceGender = nextGender;
-        g.moveSeq = Date.now();
-        lastHeardMoveSeq = g.moveSeq;
-        speakRoastHindi(spoken, nextGender);
-        g.voiceLabel = lastRoastVoiceLabel;
-
-        if (g.hp[def] <= 0) { g.winner = atk; awardWin(atk, 'Roast Arena', 10, `KO! ${g.hp[atk]} HP left`, g.matchId); }
-        else g.turn = def;
-        commit(g); draw();
-        setTimeout(() => { hitTarget = null; }, 420);
-
-        if (playMode === 'bot' && g.turn === opp && !g.winner) {
-          const tb = setTimeout(() => {
-            if (activeGameId !== 'fight') return;
-            const choices = ['roast', 'roast'];
-            if (g.cd[opp] <= 0) choices.push('savage');
-            if (!g.shield[opp]) choices.push('shield');
-            if (g.hp[opp] < 50 && g.heals[opp] > 0) choices.push('heal', 'heal');
-            executeMove(opp, choices[Math.floor(Math.random() * choices.length)]);
-          }, 2600); activeIntervals.push(tb);
-        }
-      }
-      function myMove(move) { const g = getGame(); if (g.turn !== me || g.winner) return; executeMove(me, move); }
-      function replayVoice() {
-        const g = getGame();
-        const txt = g.roastLine || g.bubble;
-        if (!txt) return;
-        speakRoastHindi(txt);
-        g.voiceLabel = lastRoastVoiceLabel;
-        draw();
-      }
-      function resetArena() {
-        stopRoastVoice();
-        lastHeardMoveSeq = 0;
-        const fresh = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Rematch! Ready ${roleName(me)}? 🔥`, roastLine: '', voiceLabel: 'Real Desi Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}`, updatedAt: Date.now() };
-        if (playMode === 'live') { state.liveGames.fight = fresh; saveState(); } else local = fresh;
-        draw();
-      }
-      function draw() {
-        const g = getGame();
-        if (lastHeardMoveSeq === null) {
-          lastHeardMoveSeq = g.moveSeq || 0;
-        } else if (playMode === 'live' && g.moveSeq && g.moveSeq !== lastHeardMoveSeq && g.roastLine) {
-          lastHeardMoveSeq = g.moveSeq;
-          speakRoastHindi(g.roastLine, g.voiceGender || null);
-        }
-        area.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-[10px] font-extrabold border border-rose-200">🎙️ Real Hindi Voice Mix</span>
-              ${modeBadge()}
-            </div>
-            <div class="grid grid-cols-2 gap-3 text-center">
-              <div class="p-3 rounded-2xl bg-gradient-to-br from-purple-100 to-sky-50 border-2 ${g.turn === 'badmosh' && !g.winner ? 'border-purple-500 shadow-md' : 'border-white'} ${hitTarget === 'badmosh' ? 'animate-shake' : ''}">
-                <img src="${ROLE_AVATARS.badmosh}" alt="Badmosh" class="w-16 h-16 mx-auto rounded-full object-cover ring-2 ring-purple-400 shadow-md float-char" />
-                <div class="text-xs font-extrabold mt-1">Badmosh ${me === 'badmosh' ? '(You)' : ''} ${g.shield.badmosh ? '🛡️' : ''}</div>
-                <div class="w-full h-3 bg-white rounded-full mt-2 overflow-hidden shadow-inner"><div class="h-full bg-gradient-to-r from-purple-500 to-sky-400 transition-all duration-300" style="width:${g.hp.badmosh}%"></div></div>
-                <div class="text-xs font-black text-purple-700 mt-1">${g.hp.badmosh} / 100 HP</div>
-              </div>
-              <div class="p-3 rounded-2xl bg-gradient-to-br from-pink-100 to-orange-50 border-2 ${g.turn === 'don' && !g.winner ? 'border-pink-500 shadow-md' : 'border-white'} ${hitTarget === 'don' ? 'animate-shake' : ''}">
-                <img src="${ROLE_AVATARS.don}" alt="Chota Don" class="w-16 h-16 mx-auto rounded-full object-cover ring-2 ring-pink-400 shadow-md float-char" style="animation-delay:0.6s" />
-                <div class="text-xs font-extrabold mt-1">Chota Don ${me === 'don' ? '(You)' : ''} ${g.shield.don ? '🛡️' : ''}</div>
-                <div class="w-full h-3 bg-white rounded-full mt-2 overflow-hidden shadow-inner"><div class="h-full bg-gradient-to-r from-pink-500 to-orange-400 transition-all duration-300" style="width:${g.hp.don}%"></div></div>
-                <div class="text-xs font-black text-pink-600 mt-1">${g.hp.don} / 100 HP</div>
-              </div>
-            </div>
-            <div class="p-3.5 rounded-2xl bg-[#2b1e3f] text-white text-center shadow-lg pop-in space-y-2">
-              <p class="text-sm font-bold leading-snug">${escapeHtml(g.bubble)}</p>
-              <div class="flex items-center justify-center gap-2 pt-0.5">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 text-amber-200">🎙️ ${escapeHtml(g.voiceLabel || 'Mixed Voice')}</span>
-                <button onclick="window._roastReplayVoice()" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white text-[#2b1e3f] hover:scale-105 active:scale-95 transition">🔊 Suno</button>
-              </div>
-            </div>
-            ${g.winner ? `<div class="text-center space-y-3 pop-in"><div class="text-2xl font-black text-purple-700">🏆 K.O.! ${roleEmoji(g.winner)} ${roleName(g.winner)} Won!</div><div class="flex gap-2"><button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-3 rounded-2xl text-xs font-extrabold">Loser Dare 😈</button><button onclick="window._roastReset()" class="btn-3d btn-lav flex-1 py-3 rounded-2xl text-xs font-extrabold">Rematch 🥊</button></div></div>` :
-            `<div class="text-center text-xs font-extrabold text-[#6f5e88]">${g.turn === me ? `Teri Turn (${roleEmoji(me)} ${roleName(me)}) — Apna move choose kar!` : (playMode === 'live' ? `⏳ Waiting for real ${roleEmoji(opp)} ${roleName(opp)} on her/his phone...` : `${roleEmoji(opp)} ${roleName(opp)} Bot roast bolne wali hai...`)}</div>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button onclick="window._roastMove('roast')" class="btn-3d btn-lav py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me ? 'disabled' : ''}>😏 Roast Hit<div class="text-[10px] font-semibold opacity-90">12–18 DMG</div></button>
-              <button onclick="window._roastMove('savage')" class="btn-3d btn-pink py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me || g.cd[me] > 0 ? 'disabled' : ''}>🔥 Savage Combo<div class="text-[10px] font-semibold opacity-90">${g.cd[me] > 0 ? `Cooldown: ${g.cd[me]}` : '24–32 DMG'}</div></button>
-              <button onclick="window._roastMove('shield')" class="btn-3d btn-sky py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me ? 'disabled' : ''}>🛡️ Shield Block<div class="text-[10px] font-semibold opacity-90">Deflect next hit</div></button>
-              <button onclick="window._roastMove('heal')" class="btn-3d btn-mint py-3 rounded-2xl text-xs font-extrabold" ${g.turn !== me || g.heals[me] <= 0 ? 'disabled' : ''}>☕ Chai Break<div class="text-[10px] font-semibold opacity-90">+18 HP (${g.heals[me]} left)</div></button>
-            </div>`}
-          </div>`;
-      }
-      window._roastMove = myMove; window._roastReset = resetArena; window._roastReplayVoice = replayVoice; activeGameRenderFn = draw; draw();
-    }
-
-    // 9. SLAP FIGHT ARENA (Power Meter Arc + Octagon Ring + Straight Up + Live Sync!)
     function renderSlapFight(area) {
       const me = loggedRole || 'badmosh', opp = otherRole(me);
       let meterPos = 50, meterDir = 1, meterRaf = null, slapping = false;
@@ -4835,7 +4696,7 @@
               life: 28
             });
           }
-          popups.push({ x: bug.x, y: bug.y - 12, text: '+1', life: 36 });
+          popups.push({ x: bug.x, y: bug.y - 12, text: shooterRole==='don'?'Wah Chota Don! +1':'Wah Badmosh! +1', life: 44 });
           playWinVoice(shooterRole);
           if (playMode === 'live' && kills % 5 === 0) awardWin(shooterRole, 'Hit Machar', 10, `${kills} Kills`, `hm-${Date.now()}`);
           spawnBug();
