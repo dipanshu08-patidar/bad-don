@@ -594,7 +594,7 @@
 
       <div>
         <div class="flex items-center justify-between px-1 mb-2">
-          <h2 class="text-sm font-extrabold">🎮 9 Games & Battles</h2>
+          <h2 class="text-sm font-extrabold">🎮 12 Games & Battles</h2>
           <span class="text-[11px] font-semibold text-purple-600">Har game ka alag music 🎵</span>
         </div>
         <div id="gameGrid" class="grid grid-cols-2 gap-3"></div>
@@ -1566,20 +1566,59 @@
     const ALL_ROAST_POOL = ['roast_bacchke','roast_chappal','roast_dimaag','roast_easy','roast_haar','roast_out','roast_practice'];
     let activeVoiceAudio = null;
     let lastVoiceKey = '';
+    const preloadedVoices = {};
+    let voicesUnlocked = false;
+    function unlockAllVoices() {
+      if (voicesUnlocked) return;
+      voicesUnlocked = true;
+      Object.entries(VOICE_CLIPS).forEach(([k, p]) => {
+        try {
+          const a = new Audio(p);
+          a.preload = 'auto';
+          a.volume = 1.0;
+          preloadedVoices[k] = a;
+        } catch (e) {}
+      });
+    }
+    document.addEventListener('pointerdown', unlockAllVoices, { once: true, passive: true });
+    function duckMusic(active) {
+      try {
+        if (typeof realAudioEl !== 'undefined' && realAudioEl) {
+          realAudioEl.volume = active ? 0.14 : 0.42;
+        }
+      } catch (e) {}
+    }
 
     function playVoiceClip(key) {
       if (!audioOn) return;
       const path = VOICE_CLIPS[key];
       if (!path) return;
       try {
+        unlockAllVoices();
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        if (activeVoiceAudio) { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; }
-        activeVoiceAudio = new Audio(path);
-        activeVoiceAudio.volume = 0.98;
+        if (activeVoiceAudio) {
+          try { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; } catch (e) {}
+        }
+        const aud = preloadedVoices[key] || new Audio(path);
+        aud.volume = 1.0;
+        aud.currentTime = 0;
+        activeVoiceAudio = aud;
         lastVoiceKey = key;
-        const p = activeVoiceAudio.play();
-        if (p && p.catch) p.catch(() => {});
-      } catch (e) {}
+        duckMusic(true);
+        aud.onended = () => duckMusic(false);
+        aud.onerror = () => {
+          duckMusic(false);
+          // Fallback: retry direct Audio with cache-busted path
+          try {
+            const fb = new Audio(path + '?v=18');
+            fb.volume = 1.0;
+            fb.onended = () => duckMusic(false);
+            fb.play().catch(() => duckMusic(false));
+          } catch (e2) {}
+        };
+        const p = aud.play();
+        if (p && p.catch) p.catch(() => duckMusic(false));
+      } catch (e) { duckMusic(false); }
     }
     function playRandomVoice(pool) {
       if (!pool || !pool.length) return;
@@ -3372,7 +3411,7 @@
         stopAll(); phase = 'lobby'; myReady = false; oppReady = playMode === 'bot';
         time = durationSec; myTaps = 0; rivalTaps = 0; winner = null; resultDare = ''; draw();
       };
-      activeGameRenderFn = draw; draw();
+      activeGameRenderFn = () => { if (phase === 'play' || phase === 'countdown') updateStatsOnly(); else draw(); }; draw();
     }
 
     function renderTruthOrDare(area) {
@@ -4712,7 +4751,7 @@
         drawLayout(); setupStage(1);
       };
 
-      activeGameRenderFn = drawLayout;
+      activeGameRenderFn = () => { updateHudBar(); };
       drawLayout(); setupStage(1); stop(); raf = requestAnimationFrame(loop);
     }
 
@@ -5180,7 +5219,7 @@
         switchTab('home');
       };
 
-      activeGameRenderFn = mountFullScreen;
+      activeGameRenderFn = () => { const rk=document.getElementById('hmRivalKills'); if(rk) rk.textContent=`${roleName(otherRole(shooterRole))}: ${rivalKills}`; };
       mountFullScreen();
     }
 
