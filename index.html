@@ -4,6 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>bad-don — Badmosh 👻 vs Chota Don 😎</title>
+  <meta name="theme-color" content="#7c3aed" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="bad-don" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
@@ -310,9 +318,35 @@
     .ludo-cell { aspect-ratio: 1; border-radius: 10px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 1.5px solid rgba(255,255,255,0.92); }
     .ludo-token { width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; border: 2px solid #fff; box-shadow: 0 3px 6px rgba(0,0,0,0.18); }
     .ludo-token.movable { animation: pawnBounce 0.72s ease-in-out infinite; cursor: pointer; }
+
+    #proSplash {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(155deg, #1e1b4b 0%, #6d28d9 48%, #ec4899 100%);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #proSplash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    #proSplash .sp-badge {
+      width: 112px; height: 112px; border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
+      border: 2px solid rgba(255,255,255,0.45);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      animation: spPulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes spPulse { from { transform: scale(0.96); } to { transform: scale(1.03); } }
   </style>
 </head>
 <body data-theme="badmosh" class="pb-24">
+  <!-- PRO APP LAUNCH SPLASH -->
+  <div id="proSplash">
+    <div class="sp-badge">
+      <img src="data:image/jpeg;base64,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" alt="BAD-DON" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=&quot;font-size:48px&quot;>👻👑</span>';" />
+    </div>
+    <div style="margin-top:16px;font-size:24px;font-weight:900;color:#fff;letter-spacing:0.12em;">BAD-DON</div>
+    <div style="margin-top:4px;font-size:11px;font-weight:700;color:rgba(255,255,255,0.8);">Badmosh • Chota Don</div>
+  </div>
+
   <div class="bg-orb b1"></div>
   <div class="bg-orb b2"></div>
   <div class="bg-orb b3"></div>
@@ -1609,7 +1643,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' }); if (window.lucide) lucide.createIcons();
     }
     document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.nav)));
-    function exitGame() { switchTab('home'); }
+    function exitGame() { switchTab(window._pendingShortcutTab || 'home'); window._pendingShortcutTab = null; }
 
     document.getElementById('openSettingsBtn').addEventListener('click', () => {
       const r = loggedRole || 'badmosh', lock = state.locks[r];
@@ -3519,6 +3553,24 @@
       else showRolePicker();
       if (window.lucide) lucide.createIcons();
     }
+
+    // === PRO PWA / APK BOOTSTRAP ===
+    (function setupProPwa() {
+      setTimeout(() => {
+        const sp = document.getElementById('proSplash');
+        if (sp) sp.classList.add('done');
+      }, 850);
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        });
+      }
+      const pTab = new URLSearchParams(window.location.search).get('tab');
+      if (pTab && ['home', 'board', 'notes', 'gallery'].includes(pTab)) {
+        window._pendingShortcutTab = pTab;
+      }
+    })();
+
     init();
   </script>
 </body>

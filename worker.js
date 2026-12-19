@@ -194,6 +194,12 @@ export default {
         return json({ ok: false, error: String(err && err.message || err) }, 500);
       }
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    if (url.pathname === "/.well-known/assetlinks.json" || url.pathname === "/manifest.json") {
+      const h = new Headers(res.headers);
+      h.set("Content-Type", "application/json; charset=utf-8");
+      return new Response(res.body, { status: res.status, headers: h });
+    }
+    return res;
   }
 };

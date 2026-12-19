@@ -1,0 +1,84 @@
+{
+  "id": "/",
+  "name": "bad-don",
+  "short_name": "bad-don",
+  "description": "Private 2-player games, live WhatsApp-style chat, shared wallpaper & auto-saved memories for Badmosh & Chota Don.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#1e1b4b",
+  "theme_color": "#7c3aed",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": [
+    "games",
+    "social",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Open Chat",
+      "short_name": "Chat",
+      "description": "Seedha WhatsApp-style secret chat kholo",
+      "url": "/?tab=notes",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Play Games",
+      "short_name": "Games",
+      "description": "9 live games & battles hub kholo",
+      "url": "/?tab=home",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Memories",
+      "short_name": "Gallery",
+      "description": "Auto-saved photo gallery kholo",
+      "url": "/?tab=gallery",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
