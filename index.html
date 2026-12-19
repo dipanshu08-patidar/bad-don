@@ -335,6 +335,96 @@
       animation: spPulse 1.1s ease-in-out infinite alternate;
     }
     @keyframes spPulse { from { transform: scale(0.96); } to { transform: scale(1.03); } }
+  
+    /* === v12 MEGA FINAL ANIMATIONS === */
+    @keyframes v12Shake {
+      0%, 100% { transform: translate3d(0,0,0) rotate(0); }
+      18% { transform: translate3d(-10px, 4px, 0) rotate(-1.5deg); }
+      36% { transform: translate3d(10px, -4px, 0) rotate(1.5deg); }
+      54% { transform: translate3d(-7px, -2px, 0) rotate(-1deg); }
+      72% { transform: translate3d(7px, 2px, 0) rotate(1deg); }
+    }
+    .v12-shake { animation: v12Shake 0.42s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes v12SlapSweepL {
+      0% { opacity: 0; transform: translate(-80px, -10px) scale(0.7) rotate(-40deg); }
+      45% { opacity: 1; transform: translate(20px, 0) scale(1.35) rotate(15deg); }
+      100% { opacity: 0; transform: translate(60px, 12px) scale(0.95) rotate(28deg); }
+    }
+    @keyframes v12SlapSweepR {
+      0% { opacity: 0; transform: translate(80px, -10px) scale(0.7) rotate(40deg) scaleX(-1); }
+      45% { opacity: 1; transform: translate(-20px, 0) scale(1.35) rotate(-15deg) scaleX(-1); }
+      100% { opacity: 0; transform: translate(-60px, 12px) scale(0.95) rotate(-28deg) scaleX(-1); }
+    }
+    .v12-slap-hand-l { animation: v12SlapSweepL 0.55s ease-out forwards; }
+    .v12-slap-hand-r { animation: v12SlapSweepR 0.55s ease-out forwards; }
+    @keyframes v12Spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .v12-spin { animation: v12Spin 1.1s linear infinite; }
+    @keyframes v12FloatPop {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+      30% { opacity: 1; transform: translate(-50%, -18px) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(0.95); }
+    }
+    .v12-float-pop { animation: v12FloatPop 0.9s ease-out forwards; }
+    @keyframes v12BombPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(239,68,68,0.4)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 20px rgba(239,68,68,0.9)); }
+    }
+    .v12-bomb-pulse { animation: v12BombPulse 0.45s ease-in-out infinite; }
+
+  
+    /* === v13 ULTIMATE FULL-SCREEN GAMES & STICK-FIGURE ANIMATIONS === */
+    #view-game:not(.hidden) {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 90 !important;
+      background: linear-gradient(180deg, #faf7ff 0%, #fff0f6 100%);
+      overflow-y: auto;
+      padding: 12px 12px 24px 12px !important;
+      display: flex !important;
+      flex-direction: column;
+    }
+    #view-game #gameArea {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .v13-stick-arm-l { transform-origin: 50% 0%; transition: transform 0.2s cubic-bezier(.2,1.6,.4,1); }
+    .v13-stick-arm-r { transform-origin: 50% 0%; transition: transform 0.2s cubic-bezier(.2,1.6,.4,1); }
+    @keyframes v13ArmSwingL {
+      0% { transform: rotate(20deg); }
+      35% { transform: rotate(-65deg); }
+      65% { transform: rotate(55deg); }
+      100% { transform: rotate(20deg); }
+    }
+    @keyframes v13ArmSwingR {
+      0% { transform: rotate(-20deg); }
+      35% { transform: rotate(65deg); }
+      65% { transform: rotate(-55deg); }
+      100% { transform: rotate(-20deg); }
+    }
+    .v13-swing-l { animation: v13ArmSwingL 0.48s ease-out; transform-origin: 0px 0px; }
+    .v13-swing-r { animation: v13ArmSwingR 0.48s ease-out; transform-origin: 0px 0px; }
+    @keyframes v13HeadSnapL {
+      0% { transform: rotate(0deg) translateX(0); }
+      40% { transform: rotate(-28deg) translateX(-14px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+    @keyframes v13HeadSnapR {
+      0% { transform: rotate(0deg) translateX(0); }
+      40% { transform: rotate(28deg) translateX(14px); }
+      100% { transform: rotate(0deg) translateX(0); }
+    }
+    .v13-snap-l { animation: v13HeadSnapL 0.48s ease-out; }
+    .v13-snap-r { animation: v13HeadSnapR 0.48s ease-out; }
+    .v13-face-cutout {
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      background: transparent;
+    }
+
   </style>
 </head>
 <body data-theme="badmosh" class="pb-24">
@@ -854,82 +944,205 @@
       { id: 'tod', name: 'Truth or Dare', emoji: '🎡', song: 'Ilahi', audioPath: './6_truth_or_dare.mp3', color: 'from-orange-100 to-amber-50', border: 'border-orange-200', tag: 'Spin Wheel', bpm: 116, notes: [261.63, 293.66, 329.63, 392.00, 440.00, 392.00, 329.63, 523.25], bass: 130.81 },
       { id: 'ludo', name: 'Pastel Ludo', emoji: '🎲', song: 'Real Bad Man', audioPath: './7_ludo.mp3', color: 'from-indigo-100 to-violet-50', border: 'border-indigo-200', tag: '2-2 / 4-4', bpm: 108, notes: [220.00, 261.63, 329.63, 293.66, 220.00, 392.00, 329.63, 261.63], bass: 110.00 },
       { id: 'fight', name: 'Roast Arena', emoji: '🥊', song: 'MF GABHRU!', audioPath: './9_mf_gabhru.mp3', color: 'from-rose-100 to-pink-50', border: 'border-rose-200', tag: 'Voice Roast', bpm: 126, notes: [220.00, 261.63, 329.63, 261.63, 392.00, 329.63, 293.66, 246.94], bass: 110.00 },
-      { id: 'slap', name: 'Slap Fight', emoji: '✋', song: 'Straight Up', audioPath: './8_fight_game.mp3', color: 'from-amber-100 to-orange-50', border: 'border-amber-300', tag: 'Power Meter', bpm: 124, notes: [196.00, 233.08, 293.66, 233.08, 349.23, 293.66, 233.08, 261.63], bass: 98.00 }
+      { id: 'slap', name: 'Slap Fight', emoji: '✋', song: 'Straight Up', audioPath: './8_fight_game.mp3', color: 'from-amber-100 to-orange-50', border: 'border-amber-300', tag: 'Power Meter', bpm: 124, notes: [196.00, 233.08, 293.66, 233.08, 349.23, 293.66, 233.08, 261.63], bass: 98.00 },
+      { id: 'bomb', name: 'Ticking Bomb', emoji: '💣', song: 'Straight Up', audioPath: './8_fight_game.mp3', color: 'from-red-100 to-orange-50', border: 'border-red-300', tag: 'Hot Potato', bpm: 132, notes: [220, 261.63, 293.66, 329.63, 293.66, 261.63, 220, 196], bass: 110 },
+      { id: 'fruitknife', name: 'Fruit Knife Master', emoji: '🍓', song: 'Ilahi', audioPath: './6_truth_or_dare.mp3', color: 'from-rose-100 to-lime-50', border: 'border-emerald-300', tag: 'Knife Slice', bpm: 122, notes: [329.63, 392, 440, 523.25, 440, 392, 329.63, 293.66], bass: 164.81 },
+      { id: 'hunter', name: 'Sankey Roast Hunter', emoji: '🦟', song: 'MF GABHRU!', audioPath: './9_mf_gabhru.mp3', color: 'from-fuchsia-100 to-amber-50', border: 'border-fuchsia-300', tag: 'Shoot & Roast', bpm: 130, notes: [246.94, 293.66, 349.23, 392, 349.23, 293.66, 246.94, 220], bass: 123.47 }
     ];
 
     const DEFAULT_ONLINE_DARES = [
       "10 second ka full dramatic Bollywood style voice note bhejo!",
-      "24 ghante WhatsApp/Insta bio me likho: 'Officially Badmosh/Don se haar gaya/gayi 😭'",
-      "Agle 5 minute tak sirf emojis me baat karo — ek bhi word nahi!",
-      "Apni gallery ki koi ek random funny purani photo abhi bhejo!",
-      "Agle 3 messages me full 'Ji Sarkar / Ji Ma'am' style me reply do!",
-      "Apna nickname agle 24 ghante ke liye 'Drama Queen/King' rakho chat me!",
-      "Ekdum cringe pickup line bolke voice note bhejo!",
-      "Aakhri sent emoji ka logic 3 lines me samjhao!",
-      "Apne phone ki battery percentage ka screenshot bhejo aur justify karo!",
-      "30 second bina hase apna most serious selfie bhejo!",
-      "Saamne wale ki 3 asli tareef likh ke bhejo (bina sarcasm!)",
-      "Jo pehla gaana yaad aaye uski 2 lines gaa ke voice note bhejo!",
-      "Ek full cheesy 'Thank you bestie' paragraph bhejo!",
-      "Apne recent 3 emojis use karke ek comedy story banao!",
-      "Agli call pe 1 minute tak news anchor ki tarah baat karo!",
-      "Saamne wale ko 'Sir/Ma'am' bolke formal application likho chai/momos ke liye!",
-      "Bina vowel (a,e,i,o,u) use kiye apna intro bhejo!",
-      "Apna favourite embarrassing moment short me type karke bhejo!",
-      "Agle 10 minute tak har message ke end me 'Samjha/Samjhi Boss?' lagao!",
-      "Apne home screen wallpaper ka screenshot bhejo aur reason batao!",
-      "Apna 100% honest first impression likh ke bhejo!",
-      "Ek minute tak sirf Hindi shuddh words me reply do (zero English)!",
-      "Apna sabse zyada use kiya hua sticker 5 baar bhejo!",
-      "Ek funny poem banao sirf 4 lines ki — topic: bad-don!",
-      "Status pe ek mysterious line daalo: 'Aaj ek badi haar hui hai... 😌'"
+      "24 ghante WhatsApp/Insta bio me likho: 'Official Chapri Legend'",
+      "Apne gallery ki 7th photo bina dekhe chat me bhejo!",
+      "Ek dum cheesy pickup line voice note me bolo!",
+      "Apna worst selfie abhi click karke bhejo — NO filter!",
+      "Next 5 minute sirf PURE Hindi shuddh bhasha me chat karo!",
+      "Bestie ko call karke sirf 'Haan ji maalik' bolo 30 second!",
+      "Apne crush ke naam ka first letter ultra dramatic way me type karo!",
+      "10 second non-stop bina ruke apni tareef karo voice note me!",
+      "Mummy ke style me daantne wala voice note bhejo!",
+      "Next 3 messages sirf emojis me bhejo!",
+      "Apna sabse funny childhood story 3 line me batao!",
+      "Apne phone ki battery % aur last searched word screenshot bhejo!",
+      "Ek tongue twister 3 baar tezi se bolkar voice note bhejo!",
+      "Status lagao: 'Aaj mera dimag chutti pe hai 🧠🚫' (10 min!)",
+      "Bestie ki aawaz ki mimicry karke voice note bhejo!",
+      "Apna sabse embarrassing nickname batao jo ghar wale bulate hain!",
+      "5 second me 5 filmy villain dialogue naam likho!",
+      "Apne last 3 Instagram/YouTube search honestly batao!",
+      "Ek shayari khud banake sunao jo bilkul senseless ho!",
+      "Chat me likho: 'Main Official Haarne Wala Champion hoon 🏆'",
+      "Apna fav cringe gana 8 second gaa kar bhejo!",
+      "Next 2 rounds bina smile kiye khelo (selfie proof)!",
+      "Apne haath ki elbow ko tongue se touch karne ki koshish karo!",
+      "Bestie ko 3 genuine funny compliments ek sath do!",
+      "Kisi random dost ko 'Sab theek hai na? Sapne me aaya tha' text karo!",
+      "Apni sabse purani DP ka description do bina sharmaaye!",
+      "10 second me apne aas paas ki 5 cheezein ulti spell karke bhejo!",
+      "Actor bankar 'Mere paas Maa hai' scene voice note me perform karo!",
+      "Apna phone lockscreen ka photo bhejo (time dikhna chahiye)!",
+      "Next 1 minute sirf ulte-seedhe rhyme me reply do!",
+      "Apne bestie ke liye ek movie title socho aur 1 line plot bhejo!",
+      "5 jumping jacks karke haffte hue voice note bhejo!",
+      "Ek aisi cheez confess karo jo tune class/ghar me chupke ki thi!",
+      "Bina vowel use kiye ek sentence type karo!",
+      "Apna sabse dramatic slow-motion video/photo bhejo!",
+      "Aankhein band karke 'I love you Chota Don/Badmosh' type karo!",
+      "Apne notes app ka sabse ajeeb note read karke bhejo!",
+      "30 second tak apna naam ultra classy reporter style me bolo!",
+      "Next game me sirf apni left/ulati ungli se khelo!"
     ];
 
     const DEFAULT_TRUTHS = [
-      "Sach bata — hum dono me se pehla message hamesha kaun karta hai?",
-      "Tera sabse secret comfort food kya hai?",
-      "Last time kis baat pe bina wajah hasi aa gayi thi?",
-      "Teri nazar me mera sabse funny habit kaunsa hai?",
-      "Ek aisi cheez jo tune aaj tak mujhse chhupai ho (safe wali)?",
-      "Agar hume ek movie banani pade, uska naam kya hoga?",
-      "Mera koi ek reply jo tujhe abhi bhi yaad hai?",
-      "Aaj ke din ka sabse cringe moment kya tha?",
-      "Sabse zyada gussa tujhe kis chhoti baat pe aata hai?",
-      "Online baat karte waqt kitni baar type karke delete kiya hai?",
-      "Kaun pehle apna phone chhod sakta hai 1 din ke liye?",
-      "Konsi habit hai jo tu change karna chahta/chahti hai?",
-      "Meri sabse achi quality jo tujhe genuinely pasand hai?",
-      "Subah uthte hi sabse pehla kaam kya karta/karti hai?",
-      "Agar 1 crore mil jaaye toh sabse pehli stupid cheez kya lega/legi?"
+      "Tera sabse bada secret jo mummy-papa ko bilkul nahi pata?",
+      "Last time kis baat pe chupke se roya/royi thi?",
+      "Apne bestie ki kaunsi aadat sabse zyada irritate karti hai?",
+      "Sabse ajeeb jhooth kya bola hai bahaana banane ke liye?",
+      "School/college me sabse zyada kis subject se darr lagta tha?",
+      "Agar 1 din ke liye invisible ho jaye toh sabse pehle kya karega?",
+      "Kis baat pe tujhe sabse jaldi gussa aa jata hai?",
+      "Tere phone me sabse zyada cringe photo kaunsi hai?",
+      "Apni zindagi ka sabse embarrassing public moment batao!",
+      "Kya tune kabhi bestie ka message padhke jaan bujhkar late reply diya?",
+      "Pehli baar kisi pe crush kab aur kahan hua tha?",
+      "Raat ko sone se pehle tera sabse ajeeb thought kya hota hai?",
+      "Kaunsa khana sab pasand karte hain par tujhe bilkul bekar lagta hai?",
+      "Tere friend circle me sabse bada dramebaaz kaun hai?",
+      "Kabhi teacher/boss ke saamne aisa jhooth pakda gaya hai?",
+      "Agar tujhe ₹1 crore mile par ek dost block karna pade toh kya karega?",
+      "Apni kaunsi aadat tu bilkul change karna chahta hai?",
+      "Sabse lamba kitna time bina nahaye raha/rahi hai? Sach bol!",
+      "Tera sabse bada fear (darr) kya hai jo koi nahi jaanta?",
+      "Kya kabhi galti se galat insaan ko screenshot/message bhej diya?",
+      "Apni sabse zyada overthinking wali baat kya hoti hai?",
+      "Aaj tak kis cheez ke liye sabse zyada regret hua hai?",
+      "Bestie se mile bina sabse zyada kaunsa moment miss karta hai?",
+      "Kaunsa song tu akele me full volume pe bajake naachta hai?",
+      "Agar apni ek ex-habit delete karni ho toh kaunsi?",
+      "Kya tune kabhi khud ke hi joke pe sabse zor se hansa hai?",
+      "Tera sabse ajeeb dream kya tha jo yaad reh gaya?",
+      "Kis celebrity pe tera sabse bada guilty-pleasure crush hai?",
+      "Sabse mehangi cheez jo tune khareedi aur baad me pachtaya?",
+      "Ghar pe sabse zyada daant kis baat pe padti hai?",
+      "Kya tune kabhi exam me copying ki hai aur kaise?",
+      "Tere doston me sabse bada kanjoos kaun hai?",
+      "Apni selfie lene se pehle kitni baar camera angle badalta hai?",
+      "Sabse zyada kaunsa app time waste karta hai tere phone me?",
+      "Agar tu ek din ke liye mera phone check kare toh pehle kya dekhega?",
+      "Tujhe apni kis quality pe sabse zyada proud feel hota hai?",
+      "Kya tune kabhi kisi ko ghost kiya hai?",
+      "Last time kis baat pe full pet dard tak hasa tha?",
+      "Bina phone ke tu max kitne ghante survive kar sakta hai?",
+      "Ek word me apne bestie ko honestly describe karo!"
     ];
 
     const DEFAULT_LIKELY_QS = [
-      "Sabse zyada late reply karke 'so gaya/gayi tha/thi' bolne wala?",
-      "Ghar se nikalne me 1 ghanta extra lagane wala?",
-      "Raat ke 2 baje bina matlab random reels bhejne wala?",
-      "Chhoti si baat pe full Bollywood drama karne wala?",
-      "Pehle fight start karke phir khud hi sorry bolne wala?",
-      "Paise bachaane ki kasam kha ke agle din order karne wala?",
-      "Gana gaate waqt lyrics galat gaake full confidence dikhane wala?",
-      "Sabse zyada funny memes/stickers bhejne wala?",
-      "Ek hi photo 50 angles se kheenchne wala?",
-      "Serious situation me bhi hasne wala?",
-      "Recharge khatam hone pe last minute yaad dilane wala?",
-      "Bina reason 'Ek baat bataun?' bolke suspense banane wala?",
-      "Online shopping cart me 50 cheezein daal ke kuch na lene wala?",
-      "Phone battery 2% pe jeene wala legend?",
-      "Sabse jaldi bhook lagne wala?"
+      "Kaun sabse pehle phone gira ke screen tod dega? 📱",
+      "Kaun raat ko 3 baje Maggi bana ke kha raha hoga? 🍜",
+      "Kaun sabse zyada late pahunchta hai har plan pe? ⏰",
+      "Kaun bina alarm ke kabhi subah nahi uth sakta? 😴",
+      "Kaun sabse zyada filmy dialogue marta hai real life me? 🎬",
+      "Kaun choti si baat pe sabse zyada overreact karta hai? 😭",
+      "Kaun apna password har week bhool jata hai? 🔐",
+      "Kaun bina dekhe 'Haan bro mast lag raha hai' bol deta hai? 😂",
+      "Kaun sabse pehle millionaire banega (ya sapne dekhega)? 💸",
+      "Kaun apne hi message ko padh ke 10 min hasta hai? 🤣",
+      "Kaun shaadi me sirf khane ke liye jata hai? 🍛",
+      "Kaun sabse zyada screenshot leke gallery bharta hai? 📸",
+      "Kaun message seen karke 4 ghante baad reply deta hai? 👀",
+      "Kaun galti karke bhi full confidence se ladta hai? 😤",
+      "Kaun sabse pehle ghost/horror movie me chillayega? 👻",
+      "Kaun trip plan bana ke last moment pe cancel karta hai? 🧳",
+      "Kaun apna charger hamesha doosre se maangta hai? 🔌",
+      "Kaun reels bhejte bhejte pura data khatam kar dega? 📲",
+      "Kaun sabse zyada ajeeb selfies click karta hai? 🤳",
+      "Kaun mummy ki chappal se sabse zyada darta hai? 🩴",
+      "Kaun exam se ek raat pehle poora syllabus khatam karega? 📚",
+      "Kaun free WiFi dekh ke sabse pehle connect karega? 📶",
+      "Kaun galti se crush ki purani photo like kar dega? ❤️",
+      "Kaun sabse pehle bina wajah rona start kar dega? 🥺",
+      "Kaun ek hi gaana 100 baar loop pe sunta hai? 🎧",
+      "Kaun dukaan wale se ₹2 ke liye bhi bahaas karega? 🪙",
+      "Kaun alarm band karke 5 min bolke 2 ghante sota hai? 🛏️",
+      "Kaun sabse zyada drama queen/king hai? 👑",
+      "Kaun gym join karke sirf 2 din baad chhod dega? 🏋️",
+      "Kaun bina map ke apna hi area bhool jata hai? 🗺️",
+      "Kaun sabse zyada gossip jaanta hai poore mohalle ki? 🤫",
+      "Kaun boring lecture me khuli aankhon se sota hai? 😪",
+      "Kaun birthday pe treat dene se bachta hai? 🎂",
+      "Kaun photo kheenchne ke liye 47 poses try karega? ✨",
+      "Kaun sabse zyada careless hai apni cheezon ke liye? 🔑",
+      "Kaun har serious moment pe koi funny baat bol dega? 🤡",
+      "Kaun sabse pehle zombie apocalypse me pakda jayega? 🧟",
+      "Kaun chat me 'On the way' likh ke abhi nahane ja raha hoga? 🚿",
+      "Kaun sabse pehle khud ko hi roast kar leta hai? 🔥",
+      "Kaun end tak apne bestie ka saath kabhi nahi chhodega? 💜"
     ];
 
     const DEFAULT_QUIZ_QS = [
-      { q: "Badmosh aur Don ki bestie anniversary kab hai?", opts: ["14 Jan", "15 Dec", "08 April", "15 Aug"], ans: 1 },
-      { q: "Agar Don ko mood off ho, best instant fix kya hai?", opts: ["Lecture dena", "Chai/Momos + Memes", "Ignore karna", "So jaana"], ans: 1 },
-      { q: "Badmosh ka birthday kis month me aata hai?", opts: ["January", "April", "December", "June"], ans: 1 },
-      { q: "Don ka birthday kis date ko hai?", opts: ["14 Jan", "15 Dec", "08 Apr", "26 Jan"], ans: 0 },
-      { q: "Sabse dangerous online weapon kya hai?", opts: ["Seen-zone karna", "Typing... dikha ke gayab", "Sirf 'hmm' likhna", "Teeno barabar!"], ans: 3 },
-      { q: "Late reply dene ka national excuse kya hai?", opts: ["Network gaya tha", "So gaya/gayi tha/thi", "Phone silent tha", "Sab ke sab!"], ans: 3 },
-      { q: "Roast Battle ka golden rule kya hai?", opts: ["No galiyan, full banter", "Sirf rona", "Fight chhodna", "Block karna"], ans: 0 },
-      { q: "Hum dono ke duo me asli 'boss' kaun banta hai?", opts: ["Sirf Badmosh", "Sirf Don", "Dono barabar!", "WiFi router"], ans: 2 }
+      { q: "Agar Chota Don aur Badmosh ki race ho toh kaun jeetega?", opts: ["Badmosh", "Chota Don", "Dono Maggi khane ruk jayenge", "Chappal se bhagenge"], ans: 2 },
+      { q: "Hamara ultimate late-night food kya hona chahiye?", opts: ["Maggi", "Pizza", "Cold Coffee + Fries", "Subah ki bachi sabzi"], ans: 0 },
+      { q: "Jab '2 min me aa raha hoon' bolte hain toh real time kya hota hai?", opts: ["2 min", "10 min", "45 min+", "Kal dekhte hain"], ans: 2 },
+      { q: "Agar bestie phone nahi utha raha toh kya kar raha hoga?", opts: ["Padhai 😂", "Reels dekh raha hoga", "So raha hoga", "Bathroom me concert"], ans: 1 },
+      { q: "Sabse khatarnak weapon Indian ghar me kaunsa hai?", opts: ["Gun", "Belan", "Udti hui Chappal", "WiFi band karna"], ans: 2 },
+      { q: "Exam hall me sabse pehla thought kya aata hai?", opts: ["Top karunga", "Sab aata hai", "Kuch nahi yaad", "Pass kara de bhagwan"], ans: 3 },
+      { q: "Party me hum sabse pehle kya dhoondhte hain?", opts: ["DJ", "Khane ka stall", "AC ki hawa", "Free parking"], ans: 1 },
+      { q: "Reels bhejne ka asli matlab kya hota hai?", opts: ["Time waste", "Dekh ye bilkul tu hai", "Data khatam", "Pata nahi"], ans: 1 },
+      { q: "Subah alarm ka sabse bada dushman kaun?", opts: ["Snooze button", "Thandi chadar", "Neend", "Ye teeno"], ans: 3 },
+      { q: "Bestie ki tareef kab hoti hai?", opts: ["Roz", "Kabhi nahi", "Jab kaam nikalwana ho", "Sapne me"], ans: 2 },
+      { q: "Phone ki battery 5% pe sabse zyada kiska tension hota hai?", opts: ["Call", "Insta", "Charger kahan hai!", "Battery saver"], ans: 2 },
+      { q: "Shaadi ka sabse important part kya hai?", opts: ["Dulha-Dulhan", "DJ Dance", "Free Gulab Jamun", "Relative gossip"], ans: 2 },
+      { q: "Ghar wale jab kehte hain 'Bas 5 min baat karni hai', toh matlab?", opts: ["5 min", "15 min", "Full lecture", "Chappal loading"], ans: 2 },
+      { q: "Sabse bada scam sentence kaunsa hai?", opts: ["Kal se gym", "Kal se padhai", "Paise wapas de dunga", "All of the above"], ans: 3 },
+      { q: "Agar ₹100 road pe mil jayein toh pehla khayal?", opts: ["Police station", "Party!!", "Chupke se jeb me", "Dost ko bata du"], ans: 1 },
+      { q: "Photo me sabse pehle insaan kisko dekhta hai?", opts: ["Background", "Bestie ko", "Khud ko!", "Filter ko"], ans: 2 },
+      { q: "WiFi band hone pe sabse pehla kaam?", opts: ["Book padhna", "Router ko mukka marna", "Ghar se bahar nikalna", "Sona"], ans: 1 },
+      { q: "College/School ka sabse best period kaunsa tha?", opts: ["Maths", "Recess / Break", "Assembly", "Exam"], ans: 1 },
+      { q: "Koi jab bole 'Mera bura mat manna', toh aage kya aane wala hai?", opts: ["Tareef", "Treat", "Khatarnak beizzati", "Gift"], ans: 2 },
+      { q: "Raat ke 2 baje sabse tez kaunsa dimag chalta hai?", opts: ["Topper ka", "Overthinking wala", "Macchar ka", "Sone wale ka"], ans: 1 },
+      { q: "Garmi me AC ke bina Indian life kaisi hai?", opts: ["Mast", "Pankha zindabad", "Tandoori chicken mode", "Winter feels"], ans: 2 },
+      { q: "Kisi group project me asli kaam kaun karta hai?", opts: ["Poora group", "Sirf 1 insaan", "Teacher", "ChatGPT 😂"], ans: 1 },
+      { q: "Sabse loyal dost kaun hota hai?", opts: ["Powerbank", "Earphones", "Bestie jo roast kare", "Mera takiya"], ans: 2 },
+      { q: "Online order karne ke baad sabse zyada kya check karte hain?", opts: ["Bill", "Tracking map har 5 min", "Reviews", "OTP"], ans: 1 },
+      { q: "Birthday pe cake se zyada dar kis cheez ka hota hai?", opts: ["Candles", "Chehre pe cream potna", "Umr badhna", "Treat bill"], ans: 1 },
+      { q: "Jab teacher bole 'Pin drop silence', toh kya hota hai?", opts: ["Shaanti", "Kisi ka pen gir jata hai", "Hansi aa jati hai", "Neend"], ans: 2 },
+      { q: "Hostel/Ghar ka sabse daraawna shor?", opts: ["Bhoot", "Thunder", "Mummy ke kadmon ki aawaz", "Dog bark"], ans: 2 },
+      { q: "Sabse bekar excuse kaunsa hai?", opts: ["Network issue", "Traffic tha", "Phone silent pe tha", "Mera billa bimaar hai"], ans: 3 },
+      { q: "Dost ka secret kitni der secret rehta hai?", opts: ["1 saal", "1 mahina", "Jab tak doosra dost na mile", "Zindagi bhar"], ans: 2 },
+      { q: "Asli Bestie Trophy kise milni chahiye?", opts: ["Sirf Badmosh", "Sirf Don", "Dono legends barabar!", "WiFi router"], ans: 2 }
+    ];
+
+    const HUNTER_ROASTS = [
+      { txt: "Pakad ke dikha mujhe! Tere bas ki baat nahi!", voice: "macchar_taunt1" },
+      { txt: "Bhin bhin! Nishana bahut kachha hai tera! 😂", voice: "macchar_taunt2" },
+      { txt: "Arey chashma lagwa ke aa pehle! 🤓", voice: "roast_practice" },
+      { txt: "Itna slow haath toh kachue ka bhi nahi hota! 🐢", voice: "roast_easy" },
+      { txt: "Dimag ghar pe chhod aaya kya? Miss ho gaya! 🧠", voice: "roast_dimaag" },
+      { txt: "Bada hero ban raha tha, ek macchar na mara! 😏", voice: "roast_out" },
+      { txt: "Bach ke rehna! Ab tera khoon choosunga! 🧛", voice: "roast_bacchke" },
+      { txt: "Pehle practice karke aa beta! 🎯", voice: "roast_practice" },
+      { txt: "Meri speed teri WiFi se bhi fast hai! ⚡", voice: "macchar_taunt1" },
+      { txt: "Haar maan le bhai, chappal bula le! 🩴", voice: "roast_chappal" },
+      { txt: "Tera aim dekh ke mujhe hasi aa rahi hai! 🤣", voice: "macchar_taunt2" },
+      { txt: "Ek aur miss? Bhai tu rehne de! 💀", voice: "roast_haar" },
+      { txt: "Are itna asaan target bhi nahi laga? 😜", voice: "roast_easy" },
+      { txt: "Oye shooter! Target yahan hai upar! 👀", voice: "roast_dimaag" },
+      { txt: "Main toh naach ke dikhaunga, pakad ke dikha! 💃", voice: "macchar_taunt1" }
+    ];
+
+    const HUNTER_PRAISE = [
+      "वाह बदमाश/डॉन! एक ही गोली में खल्लास! 🎯",
+      "ओए होए! शार्पशूटर निकला रे तू तो! 🔥",
+      "सीधा खोपड़ी में! मच्छर गया ऊपर! 💀",
+      "कमाल का निशाना! तालियां हो जाएं! 👏",
+      "भिन भिन बंद! गेम ओवर मच्छर! 💥",
+      "असली डॉन यही है! क्या शॉट मारा! 👑",
+      "मच्छर भी बोल रहा होगा—भाई गलत पंगा लिया! 😂",
+      "सटीक निशाना! फुल स्वैग भाई! 😎",
+      "धमाकेदार शॉट! पार्टी तो बनती है! 🎉",
+      "उड़ा दिया! एक और आया तो भी नहीं बचेगा! 🚀",
+      "हंटर मोड ON! कोई रहम नहीं! ⚡",
+      "वाह रे लेजेंड! आज तो आग लगा दी! 🔥"
     ];
 
     const CLEAN_ROASTS = [
@@ -1333,32 +1546,227 @@
       if (hiVoices.length) return hiVoices[gender === 'female' ? 0 : (hiVoices.length > 1 ? 1 : 0)];
       return pool[0];
     }
+    // === v12 STUDIO HINDI VOICE ROAST ENGINE (14 REAL INDIAN MP3s) ===
+    const VOICE_CLIPS = {
+      slap_mummy: './voices/v_slap_mummy.mp3',
+      slap_ruk: './voices/v_slap_ruk.mp3',
+      slap_uff: './voices/v_slap_uff.mp3',
+      roast_bacchke: './voices/v_roast_bacchke.mp3',
+      roast_chappal: './voices/v_roast_chappal.mp3',
+      roast_dimaag: './voices/v_roast_dimaag.mp3',
+      roast_easy: './voices/v_roast_easy.mp3',
+      roast_haar: './voices/v_roast_haar.mp3',
+      roast_out: './voices/v_roast_out.mp3',
+      roast_practice: './voices/v_roast_practice.mp3',
+      macchar_taunt1: './voices/v_macchar_taunt1.mp3',
+      macchar_taunt2: './voices/v_macchar_taunt2.mp3',
+      win_badmosh: './voices/v_win_badmosh.mp3',
+      win_don: './voices/v_win_don.mp3'
+    };
+    const ALL_ROAST_POOL = ['roast_bacchke','roast_chappal','roast_dimaag','roast_easy','roast_haar','roast_out','roast_practice'];
+    let activeVoiceAudio = null;
+    let lastVoiceKey = '';
+
+    function playVoiceClip(key) {
+      if (!audioOn) return;
+      const path = VOICE_CLIPS[key];
+      if (!path) return;
+      try {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if (activeVoiceAudio) { activeVoiceAudio.pause(); activeVoiceAudio.currentTime = 0; }
+        activeVoiceAudio = new Audio(path);
+        activeVoiceAudio.volume = 0.98;
+        lastVoiceKey = key;
+        const p = activeVoiceAudio.play();
+        if (p && p.catch) p.catch(() => {});
+      } catch (e) {}
+    }
+    function playRandomVoice(pool) {
+      if (!pool || !pool.length) return;
+      let choices = pool.filter(k => k !== lastVoiceKey);
+      if (!choices.length) choices = pool;
+      playVoiceClip(choices[Math.floor(Math.random() * choices.length)]);
+    }
+    function playWinVoice(role) {
+      playVoiceClip(role === 'don' ? 'win_don' : 'win_badmosh');
+    }
+    // === v12.1 BUG FIX ALIASES (fixes ReferenceError crashes across all games!) ===
+    function roleAvatar(r) {
+      const safe = r === 'don' ? 'don' : 'badmosh';
+      return (typeof ROLE_AVATARS === 'object' && ROLE_AVATARS[safe]) ? ROLE_AVATARS[safe] : '';
+    }
+    function confettiBurst(n) {
+      if (typeof boomConfetti === 'function') boomConfetti();
+    }
+    function addScore(winner, pts = 1, label = '') {
+      const g = (typeof GAMES !== 'undefined' && activeGameId) ? (GAMES.find(x => x.id === activeGameId)?.name || activeGameId) : 'Game';
+      if (typeof awardWin === 'function') {
+        awardWin(winner, label || g, pts, '', `${activeGameId || 'game'}-${Date.now()}`);
+      }
+    }
+    function pickRandomDare() {
+      const list = (typeof DEFAULT_ONLINE_DARES !== 'undefined' && DEFAULT_ONLINE_DARES.length) ? DEFAULT_ONLINE_DARES : ["10 sec funny voice note bhejo!"];
+      return list[Math.floor(Math.random() * list.length)];
+    }
+    function playCountdownBeep(isGo = false) {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = isGo ? 'triangle' : 'sine';
+        o.frequency.setValueAtTime(isGo ? 880 : 520, ctx.currentTime);
+        g.gain.setValueAtTime(isGo ? 0.35 : 0.22, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isGo ? 0.32 : 0.16));
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + (isGo ? 0.34 : 0.18));
+      } catch (e) {}
+    }
+    function playClangSfx() {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        [880, 1340, 2120].forEach((freq, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = i === 0 ? 'triangle' : 'square';
+          o.frequency.setValueAtTime(freq, now);
+          o.frequency.exponentialRampToValueAtTime(freq * 0.72, now + 0.28);
+          g.gain.setValueAtTime(0.16 / (i + 1), now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.32);
+        });
+      } catch (e) {}
+    }
+    function playWoodThunkSfx() {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(165, now);
+        o.frequency.exponentialRampToValueAtTime(62, now + 0.08);
+        g.gain.setValueAtTime(0.45, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.095);
+      } catch (e) {}
+    }
+    function playAppleSliceSfx() {
+      try {
+        const ctx = getAudioCtx(); if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(520, now);
+        o.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+        g.gain.setValueAtTime(0.28, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.17);
+      } catch (e) {}
+    }
+    function playChataakSfx(power = 1) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // Crisp noise burst slap
+        const dur = 0.14;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < data.length; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.032));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        const filt = ctx.createBiquadFilter();
+        filt.type = 'bandpass';
+        filt.frequency.setValueAtTime(1600 + power * 400, now);
+        filt.Q.setValueAtTime(1.1, now);
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.95, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + dur);
+        noise.connect(filt); filt.connect(gain); gain.connect(ctx.destination);
+        noise.start(now);
+        // Low thump punch
+        const osc = ctx.createOscillator();
+        const og = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(190, now);
+        osc.frequency.exponentialRampToValueAtTime(48, now + 0.11);
+        og.gain.setValueAtTime(0.55, now);
+        og.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+        osc.connect(og); og.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.12);
+      } catch (e) {}
+    }
+    function playKoBellSfx() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        [0, 0.22].forEach(delay => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1046, ctx.currentTime + delay);
+          g.gain.setValueAtTime(0.42, ctx.currentTime + delay);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.55);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + delay);
+          osc.stop(ctx.currentTime + delay + 0.56);
+        });
+      } catch (e) {}
+    }
+    function playGunShotSfx() {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const dur = 0.18;
+        const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.045));
+        const n = ctx.createBufferSource(); n.buffer = buf;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0.8, now); g.gain.exponentialRampToValueAtTime(0.01, now + dur);
+        n.connect(g); g.connect(ctx.destination); n.start(now);
+      } catch (e) {}
+    }
+    function playTickSfx(urgent = false) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'square';
+        o.frequency.setValueAtTime(urgent ? 980 : 620, ctx.currentTime);
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.06);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.065);
+      } catch (e) {}
+    }
     function speakRoastHindi(rawText, forcedGender = null) {
       if (!rawText) return;
-      const clean = rawText
-        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-        .replace(/[“”"']/g, '')
-        .replace(/\(-?\d+\s*HP\)/gi, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      lastSpokenRoast = clean;
-      const gender = forcedGender || (roastVoiceTurn++ % 2 === 0 ? 'male' : 'female');
-      lastRoastVoiceLabel = gender === 'female' ? 'Female Hindi Voice' : 'Male Hindi Voice';
-      if (!audioOn || !('speechSynthesis' in window) || !clean) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'hi-IN';
-        const v = pickHindiVoice(gender);
-        if (v) u.voice = v;
-        u.pitch = gender === 'female' ? 1.2 : 0.85;
-        u.rate = gender === 'female' ? 1.05 : 1.02;
-        u.volume = 1;
-        u.onstart = () => { try { bgAudio.volume = 0.16; } catch {} };
-        u.onend = () => { try { bgAudio.volume = 1; } catch {} };
-        u.onerror = () => { try { bgAudio.volume = 1; } catch {} };
-        window.speechSynthesis.speak(u);
-      } catch {}
+      const t = String(rawText).toLowerCase();
+      lastSpokenRoast = rawText;
+      lastRoastVoiceLabel = 'Real Desi Hindi Voice';
+      if (!audioOn) return;
+      // Map strictly to real studio Indian Hindi MP3 clips (NEVER robotic English TTS!)
+      if (t.includes('mummy') || t.includes('मम्मी')) return playVoiceClip('slap_mummy');
+      if (t.includes('ruk') || t.includes('रुक')) return playVoiceClip('slap_ruk');
+      if (t.includes('uff') || t.includes('उफ्फ') || t.includes('गाल')) return playVoiceClip('slap_uff');
+      if (t.includes('chappal') || t.includes('चप्पल')) return playVoiceClip('roast_chappal');
+      if (t.includes('macchar') || t.includes('मच्छर')) return playRandomVoice(['macchar_taunt1', 'macchar_taunt2']);
+      if (t.includes('dimag') || t.includes('दिमाग') || t.includes('galat')) return playVoiceClip('roast_dimaag');
+      if (t.includes('out') || t.includes('आउट')) return playVoiceClip('roast_out');
+      if (t.includes('haar') || t.includes('हार') || t.includes('dare')) return playVoiceClip('roast_haar');
+      if (t.includes('practice') || t.includes('प्रैक्टिस')) return playVoiceClip('roast_practice');
+      if (t.includes('easy') || t.includes('आसान')) return playVoiceClip('roast_easy');
+      if (t.includes('don') && (t.includes('win') || t.includes('जीत') || t.includes('वाह'))) return playVoiceClip('win_don');
+      if (t.includes('badmosh') && (t.includes('win') || t.includes('जीत') || t.includes('वाह'))) return playVoiceClip('win_badmosh');
+      playRandomVoice(ALL_ROAST_POOL);
     }
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); } catch {}
@@ -1634,7 +2042,7 @@
       currentTab = tab;
       if (tab === 'notes') { markChatAsRead(); }
       playSfx('tap'); clearGameTimers();
-      if (tab !== 'game') { stopAllMusic(); activeGameId = null; activeGameRenderFn = null; }
+      if (tab !== 'game') { const _hm=document.getElementById('hmFullOverlay'); if(_hm)_hm.remove(); stopAllMusic(); activeGameId = null; activeGameRenderFn = null; }
       ['home', 'game', 'board', 'notes', 'gallery'].forEach(id => document.getElementById(`view-${id}`).classList.toggle('hidden', id !== tab));
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.nav === tab;
@@ -2439,10 +2847,14 @@
       { title: "Chota Don B'day", date: '14 Jan 2027', emoji: '🎂', bg: 'from-pink-100 to-amber-100' },
       { title: "Badmosh B'day", date: '08 Apr 2027', emoji: '🎈', bg: 'from-sky-100 to-purple-100' }
     ];
-    function renderGallery() {
+    let lastGallerySig = '';
+    function renderGallery(force = false) {
       const items = Array.isArray(state.gallery) ? state.gallery : [];
+      const sig = items.map(it => `${it.id}|${it.caption||''}|${it.dateLabel||''}|${it.author||''}`).join('||');
+      if (!force && sig === lastGallerySig) return;
+      lastGallerySig = sig;
       const savedHtml = items.map(it => `
-        <div class="glass-card p-2 pb-2.5 pop-in relative group">
+        <div class="glass-card p-2 pb-2.5 relative group transition-transform hover:scale-[1.01]">
           <img src="${it.dataUrl}" alt="${escapeHtml(it.caption || 'Memory')}" onclick="openPhotoLightbox('${it.id}')" class="w-full h-36 object-cover rounded-2xl cursor-pointer shadow-sm" />
           <button type="button" onclick="deleteGalleryPhoto('${it.id}')" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-black/55 text-white text-[10px] font-bold flex items-center justify-center" title="Delete">✕</button>
           <div class="text-xs font-extrabold mt-2 px-1 truncate">${escapeHtml(it.caption || 'Memory ✨')}</div>
@@ -2510,6 +2922,9 @@
       else if (gameId === 'ludo') renderLudoGame(area);
       else if (gameId === 'fight') renderRoastArena(area);
       else if (gameId === 'slap') renderSlapFight(area);
+      else if (gameId === 'bomb') renderTickingBomb(area);
+      else if (gameId === 'fruitknife') renderFruitKnifeMaster(area);
+      else if (gameId === 'hunter') renderSankeyHunter(area);
       if (window.lucide) lucide.createIcons();
     }
 
@@ -2801,49 +3216,165 @@
     // 5. TAP BATTLE
     function renderTapBattle(area) {
       const me = loggedRole || 'badmosh', opp = otherRole(me);
-      let running = false, time = 10, myTaps = 0, rivalTaps = 0, timer = null, botTimer = null, matchId = `tap-${Date.now()}`;
-      function stopAll() { clearInterval(timer); clearInterval(botTimer); running = false; }
+      let durationSec = 10;
+      let phase = 'lobby'; // 'lobby' | 'countdown' | 'play' | 'done'
+      let myReady = false, oppReady = playMode === 'bot';
+      let cdNum = 3, time = 10, myTaps = 0, rivalTaps = 0;
+      let timer = null, botTimer = null, cdTimer = null, lockRematch = false;
+      let resultDare = '', winner = null, statusText = 'Dono Ready ho jao → 3-2-1-GO! ⚡';
+
+      function stopAll() {
+        if (timer) { clearInterval(timer); timer = null; }
+        if (botTimer) { clearInterval(botTimer); botTimer = null; }
+        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+      }
+      function updateStatsOnly() {
+        const myEl = document.getElementById('tbMy');
+        const rvEl = document.getElementById('tbRival');
+        const tmEl = document.getElementById('tbTime');
+        const b1 = document.getElementById('tbBarMe');
+        const b2 = document.getElementById('tbBarOpp');
+        const myPct = myTaps === 0 && rivalTaps === 0 ? 50 : Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100);
+        if (myEl) myEl.textContent = `${roleEmoji(me)} You: ${myTaps}`;
+        if (rvEl) rvEl.textContent = `${roleEmoji(opp)} ${roleName(opp)}: ${rivalTaps}`;
+        if (tmEl) tmEl.textContent = `⏱ ${time}s`;
+        if (b1) b1.style.width = `${myPct}%`;
+        if (b2) b2.style.width = `${100 - myPct}%`;
+      }
+      function startCountdown() {
+        stopAll();
+        phase = 'countdown'; cdNum = 3;
+        playCountdownBeep(false); draw();
+        cdTimer = setInterval(() => {
+          if (activeGameId !== 'tap') { stopAll(); return; }
+          cdNum--;
+          if (cdNum <= 0) {
+            clearInterval(cdTimer); cdTimer = null;
+            playCountdownBeep(true);
+            beginMatch();
+          } else {
+            playCountdownBeep(false); draw();
+          }
+        }, 850);
+        activeIntervals.push(cdTimer);
+      }
+      function beginMatch() {
+        phase = 'play'; time = durationSec; myTaps = 0; rivalTaps = 0; winner = null; resultDare = '';
+        statusText = 'TAP FAST!! ⚡';
+        playVoiceClip('roast_bacchke');
+        timer = setInterval(() => {
+          if (activeGameId !== 'tap') { stopAll(); return; }
+          time--;
+          if (time <= 0) {
+            stopAll(); phase = 'done'; lockRematch = true;
+            if (myTaps > rivalTaps) {
+              winner = me; resultDare = pickRandomDare();
+              if (playMode === 'live') awardWin(me, 'Tap Battle', 10, `${myTaps} vs ${rivalTaps}`, `tap-${Date.now()}`);
+              statusText = `🏆 ${roleName(me)} WINS! (${myTaps} vs ${rivalTaps})`;
+              playWinVoice(me); confettiBurst(50);
+            } else if (rivalTaps > myTaps) {
+              winner = opp; resultDare = pickRandomDare();
+              if (playMode === 'live') awardWin(opp, 'Tap Battle', 10, `${rivalTaps} vs ${myTaps}`, `tap-${Date.now()}`);
+              statusText = `😂 ${roleName(opp)} WINS! (${rivalTaps} vs ${myTaps})`;
+              playRandomVoice(['roast_haar', 'roast_easy', 'roast_practice']);
+            } else {
+              winner = 'tie'; statusText = `🤝 TIE! (${myTaps} - ${rivalTaps})`;
+              playVoiceClip('roast_out');
+            }
+            draw();
+            setTimeout(() => { lockRematch = false; if (activeGameId === 'tap') draw(); }, 1800);
+            return;
+          }
+          updateStatsOnly();
+        }, 1000);
+        botTimer = setInterval(() => {
+          if (activeGameId !== 'tap' || phase !== 'play') { stopAll(); return; }
+          if (Math.random() < (playMode === 'bot' ? 0.66 : 0.44)) {
+            rivalTaps += 1; updateStatsOnly();
+          }
+        }, 180);
+        activeIntervals.push(timer, botTimer);
+        draw();
+      }
       function draw() {
+        if (activeGameId !== 'tap') { stopAll(); return; }
         const myPct = myTaps === 0 && rivalTaps === 0 ? 50 : Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100);
         area.innerHTML = `
-          <div class="text-center space-y-4">
+          <div class="text-center space-y-4 max-w-md mx-auto w-full">
             <div class="flex items-center justify-between text-xs font-extrabold">
-              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700">${roleEmoji(me)} You: ${myTaps}</span>
-              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">⏱ ${time}s</span>
-              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600">${roleEmoji(opp)} ${roleName(opp)}: ${rivalTaps}</span>
+              <span id="tbMy" class="px-3 py-1 rounded-full bg-purple-100 text-purple-700">${roleEmoji(me)} You: ${myTaps}</span>
+              <span id="tbTime" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">⏱ ${time}s</span>
+              <span id="tbRival" class="px-3 py-1 rounded-full bg-pink-100 text-pink-600">${roleEmoji(opp)} ${roleName(opp)}: ${rivalTaps}</span>
             </div>
-            <div class="w-full h-4 bg-pink-200 rounded-full overflow-hidden flex shadow-inner"><div class="h-full bg-gradient-to-r from-purple-500 to-sky-400 transition-all duration-100" style="width:${myPct}%"></div></div>
-            ${!running && time === 10 ? `<button id="tapStartBtn" class="btn-3d btn-lav w-full py-5 rounded-3xl font-extrabold text-lg">Start 10s Race ⚡</button>` :
-              (!running && time <= 0 ? `<div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 pop-in"><div class="text-2xl font-black">${myTaps > rivalTaps ? '🏆 Tu Jeet Gaya/Gayi!' : (myTaps === rivalTaps ? '🤝 Draw!' : '😂 Haara bro!')}</div><div class="text-xs text-[#6f5e88] mt-1">${myTaps} vs ${rivalTaps} taps</div></div><button onclick="openGame('tap')" class="btn-3d btn-pink w-full py-3 rounded-2xl font-extrabold text-sm">Rematch 🔁</button>` :
-              `<button id="tapHitBtn" class="btn-3d btn-peach w-full h-40 rounded-3xl font-black text-3xl select-none active:scale-95">TAP! ⚡</button>`)}
+            <div class="h-4 rounded-full bg-pink-100 overflow-hidden shadow-inner flex">
+              <div id="tbBarMe" class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-400 transition-all duration-100" style="width:${myPct}%"></div>
+              <div id="tbBarOpp" class="h-full bg-gradient-to-r from-pink-400 to-rose-400 transition-all duration-100" style="width:${100 - myPct}%"></div>
+            </div>
+
+            ${phase === 'lobby' ? `
+              <div class="flex items-center justify-center gap-3">
+                <button type="button" onclick="window._tapDur(-5)" class="w-9 h-9 rounded-full bg-white shadow font-black text-lg text-purple-700 active:scale-90">−</button>
+                <span class="px-4 py-1.5 rounded-full bg-white/90 font-black text-sm text-[#4a3966]">Timer: ${durationSec}s</span>
+                <button type="button" onclick="window._tapDur(5)" class="w-9 h-9 rounded-full bg-white shadow font-black text-lg text-purple-700 active:scale-90">+</button>
+              </div>
+              <div class="glass-card p-4 space-y-3">
+                <div class="text-xs font-extrabold text-[#4a3966]">Ready Check! Dono ready hote hi 3-2-1 start!</div>
+                <div class="flex items-center justify-around text-xs font-black">
+                  <span class="px-3 py-1.5 rounded-full ${myReady?'bg-emerald-100 text-emerald-700':'bg-gray-100 text-gray-500'}">${roleName(me)}: ${myReady?'READY ✅':'NOT READY'}</span>
+                  <span class="px-3 py-1.5 rounded-full ${oppReady?'bg-emerald-100 text-emerald-700':'bg-gray-100 text-gray-500'}">${roleName(opp)}: ${oppReady?'READY ✅':'WAIT...'}</span>
+                </div>
+                <div class="flex gap-2 justify-center">
+                  <button type="button" onclick="window._tapReady(true)" class="px-6 py-2.5 rounded-full bg-emerald-500 text-white font-black text-sm shadow active:scale-95">✅ READY!</button>
+                  <button type="button" onclick="window._tapReady(false)" class="px-5 py-2.5 rounded-full bg-gray-200 text-gray-700 font-black text-sm active:scale-95">Not Ready</button>
+                </div>
+              </div>
+            ` : phase === 'countdown' ? `
+              <div class="py-12">
+                <div class="text-8xl font-black text-purple-600 animate-bounce">${cdNum}</div>
+                <div class="text-sm font-black text-[#4a3966] mt-2">Get Ready! 🔥</div>
+              </div>
+            ` : phase === 'play' ? `
+              <div class="text-xs font-extrabold text-[#4a3966]">${statusText}</div>
+              <button id="tbTapBtn" type="button" style="touch-action:manipulation;" class="w-48 h-48 mx-auto rounded-full font-black text-2xl shadow-2xl border-4 border-white active:scale-90 transition flex items-center justify-center bg-gradient-to-br from-purple-500 via-fuchsia-500 to-pink-500 text-white select-none">TAP!! ⚡</button>
+            ` : `
+              <div class="glass-card p-5 space-y-3 bg-gradient-to-br from-emerald-50 to-amber-50">
+                <div class="text-xl font-black text-emerald-700">${statusText}</div>
+                ${resultDare ? `<div class="p-3 rounded-2xl bg-white/90 border border-rose-200 text-xs font-bold text-rose-700">🎭 DARE for ${roleName(otherRole(winner))}: ${resultDare}</div>` : ''}
+                <div class="text-[11px] font-bold text-[#6f5e88]">Match Over — Tap spot locked so no accidental restart!</div>
+              </div>
+              <button type="button" onclick="window._tapRematch()" ${lockRematch?'disabled':''} class="px-8 py-3 rounded-full font-black text-sm shadow-xl transition ${lockRematch?'bg-gray-300 text-gray-500':'bg-gradient-to-r from-purple-600 to-pink-500 text-white active:scale-95'}">
+                ${lockRematch ? '⏳ Wait 2s...' : '🔄 Rematch (Ready Check)'}
+              </button>
+            `}
           </div>`;
-        const sBtn = document.getElementById('tapStartBtn');
-        if (sBtn) sBtn.addEventListener('click', () => {
-          running = true; myTaps = 0; rivalTaps = 0; time = 10; matchId = `tap-${Date.now()}`; playSfx('tap'); draw();
-          timer = setInterval(() => {
-            if (activeGameId !== 'tap') { stopAll(); return; }
-            time--;
-            if (time <= 0) { stopAll(); awardWin(myTaps > rivalTaps ? me : (myTaps === rivalTaps ? 'draw' : opp), 'Tap Battle', 10, `${myTaps} vs ${rivalTaps}`, matchId); }
-            draw();
-          }, 1000);
-          botTimer = setInterval(() => {
-            if (!running || activeGameId !== 'tap') return;
-            rivalTaps += Math.random() < 0.72 ? 1 : 0;
-            const bar = area.querySelector('.h-4 > div'); if (bar) bar.style.width = `${Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100)}%`;
-          }, 215);
-          activeIntervals.push(timer, botTimer);
-        });
-        const hBtn = document.getElementById('tapHitBtn');
-        if (hBtn) hBtn.addEventListener('pointerdown', (e) => {
-          e.preventDefault(); if (!running) return; myTaps++; playSfx('tap');
-          const badges = area.querySelectorAll('.px-3'); if (badges[0]) badges[0].textContent = `${roleEmoji(me)} You: ${myTaps}`;
-          const bar = area.querySelector('.h-4 > div'); if (bar) bar.style.width = `${Math.round((myTaps / Math.max(1, myTaps + rivalTaps)) * 100)}%`;
-        });
+        const btn = document.getElementById('tbTapBtn');
+        if (btn) {
+          btn.addEventListener('pointerdown', (e) => {
+            e.preventDefault();
+            if (phase === 'play') { myTaps++; playSfx('tap'); updateStatsOnly(); }
+          });
+        }
       }
-      draw();
+      window._tapDur = (delta) => {
+        if (phase !== 'lobby') return;
+        durationSec = Math.max(5, Math.min(60, durationSec + delta));
+        time = durationSec; playSfx('tap'); draw();
+      };
+      window._tapReady = (isR) => {
+        myReady = isR;
+        if (playMode === 'bot') oppReady = true;
+        else if (isR) oppReady = true; // instant local fallback when live peer ready
+        playSfx('tap'); draw();
+        if (myReady && oppReady) setTimeout(() => { if (activeGameId === 'tap' && phase === 'lobby') startCountdown(); }, 300);
+      };
+      window._tapRematch = () => {
+        if (lockRematch) return;
+        stopAll(); phase = 'lobby'; myReady = false; oppReady = playMode === 'bot';
+        time = durationSec; myTaps = 0; rivalTaps = 0; winner = null; resultDare = ''; draw();
+      };
+      activeGameRenderFn = draw; draw();
     }
 
-    // 6. TRUTH OR DARE WHEEL
     function renderTruthOrDare(area) {
       let angle = 0, spinning = false;
       area.innerHTML = `
@@ -3242,7 +3773,7 @@
       const me = loggedRole || 'badmosh', opp = otherRole(me);
       let hitTarget = null;
       let lastHeardMoveSeq = null;
-      let local = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Ready ${roleName(me)}? Solid clean roasting only! 🔥`, roastLine: '', voiceLabel: 'Male Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}` };
+      let local = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `तैयार हो ${roleName(me)}? आज कोई रहम नहीं होगा! 🔥`, roastLine: '', voiceLabel: 'Real Desi Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}` };
 
       function getGame() {
         if (playMode === 'live') {
@@ -3316,7 +3847,7 @@
       function resetArena() {
         stopRoastVoice();
         lastHeardMoveSeq = 0;
-        const fresh = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Rematch! Ready ${roleName(me)}? 🔥`, roastLine: '', voiceLabel: 'Male Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}`, updatedAt: Date.now() };
+        const fresh = { hp: { badmosh: 100, don: 100 }, shield: { badmosh: false, don: false }, heals: { badmosh: 2, don: 2 }, cd: { badmosh: 0, don: 0 }, turn: me, bubble: `Rematch! Ready ${roleName(me)}? 🔥`, roastLine: '', voiceLabel: 'Real Desi Hindi Voice', voiceGender: 'male', moveSeq: 0, winner: null, matchId: `roast-${Date.now()}`, updatedAt: Date.now() };
         if (playMode === 'live') { state.liveGames.fight = fresh; saveState(); } else local = fresh;
         draw();
       }
@@ -3372,157 +3903,1285 @@
     function renderSlapFight(area) {
       const me = loggedRole || 'badmosh', opp = otherRole(me);
       let meterPos = 50, meterDir = 1, meterRaf = null, slapping = false;
-      let animState = { badmosh: '', don: '' }, flashText = '', flashSub = '';
-      let local = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'Stop the meter at the CENTER for MAX SLAP! ✋', winner: null, matchId: `slap-${Date.now()}` };
+      let shakeOn = false, cheekRed = '', floatPop = '', swingingAtk = '';
+      let local = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'CENTER pe roko aur REAL CHATAAK maaro! ✋', winner: null, matchId: `slap-${Date.now()}` };
 
       function getGame() {
         if (playMode === 'live') {
-          if (!state.liveGames.slap) state.liveGames.slap = { ...structuredClone(local), updatedAt: Date.now() };
+          if (!state.liveGames.slap) {
+            state.liveGames.slap = { hp: { badmosh: 100, don: 100 }, round: 1, turn: 'badmosh', lastHit: 'CENTER pe roko aur REAL CHATAAK maaro! ✋', winner: null, matchId: `slap-${Date.now()}` };
+          }
           return state.liveGames.slap;
         }
         return local;
       }
-      function commit(g) { g.updatedAt = Date.now(); if (playMode === 'live') { state.liveGames.slap = g; saveState(); } }
+      function commit(g) {
+        if (playMode === 'live') { state.liveGames.slap = g; saveState(); } else local = g;
+      }
       function stopMeter() { if (meterRaf) { cancelAnimationFrame(meterRaf); meterRaf = null; } }
       function updateNeedleUI() {
         const needle = document.getElementById('slapNeedle');
-        if (needle) needle.style.transform = `rotate(${-78 + (meterPos / 100) * 156}deg)`;
-        const powerTxt = document.getElementById('slapLivePower');
-        if (powerTxt) powerTxt.textContent = `${calcDamageFromPos(meterPos).dmg}`;
+        if (needle) needle.style.left = `${meterPos}%`;
       }
       function startMeterLoop() {
         stopMeter();
-        let lastTs = performance.now();
-        function step(ts) {
-          if (activeGameId !== 'slap') { stopMeter(); return; }
+        function step() {
           const g = getGame();
-          if (g.turn === me && !g.winner && !slapping) {
-            const dt = Math.min(40, ts - lastTs);
-            lastTs = ts;
-            const speed = 0.145 + Math.min(0.06, (g.round - 1) * 0.008);
-            meterPos += meterDir * dt * speed;
-            if (meterPos >= 100) { meterPos = 100; meterDir = -1; }
-            if (meterPos <= 0) { meterPos = 0; meterDir = 1; }
-            updateNeedleUI();
-          } else { lastTs = ts; }
+          if (activeGameId !== 'slap' || g.winner) { stopMeter(); return; }
+          const lowHp = Math.min(g.hp.badmosh, g.hp.don) < 35;
+          const speed = lowHp ? 3.1 : (g.round > 3 ? 2.4 : 1.85);
+          meterPos += meterDir * speed;
+          if (meterPos >= 96) { meterPos = 96; meterDir = -1; }
+          if (meterPos <= 4) { meterPos = 4; meterDir = 1; }
+          updateNeedleUI();
           meterRaf = requestAnimationFrame(step);
         }
         meterRaf = requestAnimationFrame(step);
       }
-      function calcDamageFromPos(pos) {
+      function calcDmg(pos) {
         const dist = Math.abs(pos - 50);
-        if (dist <= 9) return { dmg: 34, label: 'PATAAK!! CRIT! 💥', tier: 'crit' };
-        if (dist <= 20) return { dmg: 24, label: 'ZORDAAR SLAP! 🔥', tier: 'high' };
-        if (dist <= 34) return { dmg: 16, label: 'SOLID THAPPAD! 👋', tier: 'mid' };
-        return { dmg: 9, label: 'Halka Tap! 😅', tier: 'low' };
+        if (dist <= 9) return { dmg: 30, label: 'MEGA CHATAAK!! 💥', power: 1.5 };
+        if (dist <= 21) return { dmg: 20, label: 'HARD SLAP! 🔥', power: 1.1 };
+        if (dist <= 35) return { dmg: 12, label: 'SLAP! ✋', power: 0.8 };
+        return { dmg: 6, label: 'Chhota thappad 😂', power: 0.5 };
       }
-      function applySlap(atk, posUsed) {
+      function applySlap(atk, pos) {
         const g = getGame(); if (g.winner) return;
         const def = otherRole(atk);
-        const { dmg, label, tier } = calcDamageFromPos(posUsed);
-        slapping = true;
-        animState = { badmosh: atk === 'badmosh' ? 'slap-swing-l' : 'slap-recoil-l', don: atk === 'don' ? 'slap-swing-r' : 'slap-recoil-r' };
-        flashText = label; flashSub = `-${dmg} HP`;
-        playSfx('slap');
-        if (tier === 'crit') boomConfetti();
-        g.hp[def] = Math.max(0, g.hp[def] - dmg);
-        g.round = (g.round || 1) + 1;
-        g.lastHit = `${roleEmoji(atk)} ${roleName(atk)}: ${label} (-${dmg} HP)`;
+        const res = calcDmg(pos);
+        const rageBonus = g.hp[atk] < 35 ? 6 : 0;
+        const total = res.dmg + rageBonus;
+        g.hp[def] = Math.max(0, g.hp[def] - total);
+        g.round += 1;
+        shakeOn = true; cheekRed = def; swingingAtk = atk;
+        floatPop = `-${total} HP! ${rageBonus ? 'RAGE! ' : ''}${res.label}`;
+        playChataakSfx(res.power);
         if (g.hp[def] <= 0) {
-          g.winner = atk;
-          awardWin(atk, 'Slap Fight', 12, `KO in R${g.round - 1}!`, g.matchId);
+          g.winner = atk; g.dare = pickRandomDare();
+          g.lastHit = `🏆 ${roleName(atk)} ne ${roleName(def)} ko hara diya! 🔥`;
+          if (playMode === 'live') awardWin(atk, 'Slap Fight', 10, 'Slap Win!', g.matchId);
+          playKoBellSfx();
+          setTimeout(() => { if (activeGameId === 'slap') playWinVoice(atk); }, 280);
+          confettiBurst(55);
         } else {
           g.turn = def;
+          const voicePick = res.power >= 1.1 ? ['slap_mummy', 'slap_uff', 'slap_ruk'] : ['slap_ruk', 'roast_easy'];
+          g.lastHit = `${roleName(atk)} → ${roleName(def)}: ${res.label} (-${total} HP)`;
+          setTimeout(() => { if (activeGameId === 'slap') playRandomVoice(voicePick); }, 110);
         }
         commit(g); draw();
-        const t = setTimeout(() => {
-          slapping = false; animState = { badmosh: '', don: '' }; flashText = ''; flashSub = '';
-          if (activeGameId === 'slap') draw();
-          if (playMode === 'bot' && g.turn === opp && !g.winner && activeGameId === 'slap') {
-            const botDelay = setTimeout(() => {
-              if (activeGameId !== 'slap' || g.turn !== opp || g.winner) return;
-              const botPos = Math.max(5, Math.min(95, 50 + (Math.random() - 0.5) * 76));
-              applySlap(opp, botPos);
-            }, 900);
-            activeIntervals.push(botDelay);
-          }
+        setTimeout(() => {
+          if (activeGameId !== 'slap') return;
+          shakeOn = false; cheekRed = ''; swingingAtk = ''; floatPop = ''; draw();
         }, 560);
-        activeIntervals.push(t);
+        if (!g.winner && playMode === 'bot' && g.turn === opp) {
+          const bt = setTimeout(() => {
+            if (activeGameId !== 'slap' || getGame().winner) return;
+            applySlap(opp, 22 + Math.floor(Math.random() * 56));
+          }, 1100);
+          activeIntervals.push(bt);
+        }
       }
       function slapNow() {
         const g = getGame();
         if (slapping || g.winner || g.turn !== me) return;
-        applySlap(me, meterPos);
+        slapping = true; stopMeter();
+        const pos = meterPos;
+        applySlap(me, pos);
+        setTimeout(() => { slapping = false; if (activeGameId === 'slap' && !getGame().winner) startMeterLoop(); }, 600);
       }
       function resetSlap() {
-        stopMeter(); slapping = false; meterPos = 50; meterDir = 1;
-        const fresh = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'Stop the meter at the CENTER for MAX SLAP! ✋', winner: null, matchId: `slap-${Date.now()}`, updatedAt: Date.now() };
-        if (playMode === 'live') { state.liveGames.slap = fresh; saveState(); } else local = fresh;
-        draw(); startMeterLoop();
+        stopMeter();
+        const fresh = { hp: { badmosh: 100, don: 100 }, round: 1, turn: me, lastHit: 'CENTER pe roko aur REAL CHATAAK maaro! ✋', winner: null, matchId: `slap-${Date.now()}` };
+        commit(fresh); cheekRed = ''; floatPop = ''; swingingAtk = ''; draw(); startMeterLoop();
       }
-      function draw() {
-        const g = getGame();
-        area.innerHTML = `
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold border border-amber-300">✋ Round ${g.round || 1}</span>
-              ${modeBadge()}
+      // Hilarious Stick-Figure with Real Face Cutout!
+      function stickFighter(role, side) {
+        const isSwinging = swingingAtk === role;
+        const isHit = cheekRed === role;
+        const isLeft = side === 'left';
+        const swingCls = isSwinging ? (isLeft ? 'v13-swing-l' : 'v13-swing-r') : '';
+        const snapCls = isHit ? (isLeft ? 'v13-snap-l' : 'v13-snap-r') : '';
+        const hp = getGame().hp[role];
+        return `
+          <div class="flex flex-col items-center relative w-32 select-none">
+            <div class="w-24 h-2.5 rounded-full bg-gray-200 overflow-hidden border border-white shadow-inner mb-1">
+              <div class="h-full ${hp>45?'bg-emerald-500':hp>25?'bg-amber-400':'bg-rose-500'} transition-all duration-200" style="width:${hp}%"></div>
             </div>
-            <div class="relative rounded-3xl overflow-hidden p-3.5 border-2 border-slate-800 shadow-xl" style="background: radial-gradient(circle at 50% 10%, #4338ca 0%, #1e1b4b 45%, #0f172a 100%);">
-              <div class="absolute top-0 left-1/4 w-2 h-2 rounded-full bg-amber-300 shadow-[0_0_24px_12px_rgba(251,191,36,0.35)]"></div>
-              <div class="absolute top-0 right-1/4 w-2 h-2 rounded-full bg-rose-400 shadow-[0_0_24px_12px_rgba(244,63,94,0.35)]"></div>
-              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 mb-3 relative z-10">
-                <div>
-                  <div class="flex items-center justify-between text-[11px] font-black text-white mb-0.5"><span>👻 Badmosh</span><span>${g.hp.badmosh}</span></div>
-                  <div class="h-3 rounded-full bg-slate-800/90 border border-white/25 overflow-hidden"><div class="h-full bg-gradient-to-r from-lime-400 to-emerald-500 transition-all duration-300" style="width:${g.hp.badmosh}%"></div></div>
-                </div>
-                <div class="text-center px-1.5">
-                  <div class="text-xs font-black text-amber-300 leading-none">VS</div>
-                  <div class="text-[9px] font-bold text-slate-300 mt-0.5">R${g.round || 1}</div>
-                </div>
-                <div>
-                  <div class="flex items-center justify-between text-[11px] font-black text-white mb-0.5"><span>${g.hp.don}</span><span>Chota Don 😎</span></div>
-                  <div class="h-3 rounded-full bg-slate-800/90 border border-white/25 overflow-hidden"><div class="h-full bg-gradient-to-r from-rose-500 to-amber-400 transition-all duration-300 ml-auto" style="width:${g.hp.don}%"></div></div>
-                </div>
-              </div>
-              <div class="relative mx-auto w-48 h-24 flex flex-col items-center justify-end z-10">
-                <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
-                  <path d="M 18 98 A 82 82 0 0 1 56 29" fill="none" stroke="#ef4444" stroke-width="20" stroke-linecap="butt"/>
-                  <path d="M 56 29 A 82 82 0 0 1 82 18" fill="none" stroke="#facc15" stroke-width="20" stroke-linecap="butt"/>
-                  <path d="M 82 18 A 82 82 0 0 1 118 18" fill="none" stroke="#22c55e" stroke-width="24" stroke-linecap="butt"/>
-                  <path d="M 118 18 A 82 82 0 0 1 144 29" fill="none" stroke="#facc15" stroke-width="20" stroke-linecap="butt"/>
-                  <path d="M 144 29 A 82 82 0 0 1 182 98" fill="none" stroke="#ef4444" stroke-width="20" stroke-linecap="butt"/>
-                  <text x="100" y="64" text-anchor="middle" fill="#fff" font-size="18" font-weight="900" id="slapLivePower">${calcDamageFromPos(meterPos).dmg}</text>
-                  <text x="100" y="79" text-anchor="middle" fill="#cbd5e1" font-size="9" font-weight="700">DMG</text>
-                  <g id="slapNeedle" style="transform-origin: 100px 98px; transform: rotate(${-78 + (meterPos / 100) * 156}deg);">
-                    <polygon points="96,98 104,98 100,14" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-                    <circle cx="100" cy="98" r="8" fill="#fbbf24" stroke="#0f172a" stroke-width="2"/>
-                  </g>
-                </svg>
-              </div>
-              <div class="relative mt-1 h-28 flex items-end justify-center gap-6 pb-2 rounded-2xl border border-white/15" style="background: radial-gradient(ellipse at 50% 80%, #92400e 0%, #451a03 55%, #1e293b 100%);">
-                <div class="text-center ${animState.badmosh}">
-                  <img src="${ROLE_AVATARS.badmosh}" alt="Badmosh" class="w-16 h-16 mx-auto rounded-full object-cover ring-2 ring-sky-300 shadow-xl select-none" />
-                  <div class="text-[10px] font-black text-sky-200 mt-0.5">${me === 'badmosh' ? 'YOU' : 'BADMOSH'}</div>
-                </div>
-                <div class="w-16 h-11 rounded-t-md bg-gradient-to-b from-blue-500 to-blue-700 border-2 border-white shadow-lg flex flex-col items-center justify-end pb-1">
-                  <div class="w-full h-1.5 bg-red-500/80 mb-1"></div>
-                  <span class="text-[8px] font-black text-white/90 tracking-wider">RING</span>
-                </div>
-                <div class="text-center ${animState.don}">
-                  <img src="${ROLE_AVATARS.don}" alt="Chota Don" class="w-16 h-16 mx-auto rounded-full object-cover ring-2 ring-pink-300 shadow-xl select-none" />
-                  <div class="text-[10px] font-black text-pink-200 mt-0.5">${me === 'don' ? 'YOU' : 'CHOTA DON'}</div>
-                </div>
-                ${flashText ? `<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none pop-in z-20"><div class="px-3 py-1 rounded-xl bg-amber-400 text-[#1e1b4b] font-black text-lg shadow-2xl border-2 border-white">${escapeHtml(flashText)}</div><div class="text-xs font-black text-white mt-0.5 drop-shadow">${escapeHtml(flashSub)}</div></div>` : ''}
-              </div>
+            <div class="text-[10px] font-black text-[#4a3966] mb-1">${roleName(role)} (${hp} HP)</div>
+            <!-- Head (real face cutout, white bg clean blend) -->
+            <div class="relative z-10 ${snapCls}">
+              <img src="${roleAvatar(role)}" class="w-16 h-16 v13-face-cutout border-2 ${isHit?'border-rose-500':'border-[#1f2937]'}" />
+              ${isHit ? '<div class="absolute -top-3 -right-2 text-2xl v12-spin">💫</div><div class="absolute inset-0 rounded-full bg-rose-500/35 pointer-events-none"></div>' : ''}
             </div>
-            <div class="text-center text-xs font-extrabold text-[#3d2c59]">${escapeHtml(g.lastHit || '')}</div>
-            ${g.winner
-              ? `<div class="text-center space-y-2.5 pop-in"><div class="text-2xl font-black text-amber-600">🏆 K.O.! ${roleEmoji(g.winner)} ${roleName(g.winner)} Jeeta!</div><div class="flex gap-2"><button onclick="openRandomDareModal('${roleEmoji(otherRole(g.winner))} ${roleName(otherRole(g.winner))}')" class="btn-3d btn-peach flex-1 py-3 rounded-2xl text-xs font-extrabold">Loser Dare 😈</button><button onclick="window._slapReset()" class="btn-3d btn-lav flex-1 py-3 rounded-2xl text-xs font-extrabold">Rematch ✋</button></div></div>`
-              : `<button onclick="window._slapNow()" class="btn-3d btn-peach w-full py-4 rounded-2xl font-black text-base tracking-wide" ${g.turn !== me || slapping ? 'disabled' : ''}>${g.turn !== me ? (playMode === 'live' ? `⏳ Waiting for ${roleName(opp)}...` : `${roleName(opp)} winding up...`) : '✋ SLAP NOW! (Green Center = MAX)'}</button>`}
+            <!-- Stick Body SVG -->
+            <svg width="96" height="92" viewBox="-48 0 96 92" class="-mt-1 overflow-visible">
+              <!-- Spine -->
+              <line x1="0" y1="0" x2="0" y2="48" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+              <!-- Legs -->
+              <line x1="0" y1="48" x2="-18" y2="86" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+              <line x1="0" y1="48" x2="18" y2="86" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+              <!-- Back arm -->
+              <line x1="0" y1="12" x2="${isLeft?-24:24}" y2="34" stroke="#1f2937" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Slapping arm (animated!) -->
+              <g transform="translate(0, 12)">
+                <g class="${swingCls}">
+                  <line x1="0" y1="0" x2="${isLeft?36:-36}" y2="12" stroke="#1f2937" stroke-width="5" stroke-linecap="round"/>
+                  <text x="${isLeft?38:-38}" y="18" font-size="22" text-anchor="middle" ${!isLeft?'transform="scale(-1,1) translate('+((isLeft?38:-38)*-2)+',0)"':''}>✋</text>
+                </g>
+              </g>
+            </svg>
           </div>`;
       }
-      window._slapNow = slapNow; window._slapReset = resetSlap; activeGameRenderFn = draw; draw(); startMeterLoop();
+      function draw() {
+        if (activeGameId !== 'slap') { stopMeter(); return; }
+        const g = getGame();
+        const rage = Math.min(g.hp.badmosh, g.hp.don) < 35 && !g.winner;
+        area.innerHTML = `
+          <div class="space-y-4 text-center max-w-md mx-auto w-full ${shakeOn?'v12-shake':''}">
+            <div class="flex items-center justify-between text-[11px] font-extrabold">
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Round ${g.round}</span>
+              ${rage ? '<span class="px-2.5 py-1 rounded-full bg-rose-500 text-white animate-pulse">🔥 RAGE MODE</span>' : ''}
+              <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">${g.turn===me?'Your Turn':'Rival Turn'}</span>
+            </div>
+            <div class="relative rounded-3xl bg-white border-2 border-gray-200 shadow-lg py-6 px-2 flex items-end justify-around overflow-hidden min-h-[250px]">
+              ${stickFighter('badmosh', 'left')}
+              <span class="text-xl font-black text-rose-500 mb-14">VS</span>
+              ${stickFighter('don', 'right')}
+              ${floatPop ? `<div class="pointer-events-none absolute top-3 left-1/2 text-xs font-black px-3 py-1 rounded-full bg-rose-600 text-white shadow v12-float-pop">${floatPop}</div>` : ''}
+            </div>
+            <div class="text-xs font-extrabold text-[#4a3966] min-h-[20px]">${g.lastHit}</div>
+            ${!g.winner ? `
+              <div class="relative h-8 rounded-full overflow-hidden border-2 border-white shadow-inner" style="background:linear-gradient(90deg,#ef4444 0%,#f59e0b 28%,#22c55e 43%,#22c55e 57%,#f59e0b 72%,#ef4444 100%)">
+                <div id="slapNeedle" class="absolute top-0 bottom-0 w-2 bg-white shadow-md rounded-full -ml-1" style="left:${meterPos}%"></div>
+              </div>
+              <button type="button" onclick="window._slapNow()" ${g.turn!==me?'disabled':''} class="w-full py-3.5 rounded-2xl font-black text-base text-white shadow-xl active:scale-95 transition ${g.turn!==me?'bg-gray-300':'bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500'}">
+                ${g.turn!==me ? `⏳ ${roleName(opp)} ki baari...` : '✋ SLAP NOW! (Green = MAX)'}
+              </button>
+            ` : `
+              <div class="p-3 rounded-2xl bg-emerald-100 text-emerald-800 font-black">🏆 ${roleName(g.winner)} JEET GAYA! 🔥</div>
+              <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 text-xs font-extrabold text-rose-700">
+                🎭 DARE for ${roleName(otherRole(g.winner))}: <span id="slapDareTxt">${g.dare || pickRandomDare()}</span>
+              </div>
+              <div class="flex gap-2 justify-center">
+                <button type="button" onclick="window._slapNewDare()" class="btn-soft px-4 py-2 text-xs font-black">🎲 New Dare</button>
+                <button type="button" onclick="window._slapReset()" class="btn-primary px-6 py-2.5 text-sm">🔄 Rematch!</button>
+              </div>
+            `}
+          </div>`;
+      }
+      window._slapNewDare = () => { const g=getGame(); g.dare=pickRandomDare(); commit(g); playSfx('tap'); draw(); }; window._slapNow = slapNow; window._slapReset = resetSlap; activeGameRenderFn = draw; draw(); startMeterLoop();
+    }
+
+    // === NEW GAME 10: TICKING BOMB RAPID-FIRE (💣 — READY CHECK + 2-OPT PICK + UNLIMITED NO-REPEAT + FULL ANSWER LIST!) ===
+    function renderTickingBomb(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      const BASE_DECK = [
+        { q: "Subah kya choose karega?", a: "☕ Chai", b: "🥤 Cold Coffee" },
+        { q: "Raat 2 baje bhookh lage toh?", a: "🍜 Maggi", b: "🍕 Pizza" },
+        { q: "Pyaar ya Paisa?", a: "💸 Paisa", b: "❤️ Pyaar" },
+        { q: "Mountain trip ya Beach?", a: "⛰️ Pahad", b: "🏖️ Beach" },
+        { q: "Movie kiske saath?", a: "👯 Bestie", b: "🍿 Akele" },
+        { q: "Sabse khatarnak?", a: "🩴 Mummy ki Chappal", b: "📵 No WiFi" },
+        { q: "Best superpower?", a: "🕊️ Udna", b: "👻 Invisible" },
+        { q: "Garmi me kya?", a: "❄️ Full AC", b: "🍦 Ice Cream" },
+        { q: "Shaadi me pehle kya?", a: "🍛 Khana", b: "💃 DJ Dance" },
+        { q: "Exam night plan?", a: "📚 All-nighter", b: "😴 So ja bhai" },
+        { q: "Phone battery 1% pe?", a: "💬 Last Reply", b: "📸 Selfie" },
+        { q: "Mummy ke daant se bachne ke liye?", a: "🥺 Cute Face", b: "🏃 Bhaag le" },
+        { q: "Sunday mood?", a: "🛏️ Full Neend", b: "🛵 Ghoomna" },
+        { q: "Best snack?", a: "🥟 Momos", b: "🍟 Fries" },
+        { q: "Message seen karke?", a: "⚡ Instant Reply", b: "👀 2 ghante baad" },
+        { q: "Horror movie me?", a: "😱 Aankh band", b: "😂 Hasna" },
+        { q: "Free me kya chahiye?", a: "📶 Unlimited Data", b: "🍔 Unlimited Food" },
+        { q: "Sabse bada jhooth?", a: "2 min me aaya", b: "Kal se padhai" },
+        { q: "Kaun zyada late?", a: "Badmosh", b: "Chota Don" },
+        { q: "Reels ya YouTube?", a: "📱 Reels", b: "▶️ YouTube" },
+        { q: "Birthday pe kya?", a: "🎂 Cake face", b: "🎁 Cash gift" },
+        { q: "Rainy day special?", a: "🧅 Pakode", b: "☕ Kadak Chai" },
+        { q: "Crush ka message aaya toh?", a: "😌 Cool reply", b: "🤸 Naachna" },
+        { q: "Fav timepass?", a: "🎵 Gaane", b: "🤣 Gossip" },
+        { q: "Subah ka dushman?", a: "⏰ Alarm", b: "🛁 Thanda paani" },
+        { q: "Kaun zyada dramebaaz?", a: "Badmosh", b: "Chota Don" },
+        { q: "Online shopping?", a: "👟 Shoes/Kapde", b: "🎧 Gadgets" },
+        { q: "Sweets me king?", a: "🍮 Gulab Jamun", b: "🍡 Rasgulla" },
+        { q: "Fast food king?", a: "🍔 Burger", b: "🌮 Roll/Shawarma" },
+        { q: "Trip pe bhool jao toh?", a: "🔌 Charger", b: "👛 Wallet" },
+        { q: "Pehle kya bachao?", a: "📱 Phone", b: "👯 Bestie" },
+        { q: "Night owl ya Morning?", a: "🦉 Raat wala", b: "🐓 Subah wala" },
+        { q: "Best movie genre?", a: "😂 Comedy", b: "💥 Action" },
+        { q: "Kaun zyada kanjoos?", a: "Badmosh", b: "Chota Don" },
+        { q: "Roadtrip music?", a: "🎤 Punjabi", b: "💘 Romantic" },
+        { q: "Teacher ne pakda toh?", a: "😅 Sorry ma'am", b: "🤝 Dost pe daal" },
+        { q: "Dream bike ya car?", a: "🏍️ Superbike", b: "🏎️ Sports Car" },
+        { q: "Party mode?", a: "🎉 Full Loud", b: "🛋️ Chill House" },
+        { q: "Thand me kya?", a: "🧣 Rajai", b: "🔥 Bonfire" },
+        { q: "Life hack?", a: "😎 Jugad", b: "🧠 Mehnat" },
+        { q: "Bestie ko gift?", a: "🍫 Chocolate", b: "😂 Funny Meme" },
+        { q: "Cricket ya Football?", a: "🏏 Cricket", b: "⚽ Football" },
+        { q: "Morning drink?", a: "💧 Paani", b: "☕ Chai" },
+        { q: "Silent treatment ya fight?", a: "😤 Sidha Fight", b: "🤐 Silent" },
+        { q: "Selfie angle?", a: "😜 Funny Face", b: "✨ Aesthetic" },
+        { q: "Gym ya Sofa?", a: "🏋️ Gym", b: "🛋️ Sofa" },
+        { q: "Hostel/Ghar khana?", a: "🍲 Maa ke haath ka", b: "🥡 Online Order" },
+        { q: "Kaun pehle sota hai?", a: "Badmosh", b: "Chota Don" },
+        { q: "1 crore mile toh?", a: "✈️ World Tour", b: "🏠 Dream House" },
+        { q: "Bestie fight resolve?", a: "🍕 Khana khila ke", b: "😂 Meme bhej ke" }
+      ];
+      // Dynamic unlimited mashup generator if user ever exhausts all 50!
+      const UNLIMITED_PAIRS = [
+        ["Dosa","Chole Bhature"], ["Panipuri","Bhel"], ["Samosa","Kachori"], ["Lassi","Milkshake"],
+        ["Instagram","WhatsApp"], ["Laptop","Tablet"], ["Goa","Manali"], ["Jaipur","Udaipur"],
+        ["Cats","Dogs"], ["Batman","Spider-Man"], ["Iron Man","Thor"], ["Blue","Black"]
+      ];
+      let usedIdx = new Set();
+      function nextQuestion() {
+        if (usedIdx.size >= BASE_DECK.length) {
+          const pair = UNLIMITED_PAIRS[Math.floor(Math.random() * UNLIMITED_PAIRS.length)];
+          return { q: `Rapid Pick #${history.length + 1}!`, a: pair[0], b: pair[1] };
+        }
+        let idx = Math.floor(Math.random() * BASE_DECK.length);
+        let guard = 0;
+        while (usedIdx.has(idx) && guard < 120) { idx = Math.floor(Math.random() * BASE_DECK.length); guard++; }
+        usedIdx.add(idx);
+        return BASE_DECK[idx];
+      }
+
+      let phase = 'lobby'; // 'lobby' | 'countdown' | 'play' | 'boom'
+      let myReady = false, oppReady = playMode === 'bot';
+      let cdNum = 3, holder = me, timeLeft = 0, currentQ = null;
+      let history = []; // [{ q, who, choice }]
+      let dare = '', tickTimer = null, cdTimer = null;
+
+      function stopAll() {
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+      }
+      function startCountdown() {
+        stopAll();
+        phase = 'countdown'; cdNum = 3;
+        playCountdownBeep(false); draw();
+        cdTimer = setInterval(() => {
+          if (activeGameId !== 'bomb') { stopAll(); return; }
+          cdNum--;
+          if (cdNum <= 0) {
+            clearInterval(cdTimer); cdTimer = null;
+            playCountdownBeep(true);
+            beginRound();
+          } else { playCountdownBeep(false); draw(); }
+        }, 850);
+        activeIntervals.push(cdTimer);
+      }
+      function beginRound() {
+        phase = 'play'; holder = me; history = []; dare = '';
+        timeLeft = 10 + Math.floor(Math.random() * 10); // 10–19s rapid fire!
+        currentQ = nextQuestion();
+        playVoiceClip('roast_bacchke');
+        tickTimer = setInterval(() => {
+          if (activeGameId !== 'bomb') { stopAll(); return; }
+          timeLeft--;
+          playTickSfx(timeLeft <= 4);
+          if (timeLeft <= 0) {
+            stopAll(); phase = 'boom'; dare = pickRandomDare();
+            if (playMode === 'live') awardWin(otherRole(holder), 'Ticking Bomb', 10, `Boom on ${roleName(holder)}!`, `bomb-${Date.now()}`);
+            playVoiceClip('roast_haar');
+            confettiBurst(40);
+          }
+          draw();
+        }, 1000);
+        activeIntervals.push(tickTimer);
+        draw();
+      }
+      function scheduleBotPick() {
+        if (playMode !== 'bot' || phase !== 'play' || holder === me) return;
+        const bt = setTimeout(() => {
+          if (activeGameId !== 'bomb' || phase !== 'play' || holder === me || !currentQ) return;
+          const pick = Math.random() < 0.5 ? currentQ.a : currentQ.b;
+          pickOption(pick);
+        }, 1200 + Math.floor(Math.random() * 800));
+        activeIntervals.push(bt);
+      }
+      function pickOption(choiceLabel) {
+        if (phase !== 'play' || !currentQ) return;
+        history.push({ q: currentQ.q, who: holder, choice: choiceLabel });
+        holder = otherRole(holder);
+        currentQ = nextQuestion();
+        if (playMode === 'live') {
+          state.liveGames.bomb = { phase, holder, currentQ, history, timeLeft, dare };
+          saveState();
+        }
+        playSfx('tap'); draw();
+        scheduleBotPick();
+      }
+      function draw() {
+        if (activeGameId !== 'bomb') { stopAll(); return; }
+        const danger = phase === 'play' && timeLeft <= 3;
+        area.innerHTML = `
+          <div class="text-center space-y-3 max-w-md mx-auto w-full ${danger?'v12-shake':''}">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-700">Answered: ${history.length}</span>
+              <span class="px-3 py-1 rounded-full ${danger?'bg-rose-500 text-white animate-pulse':'bg-amber-100 text-amber-800'}">${phase==='play'?(danger?'⚠️ DANGER!':'🔥 FUSE LIVE'):phase==='boom'?'💥 BOOM!':'💣 RAPID FIRE'}</span>
+            </div>
+
+            ${phase === 'lobby' ? `
+              <div class="glass-card p-5 space-y-3">
+                <div class="text-6xl">💣</div>
+                <div class="font-black text-base text-[#4a3966]">Rapid-Fire Bomb Pass!</div>
+                <div class="text-xs text-[#6f5e88]">Jaldi option choose karo aur bomb pass karo! Aakhir me full answer list milegi!</div>
+                <div class="flex items-center justify-around text-xs font-black pt-1">
+                  <span class="px-3 py-1.5 rounded-full ${myReady?'bg-emerald-100 text-emerald-700':'bg-gray-100 text-gray-500'}">${roleName(me)}: ${myReady?'READY ✅':'NOT READY'}</span>
+                  <span class="px-3 py-1.5 rounded-full ${oppReady?'bg-emerald-100 text-emerald-700':'bg-gray-100 text-gray-500'}">${roleName(opp)}: ${oppReady?'READY ✅':'WAIT...'}</span>
+                </div>
+                <div class="flex gap-2 justify-center">
+                  <button type="button" onclick="window._bombReady(true)" class="px-6 py-2.5 rounded-full bg-emerald-500 text-white font-black text-sm shadow active:scale-95">✅ READY!</button>
+                  <button type="button" onclick="window._bombReady(false)" class="px-5 py-2.5 rounded-full bg-gray-200 text-gray-700 font-black text-sm active:scale-95">Not Ready</button>
+                </div>
+              </div>
+            ` : phase === 'countdown' ? `
+              <div class="py-14">
+                <div class="text-8xl font-black text-rose-500 animate-bounce">${cdNum}</div>
+                <div class="text-sm font-black text-[#4a3966] mt-2">Bomb Lit Ho Raha Hai! 💣</div>
+              </div>
+            ` : phase === 'play' ? `
+              <div class="glass-card p-5 bg-gradient-to-br ${danger?'from-red-100 to-orange-100':'from-orange-50 to-amber-50'} space-y-3">
+                <div class="text-6xl v12-bomb-pulse">💣</div>
+                ${holder === me ? `
+                  <div class="text-sm font-black text-rose-600">🔥 TERI TURN HAI — FAST PICK!</div>
+                  <div class="text-base font-black text-[#3b2859] bg-white/90 rounded-2xl px-3 py-2 shadow-sm">${currentQ.q}</div>
+                  <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button type="button" onclick="window._bombPick('a')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-500 text-white font-black text-sm shadow-lg active:scale-95 transition">${currentQ.a}</button>
+                    <button type="button" onclick="window._bombPick('b')" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-pink-500 to-rose-500 text-white font-black text-sm shadow-lg active:scale-95 transition">${currentQ.b}</button>
+                  </div>
+                ` : `
+                  <div class="text-sm font-black text-[#4a3966]">⏳ ${roleEmoji(holder)} ${roleName(holder)} ke paas bomb hai!</div>
+                  <div class="text-xs font-bold text-[#6f5e88] bg-white/80 rounded-2xl px-4 py-3">${playMode==='bot' ? `${roleName(holder)} soch raha hai...` : `Sirf ${roleName(holder)} ke phone pe options dikhenge!`}</div>
+                `}
+              </div>
+            ` : `
+              <div class="glass-card p-4 bg-gradient-to-br from-rose-100 to-amber-50 space-y-2.5">
+                <div class="text-5xl">💥</div>
+                <div class="text-base font-black text-rose-700">${roleName(holder)} ke haath me phat gaya! 🏆 ${roleName(otherRole(holder))} WINS!</div>
+                <div class="p-2.5 rounded-2xl bg-white/95 border border-rose-200 text-xs font-extrabold text-rose-700">🎭 DARE for ${roleName(holder)}: ${dare}</div>
+                <div class="text-left max-h-48 overflow-y-auto bg-white/90 rounded-2xl p-2.5 space-y-1.5 border border-gray-200">
+                  <div class="text-[11px] font-black text-[#4a3966] uppercase tracking-wider mb-1">📋 Kisne Kya Pick Kiya (${history.length})</div>
+                  ${history.length ? history.map((h, i) => `
+                    <div class="text-[11px] flex items-start justify-between gap-2 border-b border-gray-100 pb-1">
+                      <span class="text-gray-600 font-semibold">${i+1}. ${h.q}</span>
+                      <span class="font-black ${h.who==='badmosh'?'text-purple-700':'text-pink-600'} whitespace-nowrap">${roleName(h.who)}: ${h.choice}</span>
+                    </div>`).join('') : '<div class="text-xs text-gray-400 text-center py-2">Koi answer nahi diya! 😂</div>'}
+                </div>
+              </div>
+              <button type="button" onclick="window._bombReset()" class="btn-primary px-8 py-3 text-sm font-black">🔄 Play Again!</button>
+            `}
+          </div>`;
+      }
+      window._bombReady = (isR) => {
+        myReady = isR;
+        if (playMode === 'bot' || isR) oppReady = true;
+        playSfx('tap'); draw();
+        if (myReady && oppReady) setTimeout(() => { if (activeGameId === 'bomb' && phase === 'lobby') startCountdown(); }, 300);
+      };
+      window._bombPick = (which) => { if (currentQ) pickOption(which === 'a' ? currentQ.a : currentQ.b); };
+      window._bombReset = () => { stopAll(); phase = 'lobby'; myReady = false; oppReady = playMode === 'bot'; history = []; dare = ''; draw(); };
+      activeGameRenderFn = draw; draw();
+    }
+
+    // === NEW GAME 12: KNIFE MASTER v17 (6 FOOD TARGETS + SAME-STAGE RETRY + 1m -/+ 5s LIVE STAGE RACE!) ===
+    function renderFruitKnifeMaster(area) {
+      const me = loggedRole || 'badmosh', opp = otherRole(me);
+      const W = 320, H = 480, CX = 160, CY = 185, R = 64;
+      const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+      const TARGET_NAMES = ['Wood Log', 'Watermelon', 'Cheese Wheel', 'Pizza', 'Lemon', 'Donut'];
+
+      let durationSec = 60, timeLeft = 60, raceRunning = false, raceOver = false;
+      let timerId = null, rivalTimerId = null;
+      let stage = 1, myCleared = 0, oppCleared = 0, score = 0;
+      let applesTotal = Number(localStorage.getItem('bd_knifehit_apples') || 0);
+      let bestScore = Number(localStorage.getItem('bd_knifehit_best') || 0);
+      let knivesTotal = 7, knivesLeft = 7;
+      let logAngle = 0, logSpeed = 0.032, logRecoil = 0, spinPhase = 0;
+      let stuckKnives = [], apples = [], flyingKnife = null, fallingKnife = null;
+      let particles = [], shatterChunks = null, popups = [];
+      let stateMode = 'lobby'; // 'lobby' | 'play' | 'clear' | 'over' | 'timeup'
+      let raf = null;
+
+      function stopTimers() {
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        if (rivalTimerId) { clearInterval(rivalTimerId); rivalTimerId = null; }
+      }
+      function stop() {
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+        stopTimers();
+      }
+      function fmtTime(sec) {
+        const s = Math.max(0, sec);
+        return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+      }
+      function updateHudBar() {
+        const myS = document.getElementById('fkMySc');
+        const opS = document.getElementById('fkOppSc');
+        const tmE = document.getElementById('fkTimerHud');
+        const bsE = document.getElementById('fkBestHud');
+        if (myS) myS.textContent = `Stg ${myCleared}`;
+        if (opS) opS.textContent = `Stg ${oppCleared}`;
+        if (tmE) tmE.textContent = fmtTime(timeLeft);
+        if (bsE) bsE.textContent = String(bestScore);
+      }
+      function setupStage(stg) {
+        stage = stg;
+        knivesTotal = Math.min(10, 5 + Math.floor(stg * 0.7));
+        knivesLeft = knivesTotal;
+        stuckKnives = []; apples = []; flyingKnife = null; fallingKnife = null;
+        shatterChunks = null; logRecoil = 0; spinPhase = 0;
+        if (raceRunning && !raceOver) stateMode = 'play';
+        const preCount = stg === 1 ? 0 : Math.min(4, Math.floor((stg + 1) / 2));
+        for (let i = 0; i < preCount; i++) {
+          stuckKnives.push({ angle: (Math.PI * 2 * i) / Math.max(1, preCount) + Math.random() * 0.3, pre: true });
+        }
+        const appleCount = stg % 5 === 0 ? 2 : (Math.random() < 0.8 ? 1 : 2);
+        for (let i = 0; i < appleCount; i++) {
+          for (let tries = 0; tries < 20; tries++) {
+            const a = Math.random() * Math.PI * 2;
+            const badK = stuckKnives.some(k => Math.abs(Math.atan2(Math.sin(k.angle - a), Math.cos(k.angle - a))) < 0.42);
+            const badA = apples.some(ap => Math.abs(Math.atan2(Math.sin(ap.angle - a), Math.cos(ap.angle - a))) < 0.5);
+            if (!badK && !badA) { apples.push({ angle: a }); break; }
+          }
+        }
+      }
+
+      // 6 Custom Vector Food Targets (new food on EVERY stage!)
+      function drawFoodTarget(ctx, x, y, r, angle, stg) {
+        const theme = (stg - 1) % 6;
+        ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+        ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+        if (theme === 0) {
+          // 0: Classic Golden Wood Log
+          ctx.fillStyle = '#8b4a24'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.strokeStyle = '#5c2d14'; ctx.lineWidth = 3; ctx.stroke();
+          const grd = ctx.createRadialGradient(-4, -4, 4, 0, 0, r - 6);
+          grd.addColorStop(0, '#fff29c'); grd.addColorStop(0.55, '#ffd75e'); grd.addColorStop(1, '#e6a83a');
+          ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(0, 0, r - 7, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = 'rgba(180,115,35,0.52)'; ctx.lineWidth = 3.2;
+          [r-14, r-23, r-32, r-41, r-50].forEach((rr, idx) => {
+            if (rr <= 3) return;
+            ctx.beginPath();
+            for (let a = 0; a <= Math.PI*2+0.2; a += 0.28) {
+              const wob = Math.sin(a*3 + idx*1.4)*2.2;
+              const px = Math.cos(a)*(rr+wob), py = Math.sin(a)*(rr+wob);
+              if (a===0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath(); ctx.stroke();
+          });
+        } else if (theme === 1) {
+          // 1: Juicy Watermelon
+          ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(0, 0, r - 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, r - 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1f2937';
+          for (let i = 0; i < 10; i++) {
+            const a = (Math.PI*2*i)/10;
+            ctx.beginPath(); ctx.ellipse(Math.cos(a)*32, Math.sin(a)*32, 3, 5, a, 0, Math.PI*2); ctx.fill();
+          }
+        } else if (theme === 2) {
+          // 2: Swiss Cheese Wheel
+          ctx.fillStyle = '#eab308'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, r - 7, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#ca8a04';
+          [[-22,-18,10],[22,-12,8],[8,24,11],[-18,22,7],[0,-2,9]].forEach(([hx,hy,hr]) => {
+            ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (theme === 3) {
+          // 3: Pepperoni Pizza
+          ctx.fillStyle = '#d97706'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, 0, r - 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, r - 12, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#b91c1c';
+          [[-24,-14],[20,-20],[22,18],[-18,24],[0,0]].forEach(([px,py]) => {
+            ctx.beginPath(); ctx.arc(px, py, 9, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (theme === 4) {
+          // 4: Fresh Lemon Wheel
+          ctx.fillStyle = '#ca8a04'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#fef9c3'; ctx.beginPath(); ctx.arc(0, 0, r - 6, 0, Math.PI * 2); ctx.fill();
+          for (let i = 0; i < 8; i++) {
+            const a1 = (Math.PI*2*i)/8 + 0.08, a2 = (Math.PI*2*(i+1))/8 - 0.08;
+            ctx.fillStyle = '#facc15';
+            ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,r-11,a1,a2); ctx.closePath(); ctx.fill();
+          }
+        } else {
+          // 5: Choco Sprinkle Donut
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowColor = 'transparent';
+          ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.arc(0, 0, r - 8, 0, Math.PI * 2); ctx.fill();
+          const cols = ['#f472b6','#38bdf8','#facc15','#4ade80','#fb7185'];
+          for (let i = 0; i < 16; i++) {
+            const a = (Math.PI*2*i)/16, rr = 34 + (i%2)*10;
+            ctx.fillStyle = cols[i%cols.length];
+            ctx.beginPath(); ctx.roundRect(Math.cos(a)*rr-3, Math.sin(a)*rr-2, 7, 4, 2); ctx.fill();
+          }
+          ctx.fillStyle = '#07242a'; ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawKnifeVector(ctx, scale = 1) {
+        ctx.save(); ctx.scale(scale, scale);
+        ctx.fillStyle = '#e5ecef'; ctx.beginPath(); ctx.roundRect(-5, 36, 10, 4, 2); ctx.fill();
+        ctx.fillStyle = '#d95724'; ctx.beginPath(); ctx.roundRect(-5.5, 10, 11, 27, 2); ctx.fill();
+        ctx.fillStyle = '#8f2d0f'; for (let y = 14; y <= 31; y += 5.5) ctx.fillRect(-5.5, y, 11, 2.2);
+        ctx.fillStyle = 'rgba(255,210,160,0.35)'; ctx.fillRect(-3.8, 11, 2.2, 24);
+        ctx.fillStyle = '#f2b738'; ctx.beginPath(); ctx.roundRect(-10, 6, 20, 4.8, 2); ctx.fill();
+        ctx.fillStyle = '#c47b16'; ctx.fillRect(-10, 9.2, 20, 1.6);
+        ctx.beginPath(); ctx.moveTo(-4.8, 6); ctx.lineTo(-4.8, -22); ctx.lineTo(0, -37); ctx.lineTo(0, 6); ctx.closePath();
+        ctx.fillStyle = '#eef4f7'; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 6); ctx.lineTo(0, -37); ctx.lineTo(4.8, -22); ctx.lineTo(4.8, 6); ctx.closePath();
+        ctx.fillStyle = '#9db2be'; ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(-3, -18, 1.2, 22);
+        ctx.restore();
+      }
+
+      function drawAppleVector(ctx, x, y, angle) {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+        ctx.strokeStyle = '#6b3e1f'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, -8); ctx.quadraticCurveTo(2, -16, 4, -18); ctx.stroke();
+        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.ellipse(7, -14, 6, 3, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#ef233c';
+        ctx.beginPath(); ctx.arc(-4.5, -1, 8.2, 0, Math.PI * 2); ctx.arc(4.5, -1, 8.2, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, 2, 9.2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.48)'; ctx.beginPath(); ctx.ellipse(-5.5, -4, 2.5, 4.5, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
+      function spawnWoodChips(x, y) {
+        for (let i = 0; i < 8; i++) {
+          particles.push({ x, y, vx:(Math.random()-0.5)*6, vy:Math.random()*4+1, size:3+Math.random()*4, color:Math.random()<0.5?'#ffd75e':'#8b4a24', life:24, rot:Math.random()*6 });
+        }
+      }
+      function spawnAppleSplit(x, y) {
+        for (let i = 0; i < 10; i++) {
+          particles.push({ x, y, vx:(Math.random()-0.5)*8, vy:-2+Math.random()*5, size:3.5+Math.random()*4, color:i<6?'#ef233c':'#fef3c7', life:32, rot:Math.random()*6 });
+        }
+        popups.push({ x, y: y - 10, text: '+2 🍎', color: '#fde047', life: 42 });
+      }
+      function triggerShatter() {
+        shatterChunks = [0,1,2,3].map(q => ({ x:CX, y:CY, vx:(q===0||q===3?-1:1)*(2.6+Math.random()*2.2), vy:(q<2?-1:1)*(1.8+Math.random()*1.8)-2, rot:0, vrot:(Math.random()-0.5)*0.25, q }));
+        spawnWoodChips(CX, CY);
+        playKoBellSfx();
+        playWinVoice(me);
+        if (typeof boomConfetti === 'function') boomConfetti();
+      }
+      function throwKnife() {
+        if (stateMode !== 'play' || flyingKnife || knivesLeft <= 0) return;
+        flyingKnife = { y: H - 82 };
+        playSfx('tap');
+      }
+
+      function drawBackground(ctx) {
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#0a3338'); bg.addColorStop(0.55, '#07242a'); bg.addColorStop(1, '#04131b');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = 'rgba(255,255,255,0.025)';
+        for (let x = 18; x < W; x += 42) ctx.fillRect(x, 0, 12, H);
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
+        for (let x = 0; x < W; x += 64) ctx.fillRect(x, 0, 10, H);
+      }
+      function drawHud(ctx) {
+        ctx.fillStyle = '#fbbf24'; ctx.font = '900 22px system-ui, sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(String(score), 16, 26);
+        ctx.textAlign = 'right'; ctx.fillText(String(applesTotal), W - 36, 26);
+        drawAppleVector(ctx, W - 20, 26, 0);
+        const dotIdx = (stage - 1) % 5;
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath(); ctx.arc(CX - 34 + i * 16, 20, 4, 0, Math.PI * 2);
+          ctx.fillStyle = i <= dotIdx ? '#fbbf24' : '#e2e8f0'; ctx.fill();
+        }
+        ctx.font = '14px serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = stage % 5 === 0 ? '#fbbf24' : '#cbd5e1'; ctx.fillText('⚔', CX + 34, 21);
+        const stgLabel = ROMAN[stage] || String(stage);
+        const foodName = TARGET_NAMES[(stage - 1) % 6];
+        ctx.fillStyle = '#f59e0b'; ctx.font = '800 15px system-ui, sans-serif';
+        ctx.fillText(`Stage ${stgLabel} • ${foodName}`, CX, 42);
+        const startY = H - 36;
+        for (let i = 0; i < knivesTotal; i++) {
+          const y = startY - i * 14, remaining = i < knivesLeft;
+          ctx.save(); ctx.translate(22, y); ctx.rotate(-0.85);
+          ctx.globalAlpha = remaining ? 0.95 : 0.22;
+          ctx.fillStyle = remaining ? '#f8fafc' : '#020617';
+          ctx.beginPath(); ctx.moveTo(-2,6); ctx.lineTo(-2,-6); ctx.lineTo(0,-10); ctx.lineTo(2,-6); ctx.lineTo(2,6); ctx.closePath(); ctx.fill();
+          ctx.fillRect(-4, 2, 8, 2); ctx.restore();
+        }
+      }
+
+      function showRetryOverlay() {
+        const ov = document.getElementById('fkOverlay'); if (!ov) return;
+        ov.style.display = 'flex';
+        ov.innerHTML = `
+          <div class="text-5xl mb-1">⚔️</div>
+          <div class="text-xl font-black text-amber-300">Stage ${stage} Missed!</div>
+          <div class="text-xs font-bold text-white/80 my-1">Isi stage se dubara try karo!</div>
+          <button type="button" onclick="window._fkRetrySame()" class="mt-2 px-7 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-[#2b1100] font-black text-sm shadow-xl active:scale-95">🔄 Retry Stage ${stage}</button>
+        `;
+      }
+
+      function showTimeUpOverlay() {
+        const ov = document.getElementById('fkOverlay'); if (!ov) return;
+        const winner = myCleared > oppCleared ? me : (oppCleared > myCleared ? opp : 'tie');
+        const loser = winner === 'tie' ? null : otherRole(winner);
+        if (winner !== 'tie' && playMode === 'live') awardWin(winner, 'Knife Master', 10, `${myCleared} vs ${oppCleared} stages`, `fk-${Date.now()}`);
+        if (winner === me) playWinVoice(me); else playRandomVoice(['roast_haar', 'roast_easy']);
+        ov.style.display = 'flex';
+        ov.innerHTML = `
+          <div class="bg-white rounded-3xl p-5 shadow-2xl max-w-[270px] w-full text-center space-y-3">
+            <div class="text-4xl">${winner==='tie'?'🤝':'🏆'}</div>
+            <div class="text-lg font-black text-slate-900">${winner==='tie'?'STAGE TIE!':`${roleName(winner)} WINS!`}</div>
+            <div class="flex justify-center gap-2 text-xs font-black">
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-700">${roleName(me)}: ${myCleared} Stg</span>
+              <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-600">${roleName(opp)}: ${oppCleared} Stg</span>
+            </div>
+            ${loser ? `<div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-200 text-[11px] font-extrabold text-rose-700">🎭 DARE for ${roleName(loser)}: ${pickRandomDare()}</div>` : ''}
+            <button type="button" onclick="window._fkNewRace()" class="w-full py-2.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-black text-sm shadow active:scale-95">⚔️ Race Again!</button>
+          </div>`;
+      }
+
+      function startRace() {
+        stopTimers();
+        raceRunning = true; raceOver = false; timeLeft = durationSec;
+        stage = 1; myCleared = 0; oppCleared = 0; score = 0;
+        const ov = document.getElementById('fkOverlay'); if (ov) ov.style.display = 'none';
+        setupStage(1);
+        updateHudBar();
+        playVoiceClip('roast_bacchke');
+        timerId = setInterval(() => {
+          if (activeGameId !== 'fruitknife') { stop(); return; }
+          timeLeft--;
+          updateHudBar();
+          if (timeLeft <= 0) {
+            stopTimers(); raceRunning = false; raceOver = true; stateMode = 'timeup';
+            showTimeUpOverlay();
+          }
+        }, 1000);
+        rivalTimerId = setInterval(() => {
+          if (activeGameId !== 'fruitknife' || !raceRunning || raceOver) return;
+          if (Math.random() < 0.24) { oppCleared++; updateHudBar(); }
+        }, 2800);
+        activeIntervals.push(timerId, rivalTimerId);
+      }
+
+      function loop() {
+        if (activeGameId !== 'fruitknife') { stop(); return; }
+        const cv = document.getElementById('fkCanvas'); if (!cv) { stop(); return; }
+        const ctx = cv.getContext('2d');
+        drawBackground(ctx);
+        spinPhase += 0.022;
+        if (stateMode === 'play') {
+          logSpeed = stage >= 4 ? Math.sin(spinPhase * 0.9) * (0.046 + Math.min(0.024, stage * 0.003))
+            : stage >= 2 ? 0.032 + Math.sin(spinPhase) * 0.017 : 0.030;
+          logAngle += logSpeed;
+        }
+        if (logRecoil > 0) logRecoil *= 0.78;
+        const drawCY = CY - logRecoil;
+
+        if (!shatterChunks) {
+          stuckKnives.forEach(k => {
+            const a = k.angle + logAngle;
+            ctx.save(); ctx.translate(CX + Math.cos(a)*(R+22), drawCY + Math.sin(a)*(R+22));
+            ctx.rotate(a - Math.PI/2); drawKnifeVector(ctx, 0.88); ctx.restore();
+          });
+          apples.forEach(ap => {
+            const a = ap.angle + logAngle;
+            drawAppleVector(ctx, CX + Math.cos(a)*(R+10), drawCY + Math.sin(a)*(R+10), a + Math.PI/2);
+          });
+          drawFoodTarget(ctx, CX, drawCY, R, logAngle, stage);
+        } else {
+          shatterChunks.forEach(ch => {
+            ch.x += ch.vx; ch.y += ch.vy; ch.vy += 0.25; ch.rot += ch.vrot;
+            ctx.save(); ctx.translate(ch.x, ch.y); ctx.rotate(ch.rot);
+            ctx.fillStyle = '#ffd75e'; ctx.strokeStyle = '#8b4a24'; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(0,0); ctx.arc(0,0,R*0.78, ch.q*Math.PI/2, (ch.q+1)*Math.PI/2);
+            ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+          });
+        }
+
+        if (flyingKnife && stateMode === 'play') {
+          flyingKnife.y -= 34;
+          ctx.save(); ctx.translate(CX, flyingKnife.y); drawKnifeVector(ctx, 0.95); ctx.restore();
+          if (flyingKnife.y <= drawCY + R + 16) {
+            const hitAngle = (Math.PI / 2 - logAngle) % (Math.PI * 2);
+            const norm = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+            if (stuckKnives.some(k => Math.abs(norm(k.angle - hitAngle)) < 0.28)) {
+              playClangSfx();
+              fallingKnife = { x:CX, y:flyingKnife.y, vx:(Math.random()<0.5?-3.5:3.5), vy:3.5, rot:0, vrot:0.35 };
+              flyingKnife = null; stateMode = 'over';
+              playRandomVoice(['roast_out', 'roast_practice', 'roast_haar']);
+              for (let i = 0; i < 10; i++) particles.push({ x:CX, y:drawCY+R+6, vx:(Math.random()-0.5)*9, vy:(Math.random()-0.5)*9, size:3, color:'#fef08a', life:18, rot:0 });
+              setTimeout(() => { if (activeGameId==='fruitknife' && stateMode==='over') showRetryOverlay(); }, 340);
+            } else {
+              for (let i = apples.length - 1; i >= 0; i--) {
+                if (Math.abs(norm(apples[i].angle - hitAngle)) < 0.34) {
+                  const aa = apples[i].angle + logAngle;
+                  spawnAppleSplit(CX + Math.cos(aa)*(R+10), drawCY + Math.sin(aa)*(R+10));
+                  apples.splice(i, 1); applesTotal += 2; score += 2;
+                  localStorage.setItem('bd_knifehit_apples', String(applesTotal));
+                  playAppleSliceSfx();
+                }
+              }
+              stuckKnives.push({ angle: hitAngle, pre: false });
+              knivesLeft--; score += 1; logRecoil = 11;
+              if (score > bestScore) { bestScore = score; localStorage.setItem('bd_knifehit_best', String(bestScore)); }
+              spawnWoodChips(CX, drawCY + R + 2);
+              playWoodThunkSfx(); flyingKnife = null; updateHudBar();
+              if (knivesLeft <= 0) {
+                myCleared++; updateHudBar();
+                stateMode = 'clear'; triggerShatter();
+                setTimeout(() => { if (activeGameId === 'fruitknife' && !raceOver) setupStage(stage + 1); }, 900);
+              }
+            }
+          }
+        } else if (stateMode === 'play' && knivesLeft > 0) {
+          ctx.save(); ctx.translate(CX, H - 72); drawKnifeVector(ctx, 0.96); ctx.restore();
+        }
+        if (fallingKnife) {
+          fallingKnife.x += fallingKnife.vx; fallingKnife.y += fallingKnife.vy;
+          fallingKnife.vy += 0.55; fallingKnife.rot += fallingKnife.vrot;
+          ctx.save(); ctx.translate(fallingKnife.x, fallingKnife.y); ctx.rotate(fallingKnife.rot); drawKnifeVector(ctx, 0.92); ctx.restore();
+        }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.25; p.life--;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.globalAlpha = Math.max(0, p.life/28);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size); ctx.restore();
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pp = popups[i]; pp.y -= 1.2; pp.life--;
+          ctx.save(); ctx.globalAlpha = Math.max(0, pp.life/38);
+          ctx.font = '900 15px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = pp.color; ctx.fillText(pp.text, pp.x, pp.y); ctx.restore();
+          if (pp.life <= 0) popups.splice(i, 1);
+        }
+        drawHud(ctx);
+        raf = requestAnimationFrame(loop);
+      }
+
+      function drawLayout() {
+        area.innerHTML = `
+          <div class="flex flex-col items-center space-y-2">
+            <div class="flex items-center justify-between w-full max-w-[320px] text-xs font-black px-1">
+              <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">${roleName(me)}: <span id="fkMySc">Stg ${myCleared}</span></span>
+              <span id="fkTimerHud" class="px-3 py-1 rounded-full bg-amber-100 text-amber-800">${fmtTime(timeLeft)}</span>
+              <span class="px-2.5 py-1 rounded-full bg-pink-100 text-pink-600">${roleName(opp)}: <span id="fkOppSc">Stg ${oppCleared}</span></span>
+            </div>
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-[#164b54]" style="width:${W}px;height:${H}px;touch-action:manipulation;">
+              <canvas id="fkCanvas" width="${W}" height="${H}" style="width:${W}px;height:${H}px;display:block;cursor:pointer;"></canvas>
+              <div id="fkOverlay" style="display:flex;" class="absolute inset-0 flex-col items-center justify-center bg-[#04131b]/82 backdrop-blur-sm p-4">
+                <div class="text-5xl mb-2">🔪</div>
+                <div class="text-xl font-black text-amber-300">Knife Master Race!</div>
+                <div class="text-xs font-bold text-white/80 my-1 text-center">Har stage pe naya food • Out hone pe same stage retry!</div>
+                <div class="flex items-center gap-3 my-3">
+                  <button type="button" onclick="window._fkTime(-5)" class="w-9 h-9 rounded-full bg-white text-slate-900 font-black text-xl active:scale-90">−</button>
+                  <span id="fkDurLbl" class="px-4 py-1.5 rounded-full bg-amber-200 text-amber-950 font-black text-sm">⏱ ${fmtTime(durationSec)}</span>
+                  <button type="button" onclick="window._fkTime(5)" class="w-9 h-9 rounded-full bg-white text-slate-900 font-black text-xl active:scale-90">+</button>
+                </div>
+                <button type="button" onclick="window._fkStart()" class="px-8 py-3 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-[#2b1100] font-black text-sm shadow-xl active:scale-95">▶ START RACE</button>
+              </div>
+            </div>
+          </div>`;
+        const cv = document.getElementById('fkCanvas');
+        if (cv) cv.addEventListener('pointerdown', (e) => { e.preventDefault(); throwKnife(); });
+      }
+
+      window._fkTime = (d) => {
+        if (raceRunning) return;
+        durationSec = Math.max(15, Math.min(180, durationSec + d));
+        timeLeft = durationSec;
+        const lbl = document.getElementById('fkDurLbl'); if (lbl) lbl.textContent = `⏱ ${fmtTime(durationSec)}`;
+        updateHudBar(); playSfx('tap');
+      };
+      window._fkStart = startRace;
+      window._fkRetrySame = () => {
+        const ov = document.getElementById('fkOverlay'); if (ov) ov.style.display = 'none';
+        if (!raceOver) { setupStage(stage); } // SAME STAGE RETRY!
+      };
+      window._fkNewRace = () => {
+        stopTimers(); raceRunning = false; raceOver = false; stateMode = 'lobby';
+        timeLeft = durationSec; myCleared = 0; oppCleared = 0; score = 0; stage = 1;
+        drawLayout(); setupStage(1);
+      };
+
+      activeGameRenderFn = drawLayout;
+      drawLayout(); setupStage(1); stop(); raf = requestAnimationFrame(loop);
+    }
+
+    // === NEW GAME 13: HIT MACHAR (FULL-SCREEN EXACT CLONE OF 100686.mp4 + CLEAN ROASTING + 1 MIN -/+ 5s TIMER) ===
+    function renderSankeyHunter(area) {
+      let shooterRole = loggedRole || 'badmosh';
+      let durationSec = 60; // default 1 minute, -/+ 5s step!
+      let timeLeft = 60;
+      let kills = 0, rivalKills = 0, rivalTimer = null, cdNum = 3, cdTimer = null;
+      let mode = 'title'; // 'title' | 'play' | 'paused' | 'popup'
+      let popupReason = '';
+      let aimActive = false;
+      let aimAngle = -Math.PI / 2; // pointing straight up
+      let laserBeam = null; // { angle, life, hit }
+      let bug = { x: 180, y: 150, vx: 2.3, vy: 1.5, wing: 0, roast: HUNTER_ROASTS[0], roastTimer: 0 };
+      let particles = [];
+      let popups = [];
+      let raf = null, timerId = null, W = window.innerWidth, H = window.innerHeight;
+      let faceImg = new Image();
+      faceImg.src = roleAvatar(shooterRole);
+
+      function cleanup() {
+        if (raf) { cancelAnimationFrame(raf); raf = null; }
+        if (timerId) { clearInterval(timerId); timerId = null; }
+        if (rivalTimer) { clearInterval(rivalTimer); rivalTimer = null; }
+        if (cdTimer) { clearInterval(cdTimer); cdTimer = null; }
+        const ov = document.getElementById('hmFullOverlay');
+        if (ov) ov.remove();
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+      }
+
+      function spawnBug() {
+        const side = Math.random() < 0.5 ? 0 : 1;
+        bug = {
+          x: side === 0 ? 40 : W - 40,
+          y: 120 + Math.random() * Math.max(120, H * 0.36),
+          vx: (side === 0 ? 1 : -1) * (2.2 + Math.random() * 1.4 + Math.min(2, kills * 0.06)),
+          vy: (Math.random() - 0.5) * 2.2,
+          wing: 0,
+          roast: HUNTER_ROASTS[Math.floor(Math.random() * HUNTER_ROASTS.length)],
+          roastTimer: 160
+        };
+      }
+
+      function fireLaser() {
+        if (mode !== 'play') return;
+        const ox = W * 0.5;
+        const oy = H - 148;
+        const dx = Math.cos(aimAngle);
+        const dy = Math.sin(aimAngle);
+        // Line-circle collision distance from bug to laser ray
+        const toBugX = bug.x - ox;
+        const toBugY = bug.y - oy;
+        const proj = toBugX * dx + toBugY * dy;
+        let hit = false;
+        if (proj > 0) {
+          const cx = ox + dx * proj;
+          const cy = oy + dy * proj;
+          const dist = Math.hypot(bug.x - cx, bug.y - cy);
+          hit = dist < 34;
+        }
+        laserBeam = { angle: aimAngle, life: 12, hit };
+        playGunShotSfx();
+        if (hit) {
+          kills++;
+          // Confetti particles
+          const colors = ['#f59e0b','#ef4444','#22c55e','#3b82f6','#ec4899','#a855f7'];
+          for (let i = 0; i < 18; i++) {
+            particles.push({
+              x: bug.x, y: bug.y,
+              vx: (Math.random() - 0.5) * 9,
+              vy: (Math.random() - 0.5) * 9,
+              r: 3 + Math.random() * 4,
+              color: colors[i % colors.length],
+              life: 28
+            });
+          }
+          popups.push({ x: bug.x, y: bug.y - 12, text: '+1', life: 36 });
+          playWinVoice(shooterRole);
+          if (playMode === 'live' && kills % 5 === 0) awardWin(shooterRole, 'Hit Machar', 10, `${kills} Kills`, `hm-${Date.now()}`);
+          spawnBug();
+        } else {
+          bug.roast = HUNTER_ROASTS[Math.floor(Math.random() * HUNTER_ROASTS.length)];
+          bug.roastTimer = 170;
+          playVoiceClip(bug.roast.voice);
+        }
+      }
+
+      function drawBedAndStickman(ctx) {
+        const bx = W * 0.5;
+        const by = H - 140;
+        ctx.save();
+        ctx.translate(bx, by);
+        // Bed wooden legs
+        ctx.fillStyle = '#1f2937';
+        ctx.fillRect(-108, 36, 10, 44);
+        ctx.fillRect(-20, 46, 10, 40);
+        ctx.fillRect(96, 20, 10, 44);
+        // Headboard
+        ctx.fillStyle = '#111827';
+        ctx.beginPath(); ctx.roundRect(-120, -34, 16, 78, 5); ctx.fill();
+        ctx.fillStyle = '#374151';
+        ctx.fillRect(-114, -26, 54, 48);
+        // Mattress + blanket
+        ctx.fillStyle = '#d1d5db';
+        ctx.beginPath();
+        ctx.moveTo(-104, -6); ctx.lineTo(106, -16); ctx.lineTo(108, 22); ctx.lineTo(-102, 46); ctx.closePath();
+        ctx.fill(); ctx.strokeStyle = '#111827'; ctx.lineWidth = 3.5; ctx.stroke();
+        // Dark slate blanket over legs
+        ctx.fillStyle = '#374151';
+        ctx.beginPath();
+        ctx.moveTo(-98, -22); ctx.lineTo(-34, -24); ctx.lineTo(-30, 32); ctx.lineTo(-98, 42); ctx.closePath();
+        ctx.fill(); ctx.strokeStyle = '#111827'; ctx.lineWidth = 3; ctx.stroke();
+
+        // Stick-figure body lying down on bed
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(-46, -2); ctx.lineTo(36, 10); ctx.stroke(); // torso
+        ctx.beginPath(); ctx.moveTo(36, 10); ctx.lineTo(82, 2); ctx.stroke(); // leg 1
+        ctx.beginPath(); ctx.moveTo(36, 10); ctx.lineTo(76, 18); ctx.stroke(); // leg 2
+        // Stick arms holding blaster
+        ctx.beginPath(); ctx.moveTo(-26, 1); ctx.lineTo(-4, -8); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-26, 1); ctx.lineTo(6, -2); ctx.stroke();
+
+        // Real Face Cutout resting on the pillow (clean circular crop!)
+        ctx.save();
+        ctx.beginPath(); ctx.arc(-68, -22, 28, 0, Math.PI * 2); ctx.clip();
+        if (faceImg.complete && faceImg.naturalWidth > 0) {
+          ctx.drawImage(faceImg, -96, -54, 56, 62);
+        } else {
+          ctx.fillStyle = '#fde68a'; ctx.fill();
+        }
+        ctx.restore();
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(-68, -22, 28, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawMosquito(ctx) {
+        bug.wing += 0.55;
+        ctx.save();
+        ctx.translate(bug.x, bug.y);
+        const flip = bug.vx < 0 ? -1 : 1;
+        ctx.scale(flip, 1);
+        // Flapping wings
+        ctx.fillStyle = 'rgba(203,213,225,0.85)';
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
+        ctx.save(); ctx.rotate(-0.4 + Math.sin(bug.wing) * 0.45);
+        ctx.beginPath(); ctx.ellipse(-2, -11, 12, 5, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        ctx.save(); ctx.rotate(0.2 - Math.sin(bug.wing) * 0.45);
+        ctx.beginPath(); ctx.ellipse(4, -10, 10, 4.5, 0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        // Legs
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-4, 4); ctx.lineTo(-10, 13); ctx.moveTo(2, 4); ctx.lineTo(4, 14); ctx.moveTo(7, 3); ctx.lineTo(13, 12); ctx.stroke();
+        // Red belly
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath(); ctx.ellipse(-8, 2, 10, 5.5, 0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#111827';
+        ctx.fillRect(-14, 0, 2.5, 4); ctx.fillRect(-9, -1, 2.5, 6);
+        // Head + needle proboscis
+        ctx.beginPath(); ctx.arc(6, 1, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(11, 2); ctx.lineTo(22, 6); ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(8, -0.5, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // Clean Hindi roast speech bubble above mosquito
+        if (bug.roastTimer > 0 && bug.roast) {
+          bug.roastTimer--;
+          ctx.save();
+          ctx.font = '800 12px system-ui, sans-serif';
+          const txt = bug.roast.txt;
+          const tw = Math.min(W - 40, ctx.measureText(txt).width + 20);
+          const bx = Math.max(12, Math.min(W - tw - 12, bug.x - tw / 2));
+          const by = Math.max(88, bug.y - 54);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#111827'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(bx, by, tw, 28, 12); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#111827'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, bx + tw / 2, by + 14.5, tw - 14);
+          ctx.restore();
+        }
+      }
+
+      function loop() {
+        if (activeGameId !== 'hunter') { cleanup(); return; }
+        const cv = document.getElementById('hmCanvas');
+        if (!cv) { cleanup(); return; }
+        if (cv.width !== window.innerWidth || cv.height !== window.innerHeight) {
+          W = window.innerWidth; H = window.innerHeight;
+          cv.width = W; cv.height = H;
+        }
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+
+        if (mode === 'play') {
+          bug.x += bug.vx; bug.y += bug.vy;
+          if (bug.x < 28 || bug.x > W - 28) bug.vx *= -1;
+          if (bug.y < 105 || bug.y > H - 235) bug.vy *= -1;
+        }
+
+        const ox = W * 0.5, oy = H - 148;
+        // Aim dashed black line + crosshair circle while holding!
+        if (aimActive && mode === 'play') {
+          const ex = ox + Math.cos(aimAngle) * (H * 1.2);
+          const ey = oy + Math.sin(aimAngle) * (H * 1.2);
+          ctx.save();
+          ctx.setLineDash([12, 9]);
+          ctx.strokeStyle = '#111827'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.setLineDash([]);
+          const cx = ox + Math.cos(aimAngle) * 78;
+          const cy = oy + Math.sin(aimAngle) * 78;
+          ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Fired orange-gold LASER beam!
+        if (laserBeam) {
+          const ex = ox + Math.cos(laserBeam.angle) * (H * 1.2);
+          const ey = oy + Math.sin(laserBeam.angle) * (H * 1.2);
+          ctx.save();
+          ctx.globalAlpha = laserBeam.life / 12;
+          ctx.strokeStyle = laserBeam.hit ? '#f59e0b' : '#fb923c';
+          ctx.lineWidth = 8; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.strokeStyle = '#fef3c7'; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.restore();
+          laserBeam.life--;
+          if (laserBeam.life <= 0) laserBeam = null;
+        }
+
+        drawBedAndStickman(ctx);
+        drawMosquito(ctx);
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.life--;
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life / 28);
+          ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        // Floating +1
+        for (let i = popups.length - 1; i >= 0; i--) {
+          const pp = popups[i]; pp.y -= 1.5; pp.life--;
+          ctx.save(); ctx.globalAlpha = Math.max(0, pp.life / 36);
+          ctx.font = '900 20px system-ui, sans-serif'; ctx.textAlign = 'center';
+          ctx.fillStyle = '#475569'; ctx.fillText(pp.text, pp.x, pp.y); ctx.restore();
+          if (pp.life <= 0) popups.splice(i, 1);
+        }
+
+        const kEl = document.getElementById('hmKills');
+        const tEl = document.getElementById('hmTimer');
+        if (kEl) kEl.textContent = String(kills);
+        const rkEl = document.getElementById('hmRivalKills');
+        if (rkEl) rkEl.textContent = `${roleName(otherRole(shooterRole))}: ${rivalKills}`;
+        if (tEl) tEl.textContent = formatTime(timeLeft);
+
+        raf = requestAnimationFrame(loop);
+      }
+
+      function showModal() {
+        const m = document.getElementById('hmModal'); if (!m) return;
+        const opp = otherRole(shooterRole);
+        const winner = kills > rivalKills ? shooterRole : (rivalKills > kills ? opp : 'tie');
+        const loser = winner === 'tie' ? null : otherRole(winner);
+        const dareTxt = loser ? pickRandomDare() : '';
+        let waitSec = 8;
+        m.style.display = 'flex';
+        m.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 shadow-2xl border-2 border-purple-200 max-w-xs w-full text-center space-y-4">
+            <div class="text-5xl">${winner === 'tie' ? '🤝' : '🏆'}</div>
+            <div class="text-xl font-black text-slate-900">
+              ${winner === 'tie' ? 'MATCH TIE!' : `${roleName(winner)} WINS!`}
+            </div>
+            <div class="flex items-center justify-center gap-3 text-xs font-black">
+              <span class="px-3 py-1.5 rounded-full bg-purple-100 text-purple-700">${roleEmoji(shooterRole)} ${roleName(shooterRole)}: ${kills}</span>
+              <span class="px-3 py-1.5 rounded-full bg-pink-100 text-pink-600">${roleEmoji(opp)} ${roleName(opp)}: ${rivalKills}</span>
+            </div>
+            ${dareTxt ? `<div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs font-extrabold text-rose-700">🎭 DARE for ${roleName(loser)}: ${dareTxt}</div>` : ''}
+            <button id="hmChallengeBtn" type="button" disabled onclick="window._hmContinue()" class="w-full py-3.5 rounded-full bg-gray-300 text-gray-500 font-black text-sm shadow transition">
+              ⏳ Challenge Again (8s)
+            </button>
+            <button type="button" onclick="window._hmClose()" class="text-xs font-bold text-slate-400 underline">Back to Games</button>
+          </div>`;
+        const wt = setInterval(() => {
+          if (activeGameId !== 'hunter') { clearInterval(wt); return; }
+          waitSec--;
+          const btn = document.getElementById('hmChallengeBtn');
+          if (!btn) { clearInterval(wt); return; }
+          if (waitSec <= 0) {
+            clearInterval(wt);
+            btn.disabled = false;
+            btn.className = 'w-full py-3.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-500 text-white font-black text-sm shadow-xl active:scale-95 transition';
+            btn.textContent = '⚔️ Challenge Again!';
+          } else {
+            btn.textContent = `⏳ Challenge Again (${waitSec}s)`;
+          }
+        }, 1000);
+        activeIntervals.push(wt);
+      }
+
+      function startTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (activeGameId !== 'hunter') { cleanup(); return; }
+          if (mode !== 'play') return;
+          timeLeft--;
+          if (timeLeft <= 0) {
+            mode = 'popup'; popupReason = 'timeup';
+            playRandomVoice(['roast_haar', 'win_' + shooterRole]);
+            showModal();
+          }
+        }, 1000);
+        activeIntervals.push(timerId);
+      }
+
+      function mountFullScreen() {
+        cleanup();
+        W = window.innerWidth; H = window.innerHeight;
+        const ov = document.createElement('div');
+        ov.id = 'hmFullOverlay';
+        ov.style.cssText = 'position:fixed;inset:0;z-index:95;background:#ffffff;touch-action:none;user-select:none;overflow:hidden;';
+        ov.innerHTML = `
+          <canvas id="hmCanvas" width="${W}" height="${H}" style="width:100%;height:100%;display:block;"></canvas>
+          <button type="button" onclick="window._hmClose()" class="fixed top-4 left-4 z-20 w-10 h-10 rounded-full bg-gray-400/90 text-white font-black text-lg flex items-center justify-center shadow">✕</button>
+          <button id="hmPauseBtn" type="button" onclick="window._hmPause()" class="fixed top-4 right-4 z-20 w-11 h-11 rounded-2xl bg-slate-800 text-white font-black text-lg flex items-center justify-center shadow">⏸</button>
+          <div class="fixed top-4 left-1/2 -translate-x-1/2 text-center pointer-events-none z-10">
+            <div id="hmKills" class="text-4xl font-black text-slate-900 leading-none">0</div>
+            <div class="text-[10px] font-extrabold tracking-widest text-slate-500 uppercase mt-0.5">TOTAL KILLS</div>
+            <div class="mt-1 flex items-center justify-center gap-2"><span id="hmTimer" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-xs font-black text-slate-700">${formatTime(timeLeft)}</span><span id="hmRivalKills" class="px-2.5 py-0.5 rounded-full bg-pink-100 text-xs font-black text-pink-600">${roleName(otherRole(shooterRole))}: 0</span></div>
+          </div>
+
+          <!-- TITLE SCREEN OVERLAY (exact 100686.mp4 style!) -->
+          <div id="hmTitle" class="fixed inset-0 z-30 bg-white flex flex-col items-center justify-center px-6 text-center space-y-4">
+            <button type="button" onclick="window._hmClose()" class="fixed top-4 left-4 w-10 h-10 rounded-full bg-gray-400/90 text-white font-black text-lg flex items-center justify-center shadow">✕</button>
+            <div class="flex flex-col items-center">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="px-3 py-1 rounded-2xl border-2 border-slate-900 font-black text-xs bg-white shadow">ROASTING SHURU! 🔥</span>
+              </div>
+              <img id="hmTitleFace" src="${roleAvatar(shooterRole)}" class="w-20 h-20 v13-face-cutout border-2 border-slate-900" />
+              <svg width="64" height="54" viewBox="-32 0 64 54" class="-mt-1">
+                <line x1="0" y1="0" x2="0" y2="28" stroke="#111827" stroke-width="4"/>
+                <line x1="0" y1="28" x2="-14" y2="52" stroke="#111827" stroke-width="4"/>
+                <line x1="0" y1="28" x2="14" y2="52" stroke="#111827" stroke-width="4"/>
+                <line x1="0" y1="10" x2="-20" y2="22" stroke="#111827" stroke-width="3.5"/>
+                <line x1="0" y1="10" x2="20" y2="22" stroke="#111827" stroke-width="3.5"/>
+              </svg>
+            </div>
+            <div>
+              <div class="text-5xl font-black tracking-tight text-slate-900 leading-none">HIT<br/>MACHAR</div>
+              <div class="text-[11px] font-bold tracking-[0.22em] text-slate-500 mt-1.5 uppercase">Endless Stick Shooter</div>
+            </div>
+            <div class="px-4 py-1 rounded-full bg-purple-50 border border-purple-200 text-xs font-black text-purple-700">${roleEmoji(shooterRole)} ${roleName(shooterRole)} vs ${roleEmoji(otherRole(shooterRole))} ${roleName(otherRole(shooterRole))}</div>
+            <!-- 1 min Timer with -/+ 5 sec step! -->
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="window._hmTime(-5)" class="w-10 h-10 rounded-full bg-slate-100 border border-slate-300 font-black text-xl text-slate-800 active:scale-90">−</button>
+              <span id="hmDurLabel" class="px-5 py-1.5 rounded-full bg-amber-100 border border-amber-300 font-black text-sm text-amber-900">⏱ ${formatTime(durationSec)}</span>
+              <button type="button" onclick="window._hmTime(5)" class="w-10 h-10 rounded-full bg-slate-100 border border-slate-300 font-black text-xl text-slate-800 active:scale-90">+</button>
+            </div>
+            <button type="button" onclick="window._hmPlay()" class="px-14 py-4 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-black text-xl shadow-xl active:scale-95">▶ PLAY</button>
+            <div class="rounded-2xl border-2 border-dashed border-rose-300 bg-rose-50/40 px-4 py-2.5 text-[11px] font-bold text-slate-700 max-w-xs space-y-1">
+              <div>🎯 Screen ko <b>HOLD</b> kro → aim line niklegi</div>
+              <div>🔥 Haath <b>RELEASE</b> kro → <b>LASER</b> fire!</div>
+              <div>⏸ Pause button se game rok sakte ho</div>
+            </div>
+          </div>
+
+          <div id="hmModal" style="display:none;" class="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm items-center justify-center p-5"></div>
+        `;
+        document.body.appendChild(ov);
+
+        const cv = document.getElementById('hmCanvas');
+        const setAimFromEvent = (e) => {
+          const pt = e.touches ? e.touches[0] : e;
+          const ox = W * 0.5, oy = H - 148;
+          aimAngle = Math.atan2(pt.clientY - oy, pt.clientX - ox);
+          if (aimAngle > -0.1) aimAngle = -0.1;
+          if (aimAngle < -Math.PI + 0.1) aimAngle = -Math.PI + 0.1;
+        };
+        cv.addEventListener('pointerdown', (e) => {
+          if (mode !== 'play') return;
+          e.preventDefault(); aimActive = true; setAimFromEvent(e);
+        });
+        cv.addEventListener('pointermove', (e) => {
+          if (!aimActive || mode !== 'play') return;
+          e.preventDefault(); setAimFromEvent(e);
+        });
+        cv.addEventListener('pointerup', () => {
+          if (!aimActive) return;
+          aimActive = false; fireLaser();
+        });
+        cv.addEventListener('pointercancel', () => { aimActive = false; });
+
+        area.innerHTML = `<div class="text-center py-8 text-xs font-bold text-[#6f5e88]">Hit Machar full screen me open hai... 🦟</div>`;
+        spawnBug();
+        raf = requestAnimationFrame(loop);
+      }
+
+      window._hmSetRole = (r) => {
+        shooterRole = r;
+        faceImg = new Image(); faceImg.src = roleAvatar(r);
+        mountFullScreen();
+      };
+      window._hmTime = (d) => {
+        durationSec = Math.max(5, Math.min(180, durationSec + d));
+        timeLeft = durationSec;
+        const lbl = document.getElementById('hmDurLabel');
+        if (lbl) lbl.textContent = `⏱ ${formatTime(durationSec)}`;
+        const tEl = document.getElementById('hmTimer');
+        if (tEl) tEl.textContent = formatTime(timeLeft);
+        playSfx('tap');
+      };
+      window._hmPlay = () => {
+        kills = 0; rivalKills = 0; timeLeft = durationSec;
+        const t = document.getElementById('hmTitle'); if (t) t.style.display = 'none';
+        // 3-2-1-GO countdown!
+        mode = 'countdown'; cdNum = 3;
+        const cdOv = document.createElement('div');
+        cdOv.id = 'hmCdOv';
+        cdOv.style.cssText = 'position:fixed;inset:0;z-index:35;background:rgba(255,255,255,0.88);display:flex;align-items:center;justify-content:center;flex-direction:column;';
+        cdOv.innerHTML = `<div id="hmCdNum" class="text-8xl font-black text-purple-600 animate-bounce">3</div><div class="text-sm font-black text-slate-700 mt-2">Ready? Shoot Machar! 🦟</div>`;
+        document.getElementById('hmFullOverlay').appendChild(cdOv);
+        playCountdownBeep(false);
+        cdTimer = setInterval(() => {
+          cdNum--;
+          if (cdNum <= 0) {
+            clearInterval(cdTimer); cdTimer = null;
+            if (cdOv) cdOv.remove();
+            playCountdownBeep(true);
+            mode = 'play';
+            playVoiceClip('roast_bacchke');
+            spawnBug(); startTimer();
+            rivalTimer = setInterval(() => {
+              if (activeGameId !== 'hunter' || mode !== 'play') return;
+              if (Math.random() < 0.34) rivalKills++;
+            }, 1900);
+            activeIntervals.push(rivalTimer);
+          } else {
+            const el = document.getElementById('hmCdNum'); if (el) el.textContent = String(cdNum);
+            playCountdownBeep(false);
+          }
+        }, 850);
+        activeIntervals.push(cdTimer);
+      };
+      window._hmPause = () => {
+        if (mode === 'play') { mode = 'paused'; document.getElementById('hmPauseBtn').textContent = '▶'; }
+        else if (mode === 'paused') { mode = 'play'; document.getElementById('hmPauseBtn').textContent = '⏸'; }
+      };
+      window._hmContinue = () => {
+        const m = document.getElementById('hmModal'); if (m) m.style.display = 'none';
+        if (popupReason === 'timeup') { timeLeft = durationSec; kills = 0; }
+        mode = 'play'; spawnBug();
+      };
+      window._hmClose = () => {
+        cleanup();
+        switchTab('home');
+      };
+
+      activeGameRenderFn = mountFullScreen;
+      mountFullScreen();
     }
 
     // =========================================================================
