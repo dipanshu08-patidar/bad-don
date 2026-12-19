@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "dev.workers.dipanshu_0813.bad_don.twa",
+    "sha256_cert_fingerprints": ["EA:AE:6F:3B:E7:0E:D4:52:C5:4E:F3:7F:5C:3C:45:96:4B:17:45:2F:D4:53:FC:42:0D:83:ED:DE:28:47:0C:69"]
+  }
+}]
